@@ -7,20 +7,31 @@
     <h2 class="index-product-tabs__heading">{{ section.settings.heading }}</h2>
   {%- endif -%}
 
-  <div class="index-product-tabs__tabs" role="tablist" aria-label="Product collections">
-    {%- for block in section.blocks -%}
-      <button
-        id="{{ section_id }}-tab-{{ forloop.index }}"
-        class="index-product-tabs__tab{% if forloop.first %} is-active{% endif %}"
-        type="button"
-        role="tab"
-        aria-controls="{{ section_id }}-panel-{{ forloop.index }}"
-        aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-        tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
-        data-tab-index="{{ forloop.index0 }}"
-        {{ block.shopify_attributes }}
-      >{{ block.settings.tab_label | escape }}</button>
-    {%- endfor -%}
+  <div class="index-product-tabs__header">
+    <div class="index-product-tabs__tabs" role="tablist" aria-label="Product collections">
+      {%- for block in section.blocks -%}
+        <button
+          id="{{ section_id }}-tab-{{ forloop.index }}"
+          class="index-product-tabs__tab{% if forloop.first %} is-active{% endif %}"
+          type="button"
+          role="tab"
+          aria-controls="{{ section_id }}-panel-{{ forloop.index }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          data-tab-index="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >{{ block.settings.tab_label | escape }}</button>
+      {%- endfor -%}
+    </div>
+
+    <div class="index-product-tabs__nav">
+      <button class="index-product-tabs__arrow" type="button" aria-label="Previous products" data-direction="-1" disabled>
+        {%- render 'heating-icons', icon: 'chevron-left-16' -%}
+      </button>
+      <button class="index-product-tabs__arrow" type="button" aria-label="Next products" data-direction="1" disabled>
+        {%- render 'heating-icons', icon: 'chevron-right-16' -%}
+      </button>
+    </div>
   </div>
 
   <div class="index-product-tabs__panels">
@@ -64,13 +75,6 @@
           </div>
         </div>
 
-        <button class="index-product-tabs__arrow index-product-tabs__arrow--prev" type="button" aria-label="Previous products" data-direction="-1">
-          <span aria-hidden="true">&#10094;</span>
-        </button>
-        <button class="index-product-tabs__arrow index-product-tabs__arrow--next" type="button" aria-label="Next products" data-direction="1">
-          <span aria-hidden="true">&#10095;</span>
-        </button>
-
         {%- if dot_count > 0 -%}
           <div class="index-product-tabs__dots" role="tablist" aria-label="Product pages">
             {%- for dot in (1..dot_count) -%}
@@ -95,15 +99,11 @@
     if (!root || root.dataset.initialized === 'true') return;
     root.dataset.initialized = 'true';
     const swipers = new Map();
-    const updateArrowPosition = (panel) => {
-      const image = panel.querySelector('.product-image');
-      if (!image || panel.hidden) return;
-      const panelRect = panel.getBoundingClientRect();
-      const imageRect = image.getBoundingClientRect();
-      const imageCenter = imageRect.top - panelRect.top + imageRect.height / 2;
-      panel.querySelectorAll('.index-product-tabs__arrow').forEach(arrow => {
-        arrow.style.top = `${imageCenter}px`;
-      });
+    const arrows = root.querySelectorAll('.index-product-tabs__arrow');
+    const activePanel = () => root.querySelector('.index-product-tabs__panel.is-active');
+    const updateArrows = panel => {
+      const loop = swipers.get(panel)?.loop === true;
+      arrows.forEach(arrow => { arrow.disabled = !loop; });
     };
     const updateDots = (panel, swiper) => {
       const dots = panel.querySelectorAll('.index-product-tabs__dot');
@@ -118,6 +118,7 @@
     };
     const visibleCount = () => window.innerWidth >= 1200 ? 4 : window.innerWidth >= 700 ? 3 : 2;
     const initPanel = panel => {
+      if (!panel) return;
       if (swipers.has(panel)) return swipers.get(panel).swiper;
       if (!window.Swiper) {
         window.addEventListener('load', () => initPanel(panel), { once: true });
@@ -163,29 +164,32 @@
         loop: shouldLoop,
         watchOverflow: true,
         on: {
-          init() { updateDots(panel, this); updateArrowPosition(panel); },
-          slideChange() { updateDots(panel, this); },
-          resize() { updateArrowPosition(panel); }
+          init() { updateDots(panel, this); },
+          slideChange() { updateDots(panel, this); }
         }
       });
-      panel.querySelectorAll('.index-product-tabs__arrow').forEach(button => { button.disabled = !shouldLoop; });
-      swipers.set(panel, { swiper, group });
+      swipers.set(panel, { swiper, group, loop: shouldLoop });
+      if (panel === activePanel()) updateArrows(panel);
       return swiper;
     };
 
     root.addEventListener('click', event => {
-      const control = event.target.closest('.index-product-tabs__arrow, .index-product-tabs__dot');
-      if (!control) return;
-      const panel = control.closest('.index-product-tabs__panel');
+      const arrow = event.target.closest('.index-product-tabs__arrow');
+      if (arrow) {
+        const panel = activePanel();
+        const swiper = panel && swipers.get(panel)?.swiper;
+        if (!swiper) return;
+        if (Number(arrow.dataset.direction) > 0) swiper.slideNext();
+        else swiper.slidePrev();
+        return;
+      }
+      const dot = event.target.closest('.index-product-tabs__dot');
+      if (!dot) return;
+      const panel = dot.closest('.index-product-tabs__panel');
       const swiper = swipers.get(panel)?.swiper;
       if (!swiper) return;
-      if (control.classList.contains('index-product-tabs__arrow')) {
-        if (Number(control.dataset.direction) > 0) swiper.slideNext();
-        else swiper.slidePrev();
-      } else {
-        const target = Math.min(Number(control.dataset.dotIndex) * 2, Number(panel.dataset.productCount) - 1);
-        swiper.slideToLoop(target);
-      }
+      const target = Math.min(Number(dot.dataset.dotIndex) * 2, Number(panel.dataset.productCount) - 1);
+      swiper.slideToLoop(target);
     });
 
     const tabsNav = root.querySelector('.index-product-tabs__tabs');
@@ -213,7 +217,10 @@
         const active = panel.dataset.panelIndex === index;
         panel.hidden = !active;
         panel.classList.toggle('is-active', active);
-        if (active) initPanel(panel);
+        if (active) {
+          initPanel(panel);
+          updateArrows(panel);
+        }
       });
     }));
 
@@ -228,17 +235,6 @@
         if (!panel.hidden) initPanel(panel);
       });
     }, { passive: true });
-
-    if ('ResizeObserver' in window) {
-      const resizeObserver = new ResizeObserver(() => {
-        const activePanel = root.querySelector('.index-product-tabs__panel.is-active');
-        if (activePanel) updateArrowPosition(activePanel);
-      });
-      root.querySelectorAll('.index-product-tabs__panel').forEach(panel => {
-        const image = panel.querySelector('.product-image');
-        if (image) resizeObserver.observe(image);
-      });
-    }
   })();
 {% endjavascript %}
 
