@@ -10,8 +10,8 @@
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__decoration img { display: block; width: 100%; height: auto; }
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__inner { width: min(calc(100% - 40px), 1340px); margin: 0 auto; }
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__title { margin: 0 0 40px; color: inherit; font-size: 40px; font-weight: 800; line-height: 1.2; }
-  #shopify-section-{{ section.id }} .xmas-flagship-gifts__group { --gift-accent: #b93205; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; }
-  #shopify-section-{{ section.id }} .xmas-flagship-gifts__group--gold { --gift-accent: #bc8d00; }
+  #shopify-section-{{ section.id }} .xmas-flagship-gifts__group { --gift-accent: #b93205; --gift-accent-hover: #8f2403; --heatingP-button-bg: var(--gift-accent); --heatingP-button-bg-hover: var(--gift-accent-hover); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; }
+  #shopify-section-{{ section.id }} .xmas-flagship-gifts__group--gold { --gift-accent: #bc8d00; --gift-accent-hover: #8f6a00; }
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__group + .xmas-flagship-gifts__group { margin-top: 40px; }
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__heading { margin: 0; color: inherit; font-size: 16px; font-weight: 700; line-height: 1.45; }
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__collection { align-self: center; color: var(--gift-accent); font-size: 14px; font-weight: 600; line-height: 1.45; text-align: right; text-decoration: underline; text-underline-offset: 2px; }
@@ -29,22 +29,9 @@
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__compare { font-size: 16px; font-weight: 500; line-height: 24px; }
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__actions { margin: 8px 0 0; }
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 170px;
     max-width: 100%;
-    min-height: 44px;
-    padding: 8px 12px;
-    border: 0;
-    border-radius: 6px;
-    background: var(--gift-accent);
-    color: #fff;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.45;
-    text-align: center;
+    min-width: 0;
     cursor: pointer;
   }
   #shopify-section-{{ section.id }} .xmas-flagship-gifts__button:disabled { opacity: .6; cursor: default; }
@@ -123,14 +110,16 @@
                     {% if gift_product.has_only_default_variant %}
                       {% form 'product', gift_product, id: form_id, class: 'atc-form xmas-flagship-gifts__actions' %}
                         <input type="hidden" name="id" value="{{ gift_variant.id }}">
-                        <button type="submit" name="add" class="btn-atc xmas-flagship-gifts__button"{% unless gift_variant.available %} disabled{% endunless %}>
-                          <div class="position-relative"><span>{% if gift_variant.available %}{{ section.settings.button_label | escape }}{% else %}{{ section.settings.sold_out_label | escape }}{% endif %}</span><div class="atc-overlay"><div class="atc-spinner"></div></div></div>
+                        <button type="submit" name="add" class="btn-atc heatingP-button heatingP-button--primary xmas-flagship-gifts__button"{% unless gift_variant.available %} disabled{% endunless %}>
+                          <span class="position-relative heatingP-button__label"><span>{% if gift_variant.available %}{{ section.settings.button_label | escape }}{% else %}{{ section.settings.sold_out_label | escape }}{% endif %}</span><span class="atc-overlay"><span class="atc-spinner"></span></span></span>
+                          <svg class="heatingP-button__icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 9 7.5 6 4.5 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                         </button>
                       {% endform %}
                     {% else %}
                       <div class="form-btn popup-atc xmas-flagship-gifts__actions">
-                        <button type="button" class="btn-atc xmas-flagship-gifts__button" data-popup-handle="{{ gift_product.handle | escape }}"{% unless gift_product.available %} disabled{% endunless %}>
-                          <div class="position-relative"><span>{% if gift_product.available %}{{ section.settings.button_label | escape }}{% else %}{{ section.settings.sold_out_label | escape }}{% endif %}</span><div class="atc-overlay"><div class="atc-spinner"></div></div></div>
+                        <button type="button" class="btn-atc heatingP-button heatingP-button--primary xmas-flagship-gifts__button" data-popup-handle="{{ gift_product.handle | escape }}"{% unless gift_product.available %} disabled{% endunless %}>
+                          <span class="position-relative heatingP-button__label"><span>{% if gift_product.available %}{{ section.settings.button_label | escape }}{% else %}{{ section.settings.sold_out_label | escape }}{% endif %}</span><span class="atc-overlay"><span class="atc-spinner"></span></span></span>
+                          <svg class="heatingP-button__icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 9 7.5 6 4.5 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                         </button>
                       </div>
                     {% endif %}

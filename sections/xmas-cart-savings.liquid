@@ -30,7 +30,7 @@
   #shopify-section-{{ section.id }} .xmas-cart-savings__note p + p { margin-top: 8px; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__picks-heading { margin: 0 0 24px; color: #fff; font-size: 18px; font-weight: 600; line-height: 1.4; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  #shopify-section-{{ section.id }} .xmas-cart-savings__pick { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 20px 18px; border: 1px solid #2f6a4f; border-radius: 14px; background: #0b2a1d; }
+  #shopify-section-{{ section.id }} .xmas-cart-savings__pick { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 20px 18px; border: 1px solid #2f6a4f; border-radius: 14px; background: #0b2a1d; --heatingP-button-bg: #b93205; --heatingP-button-bg-hover: #8f2403; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__pick--best { border: 2px solid #b93205; padding: 19px 17px; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__badge { align-self: flex-start; max-width: 100%; padding: 4px 10px; border: 1px solid #4f7a63; border-radius: 999px; color: #cfe3d6; font-size: 11px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__pick--best .xmas-cart-savings__badge { border-color: #b93205; background: #b93205; color: #fff; }
@@ -42,9 +42,8 @@
   #shopify-section-{{ section.id }} .xmas-cart-savings__product-title a { color: inherit; text-decoration: none; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__price { margin: 0; color: #fff; font-size: 20px; font-weight: 700; line-height: 1.4; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__actions { margin: auto 0 0; }
-  #shopify-section-{{ section.id }} .xmas-cart-savings__button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 12px 16px; border: 1.4px solid #fff; border-radius: 6px; background: transparent; color: #fff; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer; }
-  #shopify-section-{{ section.id }} .xmas-cart-savings__pick--best .xmas-cart-savings__button,
-  #shopify-section-{{ section.id }} .xmas-cart-savings__button--pay { border-color: #b93205; background: #b93205; }
+  #shopify-section-{{ section.id }} .xmas-cart-savings__actions .xmas-cart-savings__button { width: 100%; min-width: 0; min-height: 48px; cursor: pointer; }
+  #shopify-section-{{ section.id }} .xmas-cart-savings__button--pay { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 12px 16px; border: 1.4px solid #b93205; border-radius: 6px; background: #b93205; color: #fff; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__button:disabled { opacity: .6; cursor: default; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__chevron { flex: 0 0 12px; width: 12px; height: 12px; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__chevron svg { display: block; width: 100%; height: 100%; }

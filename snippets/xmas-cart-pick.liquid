@@ -22,16 +22,16 @@
     {% if pick.has_only_default_variant %}
       {% form 'product', pick, id: form_id, class: 'atc-form xmas-cart-savings__actions' %}
         <input type="hidden" name="id" value="{{ variant.id }}">
-        <button class="btn-atc xmas-cart-savings__button" type="submit" name="add"{% unless variant.available %} disabled{% endunless %}>
-          <div class="position-relative"><span>{% if variant.available %}Add to Cart{% else %}Sold Out{% endif %}</span><div class="atc-overlay"><div class="atc-spinner"></div></div></div>
-          <span class="xmas-cart-savings__chevron" aria-hidden="true">{% render 'heating-icons', icon: 'chevron-right-16' %}</span>
+        <button class="btn-atc heatingP-button {% if block.settings.best_fit %}heatingP-button--primary{% else %}heatingP-button--secondary{% endif %} xmas-cart-savings__button" type="submit" name="add"{% unless variant.available %} disabled{% endunless %}>
+          <span class="position-relative heatingP-button__label"><span>{% if variant.available %}Add to Cart{% else %}Sold Out{% endif %}</span><span class="atc-overlay"><span class="atc-spinner"></span></span></span>
+          <span class="heatingP-button__icon xmas-cart-savings__chevron" aria-hidden="true">{% render 'heating-icons', icon: 'chevron-right-16' %}</span>
         </button>
       {% endform %}
     {% else %}
       <div class="form-btn popup-atc xmas-cart-savings__actions">
-        <button class="btn-atc xmas-cart-savings__button" type="button" data-popup-handle="{{ pick.handle | escape }}"{% unless pick.available %} disabled{% endunless %}>
-          <div class="position-relative"><span>{% if pick.available %}Add to Cart{% else %}Sold Out{% endif %}</span><div class="atc-overlay"><div class="atc-spinner"></div></div></div>
-          <span class="xmas-cart-savings__chevron" aria-hidden="true">{% render 'heating-icons', icon: 'chevron-right-16' %}</span>
+        <button class="btn-atc heatingP-button {% if block.settings.best_fit %}heatingP-button--primary{% else %}heatingP-button--secondary{% endif %} xmas-cart-savings__button" type="button" data-popup-handle="{{ pick.handle | escape }}"{% unless pick.available %} disabled{% endunless %}>
+          <span class="position-relative heatingP-button__label"><span>{% if pick.available %}Add to Cart{% else %}Sold Out{% endif %}</span><span class="atc-overlay"><span class="atc-spinner"></span></span></span>
+          <span class="heatingP-button__icon xmas-cart-savings__chevron" aria-hidden="true">{% render 'heating-icons', icon: 'chevron-right-16' %}</span>
         </button>
       </div>
     {% endif %}

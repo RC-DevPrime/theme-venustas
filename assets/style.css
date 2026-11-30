@@ -2494,7 +2494,8 @@ a.f-white:hover{
   padding: 12px 20px 14px;
   border: 1px solid transparent;
   border-radius: 6px;
-  color: #fff;
+  color: var(--heatingP-button-color, #fff);
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   line-height: 1;
@@ -2509,11 +2510,11 @@ a.f-white:hover{
 }
 
 .heatingP-button--primary {
-  background: var(--color-brand, #b93205);
+  background: var(--heatingP-button-bg, var(--color-brand, #b93205));
 }
 
 .heatingP-button--primary:hover {
-  background: #8f2403;
+  background: var(--heatingP-button-bg-hover, #8f2403);
 }
 
 .heatingP-button--secondary {
