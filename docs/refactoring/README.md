@@ -1,12 +1,12 @@
 # Shopify Theme 重构知识库
 
+2026-11-30：[首页产品标签页按新 Figma 改造](logs/2026-11-30-index-product-tabs-redesign.md)：tab 改 36 高／6px 圆角／1px 边框的品牌色实底样式，桌面箭头移到 tab 行右侧（40px 圆、`rgba(185,50,5,.12)` 底、16px chevron）；箭头改为整段一组并按激活 panel 控制，删除按商品图居中的定位逻辑。
+
+2026-11-30：[商品弹窗特性行抽成 snippet](logs/2026-11-30-product-item-popup-features.md)：temperature · custom_tag 统一到 `product-item-popup-features`，两个弹窗复用；字号 12px、Montserrat 400、颜色 `var(--Venustas-5, #515151)`。
+
 2026-11-30：[圣诞页 Hero CTA 接入 heatingP-button](logs/2026-11-30-xmas-hero-heatingP-button.md)：Shop the Sale 改由 heatingP-button 渲染，父级 `.xmas-hero__bottom` 传入黄底、hover 黄与白字变量；保留 200×48 尺寸与移动端满宽。
 
-2026-11-30：[圣诞页 Add to Cart 接入 heatingP-button](logs/2026-11-30-xmas-atc-heatingP-button.md)：旗舰礼赠与购物车推荐加购按钮复用 heatingP-button 的 label/icon/变体，颜色改由父级 CSS 变量控制；购物车推荐 best fit 用 primary，其余用 secondary。
-
-2026-11-30：[Christmas Hero 移动端权益卡](logs/2026-11-30-xmas-hero-mobile-benefits.md)：恢复四项图标文案，按 Figma 改为两列卡片；仅调整移动端 CSS，复用已有图标与内容。
-
-2026-11-30：[圣诞页 Offer 导航](logs/2026-11-30-xmas-offer-nav.md)：新增 `xmas Offer Nav` 三档粘顶横向导航；Collection Tabs／Weekly Deals／Cart Savings 增加 `anchor_id` 锚点；移动端激活项自动左移，最右项可完整显示。
+2026-11-30：[编辑弹窗价格与选项不一致、切换不刷新](logs/2026-11-30-cart-edit-popup-variant-price.md)：`edit-product-variant` 改用调用方传入的 `selected_variant` 决定高亮项；两个弹窗价格统一为变体单价并在选项点击时同步（`syncPopupItemPrice`），商品页弹窗打开时按页面当前变体对齐；去掉 `From` 前缀。
 
 2026-11-28：[修复 collection.best-seller.json 非法 JSON](logs/collection/2026-11-28-best-seller-json-fix.md)：`promotion_image` 的 `background_image` 后混入字面量 `\r\n`，改为真实换行，模板可正常解析。
 

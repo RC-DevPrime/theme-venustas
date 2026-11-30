@@ -1694,6 +1694,52 @@ a.f-white:hover{
     border-top: 1px solid #ECECEC;
 }
 
+/* ADD TO CART busy state: keeps the red button, swaps the label to "Adding…" (same feedback as product-nav-new) */
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main,
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main span {
+    transition: opacity .15s ease, background-color .15s ease;
+}
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main.is-loading,
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main.is-loading:hover,
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main[aria-busy="true"],
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main[aria-busy="true"]:hover {
+    background: #B93205;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+/* Keep the Add To Cart button red: no black hover inside the edit popups */
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main:hover {
+    background-color: #B93205;
+}
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main:hover span {
+    color: #FFF;
+}
+
+/* popup-cart.css hides the label while .is-loading (old spinner-only design) — keep it readable */
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main.is-loading span,
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main[aria-busy="true"] span {
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #FFF;
+}
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main[aria-busy="true"] span::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    vertical-align: -1px;
+    border: 2px solid rgba(255, 255, 255, .45);
+    border-top-color: #FFF;
+    border-radius: 50%;
+    animation: spin2 .7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .btn-main[aria-busy="true"] span::before {
+        animation: none;
+    }
+}
+
 /* POPUP PRODUCT SUMMARY: price, features, promotion */
 :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .product-price {
     display: flex;
@@ -1705,9 +1751,14 @@ a.f-white:hover{
 }
 :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .product-price .final {
     color: #B93205;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1.2;
+}
+:is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .product-price .final .price-from {
+    color: #1a1a1a;
+    font-weight: 400;
+    font-size: 14px;
 }
 :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .product-price .original {
     color: #999;
@@ -1719,9 +1770,12 @@ a.f-white:hover{
 }
 :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .product-popup-features {
     margin: 0 0 8px;
-    color: #515151;
-    font-size: 14px;
-    line-height: 1.4;
+    color: var(--Venustas-5, #515151);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
 }
 :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .product-nav-new__panel-promotion {
     display: flex;
@@ -2133,7 +2187,6 @@ a.f-white:hover{
     }
     :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .product-popup-features {
         margin-bottom: 6px;
-        font-size: 12px;
     }
     :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .product-nav-new__panel-promotion {
         margin-bottom: 10px;

@@ -42,7 +42,6 @@
                     </h3>
                     <div class="product-price pb-lg-3 pb-md-3 pb-sm-2">
                         <span class="final">
-                            {%- if product.price_varies -%}<span class="price-from">From </span>{%- endif -%}
                             <span class="money">{{ active_variant.price | money | prepend: curSym }}</span>
                         </span>
                         <span class="original"{% unless active_variant.compare_at_price > active_variant.price %} hidden{% endunless %}>
@@ -50,17 +49,7 @@
                         </span>
                     </div>
 
-                    {%- liquid
-                        assign popup_temperature = product.metafields.custom.temperature.value | default: product.metafields.custom.temperature | strip_html | strip
-                        assign popup_tag = product.metafields.custom.custom_tag.value | default: product.metafields.custom.custom_tag | strip_html | strip
-                    -%}
-                    {%- if popup_temperature != blank or popup_tag != blank -%}
-                        <p class="product-popup-features">
-                            {%- if popup_temperature != blank -%}{{ popup_temperature | escape }}{%- endif -%}
-                            {%- if popup_temperature != blank and popup_tag != blank %} · {% endif -%}
-                            {%- if popup_tag != blank -%}{{ popup_tag | escape }}{%- endif -%}
-                        </p>
-                    {%- endif -%}
+                    {% render 'product-item-popup-features', product: product %}
                     {% render 'product-card-promotion', product: product %}
 
 
