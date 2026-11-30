@@ -229,8 +229,11 @@
                 {%- if block.settings.link != blank -%}{%- assign card_tag = 'a' -%}{%- endif -%}
                 <li class="index-heated-fit__cell" {{ block.shopify_attributes }}>
                   <{{ card_tag }} class="index-heated-fit__card"{% if block.settings.link != blank %} href="{{ block.settings.link }}"{% endif %}>
-                    {%- if block.settings.image != blank -%}
-                      {{ block.settings.image | image_tag: widths: '270, 400, 540, 640', sizes: '(max-width: 767px) 50vw, 16vw', loading: 'lazy', alt: block.settings.label | escape }}
+                    {%- assign card_image = block.settings.image -%}
+                    {%- if card_image.width -%}
+                      {{ card_image | image_tag: widths: '270, 400, 540, 640', sizes: '(max-width: 767px) 50vw, 16vw', loading: 'lazy', alt: block.settings.label | escape }}
+                    {%- elsif card_image contains 'http' -%}
+                      <img src="{{ card_image | escape }}" alt="{{ block.settings.label | escape }}" width="270" height="280" loading="lazy">
                     {%- endif -%}
                     {%- if block.settings.label != blank -%}
                       <span class="index-heated-fit__label">{{ block.settings.label | escape }}</span>
