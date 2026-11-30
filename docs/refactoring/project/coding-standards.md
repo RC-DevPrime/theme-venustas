@@ -28,6 +28,8 @@
 - 新商品详情模块文件／类使用 product-new 前缀，schema/preset 名称以 productN 开头且总长不超过 25 字符；这是新增规则，不要求批量改名旧文件。
 - 新 section 样式限定 section.id，实例 DOM ID 唯一；可维护文案／图片／链接暴露必要设置，重复内容用 blocks 并保留 shopify_attributes。
 - 图片处理空值、alt、宽高和适当加载策略；普通分端内容图优先 picture；Banner/Hero 专用规则以 heatingP-hero 为参考，分别输出两端 image_tag 并按 CSS 切换，移动图回退桌面图。专用规则优先，不能混为一个全局规则。
+- `image_picker` 的值不一定是标准 image 对象：模板里写 `shopify://shop_images/xxx.webp` 时可能解析成普通文件 drop（有 `width` 但不是 image），直接调用 `image_tag` / `image_url` 会在渲染时抛 `input to image_tag must be an image_url`，静态检查抓不到。这类场景统一用防御式写法：取 `.src | default: .url | default: 原值`，仅当结果含 `//` 时输出 `<img>`，需要尺寸时在 CDN 地址上拼 `?width=` / `&width=`；不要对未确认类型的设置直接调用 `image_tag`。
+- 交付前对改动文件至少跑一次 `shopify theme check`，要求该文件 0 error；它只覆盖 schema、缺失模板/片段、废弃 filter 等静态问题，Liquid 运行期类型错误仍需真实渲染验证，未渲染时必须在汇报中写明。
 - SVG 优先复用；用户新增 SVG 集中到 heating-icons snippet，不自行下载或绘制替代，不新增独立 SVG 文件。
 - CSS 仅保留必要选择器和覆盖，不引入无关 !important、全局 reset 或新库；CSS 足够时不增加 JS。
 - 脚本考虑多实例和主题编辑器重载，避免重复监听并清理资源；交互可键盘操作、有可见焦点，动效支持 reduced-motion。

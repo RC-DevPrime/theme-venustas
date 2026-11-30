@@ -230,11 +230,17 @@
                 <li class="index-heated-fit__cell" {{ block.shopify_attributes }}>
                   <{{ card_tag }} class="index-heated-fit__card"{% if block.settings.link != blank %} href="{{ block.settings.link }}"{% endif %}>
                     {%- assign card_image = block.settings.image -%}
-                    {%- assign card_url = card_image.src | default: card_image.url -%}
-                    {%- if card_url == blank and card_image != blank -%}
-                      {%- assign card_url = card_image | append: '' -%}
+                    {%- assign card_url = card_image | append: '' -%}
+                    {%- unless card_url contains 'cdn.shopify.com' or card_url contains 'shopify://shop_images/' -%}
+                      {%- assign card_url = card_image.src | default: card_image.url -%}
+                      {%- if card_url == blank and card_image != blank -%}
+                        {%- assign card_url = card_image | file_url -%}
+                      {%- endif -%}
+                    {%- endunless -%}
+                    {%- if card_url contains 'shopify://shop_images/' -%}
+                      {%- assign card_url = card_url | replace: 'shopify://shop_images/', 'https://cdn.shopify.com/s/files/1/0457/1099/9709/files/' -%}
                     {%- endif -%}
-                    {%- if card_url contains '//' -%}
+                    {%- if card_url contains 'cdn.shopify.com' -%}
                       {%- assign card_sep = '&' -%}
                       {%- unless card_url contains '?' -%}{%- assign card_sep = '?' -%}{%- endunless -%}
                       <img
@@ -291,7 +297,6 @@
 {
   "name": "Index heated fit",
   "class": "index-heated-fit-section",
-  "templates": ["index"],
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Find you Heated Fit" },
     { "type": "text", "id": "subheading", "label": "Subheading", "default": "Browse by product, by what you’re doing, or by gift." },
