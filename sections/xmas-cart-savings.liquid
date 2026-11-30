@@ -1,5 +1,6 @@
 {% style %}
   #shopify-section-{{ section.id }} .xmas-cart-savings { display: block; padding: 80px 0; background: #0b4c20; color: #f9f2e8; font-family: var(--font-primary, 'Montserrat', sans-serif); }
+  #shopify-section-{{ section.id }} .xmas-anchor { display: block; height: 0; }
   #shopify-section-{{ section.id }} .xmas-cart-savings [hidden] { display: none; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__inner { width: min(calc(100% - 40px), 1340px); margin: 0 auto; }
   #shopify-section-{{ section.id }} .xmas-cart-savings__title { margin: 0 0 16px; color: inherit; font-size: 40px; font-weight: 800; line-height: 1.2; }
@@ -84,6 +85,8 @@
   }
 {% endstyle %}
 
+{%- assign anchor_id = section.settings.anchor_id | strip | remove_first: '#' -%}
+{%- if anchor_id != blank -%}<span class="xmas-anchor" id="{{ anchor_id | escape }}" aria-hidden="true"></span>{%- endif -%}
 <xmas-cart-savings class="xmas-cart-savings" id="xmas-cart-savings-{{ section.id }}" aria-labelledby="xmas-cart-title-{{ section.id }}">
   <div class="xmas-cart-savings__inner">
     <h2 class="xmas-cart-savings__title" id="xmas-cart-title-{{ section.id }}">Spend $300, Take Extra $30 Off</h2>
@@ -157,6 +160,13 @@
   "name": "xmas Cart Savings",
   "max_blocks": 6,
   "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Section anchor ID",
+      "info": "Used by the xmas Offer Nav. Keep it in sync with the nav block target.",
+      "default": "spend-300"
+    },
     { "type": "text", "id": "discount_title", "label": "Shopify $30 discount title", "default": "Extra $30 off $300+", "info": "Enter the exact Shopify discount title/code. Only this discount is added back to calculate the $300 threshold. The payable amount always uses Shopify cart.total_price." },
     { "type": "richtext", "id": "empty_note", "label": "Empty cart red note", "default": "<p>Start with a flagship: <strong>Apex</strong> or <strong>Volcano</strong> unlocks the $30 on its own.</p>" },
     { "type": "richtext", "id": "partial_note", "label": "Under $300 red note", "default": "<p>The $30 comes off your whole order, so a <strong>{product_price}</strong> add-on really costs you only <strong>{after_savings}</strong>.</p>", "info": "Tokens use the first Best fit product (or first product): {product_price}, {after_savings}, {remaining}, {cart_total}." },

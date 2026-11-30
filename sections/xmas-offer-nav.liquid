@@ -1,0 +1,441 @@
+{%- liquid
+  assign nav_background = section.settings.background_color | default: '#0b2a1d'
+  assign nav_active = section.settings.active_color | default: '#ffc107'
+  assign nav_text = section.settings.text_color | default: '#b1bbb7'
+  assign nav_index = section.settings.index_color | default: '#f6e5bd'
+  assign nav_label = section.settings.aria_label | default: 'Christmas offers'
+  assign circled_numbers = '①,②,③,④,⑤,⑥,⑦,⑧,⑨,⑩' | split: ','
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    position: sticky;
+    top: 98px;
+    z-index: 20;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav {
+    width: 100%;
+    background: {{ nav_background }};
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 106px;
+    width: min(calc(100% - 40px), 1340px);
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__link {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 58px;
+    color: {{ nav_text }};
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__index {
+    color: {{ nav_index }};
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 17px;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    border-radius: 12px;
+    background: {{ nav_active }};
+    transform: scaleX(0);
+    transition: transform 180ms ease;
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__link.is-active {
+    color: {{ nav_active }};
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__link.is-active .xmas-offer-nav__index {
+    color: {{ nav_active }};
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  #shopify-section-{{ section.id }} .xmas-offer-nav__link:focus-visible {
+    outline: 2px solid {{ nav_active }};
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .xmas-offer-nav__link::after {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1279px) {
+    #shopify-section-{{ section.id }} {
+      top: 77px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} {
+      top: var(--headerHeight, 77px);
+    }
+
+    #shopify-section-{{ section.id }} .xmas-offer-nav__list {
+      width: max-content;
+      margin: 0;
+      padding: 15px 20px;
+      gap: 32px;
+      justify-content: flex-start;
+    }
+
+    #shopify-section-{{ section.id }} .xmas-offer-nav__link {
+      min-height: 0;
+      line-height: 1.45;
+    }
+
+    #shopify-section-{{ section.id }} .xmas-offer-nav__index,
+    #shopify-section-{{ section.id }} .xmas-offer-nav__link::after {
+      display: none;
+    }
+  }
+{% endstyle %}
+
+{%- if section.blocks.size > 0 -%}
+<section class="xmas-offer-nav" data-xmas-offer-nav>
+  <div class="xmas-offer-nav__viewport" data-xmas-offer-viewport>
+    <nav class="xmas-offer-nav__list" aria-label="{{ nav_label | escape }}">
+      {%- assign item_index = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign target_id = block.settings.target_id | strip | remove_first: '#' -%}
+        {%- if block.settings.label != blank and target_id != blank -%}
+          {%- assign item_index = item_index | plus: 1 -%}
+          {%- assign circled_number = circled_numbers[item_index] -%}
+          <a
+            class="xmas-offer-nav__link{% if item_index == 1 %} is-active{% endif %}"
+            href="#{{ target_id | escape }}"
+            data-target="{{ target_id | escape }}"
+            {% if item_index == 1 %}aria-current="location"{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            {%- if circled_number != blank -%}
+              <span class="xmas-offer-nav__index" aria-hidden="true">{{ circled_number }}</span>
+            {%- endif -%}
+            <span class="xmas-offer-nav__label">{{ block.settings.label | escape }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+  </div>
+</section>
+{%- endif -%}
+
+<script>
+  (function () {
+    function initialize() {
+      var section = document.getElementById('shopify-section-{{ section.id }}');
+      if (!section) return;
+      var root = section.querySelector('[data-xmas-offer-nav]');
+      if (!root) return;
+      if (section.xmasOfferNavCleanup) section.xmasOfferNavCleanup();
+
+      var controller = new AbortController();
+      var viewport = root.querySelector('[data-xmas-offer-viewport]');
+      var list = root.querySelector('.xmas-offer-nav__list');
+      var links = Array.prototype.slice.call(root.querySelectorAll('.xmas-offer-nav__link'));
+      if (!links.length) return;
+
+      var frame = 0;
+      var clickTimer;
+      var pendingTargetId;
+      var activeTargetId;
+      var SCROLL_GAP = 16;
+      var FALLBACK_OFFSET = 159;
+      var mobile = window.matchMedia('(max-width: 767px)');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var targets = links
+        .map(function (link) {
+          return document.getElementById(link.getAttribute('data-target'));
+        })
+        .filter(Boolean);
+
+      function measureHeight(element) {
+        return element ? element.getBoundingClientRect().height : 0;
+      }
+
+      function getScrollOffset() {
+        // Queried live: the theme editor swaps these nodes out between renders.
+        var headerHeight = measureHeight(document.querySelector('.header-new'));
+        var navHeight = measureHeight(section);
+        var pinnedTop = parseFloat(window.getComputedStyle(section).top) || 0;
+        var occluded = navHeight ? Math.max(headerHeight, pinnedTop) + navHeight : headerHeight;
+        return (occluded || FALLBACK_OFFSET) + SCROLL_GAP;
+      }
+
+      function scrollBehavior() {
+        return reduceMotion.matches ? 'auto' : 'smooth';
+      }
+
+      function revealLink(link) {
+        if (!mobile.matches || !viewport || !link) return;
+        var linkRect = link.getBoundingClientRect();
+        var viewportRect = viewport.getBoundingClientRect();
+        var inset = list ? parseFloat(window.getComputedStyle(list).paddingLeft) || 0 : 0;
+        var left = viewport.scrollLeft + linkRect.left - viewportRect.left - inset;
+        var maxLeft = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        viewport.scrollTo({
+          left: Math.max(0, Math.min(left, maxLeft)),
+          behavior: scrollBehavior()
+        });
+      }
+
+      function setActive(targetId, reveal) {
+        if (!targetId || (activeTargetId === targetId && !reveal)) return;
+        activeTargetId = targetId;
+        var activeLink = null;
+        links.forEach(function (link) {
+          var isActive = link.getAttribute('data-target') === targetId;
+          link.classList.toggle('is-active', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'location');
+            activeLink = link;
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        if (reveal) revealLink(activeLink);
+      }
+
+      function syncTargetOffsets() {
+        var offset = getScrollOffset();
+        targets.forEach(function (target) {
+          target.style.scrollMarginTop = offset + 'px';
+        });
+      }
+
+      links.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          var targetId = link.getAttribute('data-target');
+          var target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+
+          event.preventDefault();
+          var offset = getScrollOffset();
+          target.style.scrollMarginTop = offset + 'px';
+          var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+
+          pendingTargetId = targetId;
+          window.clearTimeout(clickTimer);
+          clickTimer = window.setTimeout(cancelPendingScroll, 1500);
+          setActive(targetId, true);
+          window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
+          scheduleHighlight();
+        }, { signal: controller.signal });
+      });
+
+      function updateHighlight() {
+        frame = 0;
+        var offset = getScrollOffset();
+
+        if (pendingTargetId) {
+          var pendingTarget = document.getElementById(pendingTargetId);
+          if (pendingTarget) {
+            var destination = pendingTarget.getBoundingClientRect().top + window.pageYOffset - offset;
+            var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            destination = Math.max(0, Math.min(destination, maxScroll));
+            if (Math.abs(window.pageYOffset - destination) > 2) return;
+          }
+          pendingTargetId = null;
+          window.clearTimeout(clickTimer);
+        }
+
+        var current = null;
+        var currentTop = -Infinity;
+        var first = null;
+        var firstTop = Infinity;
+        var atBottom = window.pageYOffset + window.innerHeight >= document.documentElement.scrollHeight - 2;
+
+        targets.forEach(function (target) {
+          if (!target.getClientRects().length) return;
+          var top = target.getBoundingClientRect().top;
+          if (top < firstTop) {
+            first = target;
+            firstTop = top;
+          }
+          if ((top <= offset + 2 || (atBottom && top < window.innerHeight)) && top > currentTop) {
+            current = target;
+            currentTop = top;
+          }
+        });
+
+        if (current || first) setActive((current || first).id, true);
+      }
+
+      function scheduleHighlight() {
+        if (!frame) frame = window.requestAnimationFrame(updateHighlight);
+      }
+
+      function cancelPendingScroll() {
+        pendingTargetId = null;
+        window.clearTimeout(clickTimer);
+        scheduleHighlight();
+      }
+
+      function onResize() {
+        syncTargetOffsets();
+        if (activeTargetId) setActive(activeTargetId, true);
+        scheduleHighlight();
+      }
+
+      window.addEventListener('scroll', scheduleHighlight, { passive: true, signal: controller.signal });
+      window.addEventListener('resize', onResize, { signal: controller.signal });
+      window.addEventListener('wheel', cancelPendingScroll, { passive: true, signal: controller.signal });
+      window.addEventListener('touchstart', cancelPendingScroll, { passive: true, signal: controller.signal });
+      window.addEventListener('keydown', function (event) {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(event.key) !== -1) {
+          cancelPendingScroll();
+        }
+      }, { signal: controller.signal });
+
+      section.xmasOfferNavCleanup = function () {
+        controller.abort();
+        window.cancelAnimationFrame(frame);
+        window.clearTimeout(clickTimer);
+      };
+
+      document.addEventListener('shopify:section:unload', function (event) {
+        if (event.target.contains(root)) section.xmasOfferNavCleanup();
+      }, { signal: controller.signal });
+
+      syncTargetOffsets();
+      scheduleHighlight();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initialize, { once: true });
+    } else {
+      initialize();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "xmas Offer Nav",
+  "tag": "section",
+  "class": "xmas-offer-nav-section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#0b2a1d"
+    },
+    {
+      "type": "color",
+      "id": "active_color",
+      "label": "Active color",
+      "default": "#ffc107"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Inactive text color",
+      "default": "#b1bbb7"
+    },
+    {
+      "type": "color",
+      "id": "index_color",
+      "label": "Inactive number color",
+      "default": "#f6e5bd"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Navigation aria label",
+      "default": "Christmas offers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Navigation item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Buy More, Save More"
+        },
+        {
+          "type": "text",
+          "id": "target_id",
+          "label": "Anchor target ID",
+          "info": "Enter the section anchor without #, for example: buy-more-save-more",
+          "default": "buy-more-save-more"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "xmas Offer Nav",
+      "blocks": [
+        {
+          "type": "link",
+          "settings": {
+            "label": "Buy More, Save More",
+            "target_id": "buy-more-save-more"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Weekly Deals",
+            "target_id": "weekly-deals"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Spend $300+",
+            "target_id": "spend-300"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

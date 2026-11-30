@@ -32,6 +32,39 @@
         "ribbon_3": "shopify://shop_images/xmas-yellow.webp"
       }
     },
+    "xmas_offer_nav": {
+      "type": "xmas-offer-nav",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Buy More, Save More",
+            "target_id": "buy-more-save-more"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Weekly Deals",
+            "target_id": "weekly-deals"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Spend $300+",
+            "target_id": "spend-300"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "name": "xmas Offer Nav",
+      "settings": {}
+    },
     "xmas_collection_tabs": {
       "type": "xmas-collection-tabs",
       "blocks": {
@@ -71,12 +104,15 @@
         "collection_4"
       ],
       "name": "xmas Collection Tabs",
-      "settings": {}
+      "settings": {
+        "anchor_id": "buy-more-save-more"
+      }
     },
     "xmas_weekly_deals": {
       "type": "xmas-weekly-deals",
       "name": "xmas Weekly Deals",
       "settings": {
+        "anchor_id": "weekly-deals",
         "title": "Weekly Deals",
         "eyebrow": "ENDS SUNDAY 11:59 PM [TZ]",
         "countdown_title": "Time left on this week's picks",
@@ -164,6 +200,7 @@
       ],
       "name": "xmas Cart Savings",
       "settings": {
+        "anchor_id": "spend-300",
         "discount_title": "Extra $30 off $300+",
         "empty_note": "<p>Start with a flagship: <strong>Apex</strong> or <strong>Volcano</strong> unlocks the $30 on its own.</p>",
         "partial_note": "<p>The $30 comes off your whole order, so a <strong>&lcub;product_price&rcub;</strong> add-on really costs you only <strong>&lcub;after_savings&rcub;</strong>.</p>",
@@ -318,6 +355,7 @@
   "order": [
     "xmas_christmas_hero_PYeBqp",
     "xmas_ways_to_save",
+    "xmas_offer_nav",
     "xmas_collection_tabs",
     "xmas_weekly_deals",
     "xmas_cart_savings",

@@ -1,5 +1,9 @@
 # Shopify Theme 重构知识库
 
+2026-11-30：[Christmas Hero 移动端权益卡](logs/2026-11-30-xmas-hero-mobile-benefits.md)：恢复四项图标文案，按 Figma 改为两列卡片；仅调整移动端 CSS，复用已有图标与内容。
+
+2026-11-30：[圣诞页 Offer 导航](logs/2026-11-30-xmas-offer-nav.md)：新增 `xmas Offer Nav` 三档粘顶横向导航；Collection Tabs／Weekly Deals／Cart Savings 增加 `anchor_id` 锚点；移动端激活项自动左移，最右项可完整显示。
+
 2026-11-28：[修复 collection.best-seller.json 非法 JSON](logs/collection/2026-11-28-best-seller-json-fix.md)：`promotion_image` 的 `background_image` 后混入字面量 `\r\n`，改为真实换行，模板可正常解析。
 
 2026-11-28：[商品编辑弹窗恢复 Standard／Tall 尺码切换](logs/product-detail/2026-11-28-product-popup-size-toggle.md)：`product-edit-option` 打开的 AJAX 商品弹窗在 `main.js` `openPopup` 里补 `initPopupSizeToggle`，复用购物车弹窗的 `.variant-type-toggle`；Liquid 未改。
@@ -127,7 +131,7 @@
 
 修改前读取本入口、相关 project 文档、对应模块的四份文档；按模块／共享文件／关键词检索相关历史日志和 ADR，再阅读实际源码。跨模块修改必须读所有受影响模块。不能以文档代替源码核对。
 
-提交完整方案：目标、证据、文件范围、依赖影响、实施步骤、保留行为、验证方法、风险、回退方式和待确认项。业务代码必须取得用户对该方案的明确批准后才可修改。批准不自动延伸到其他文件、模块或线上发布。
+默认直接实施，不需要等待用户批准；先按任务范围核对目标和影响，再修改业务代码。只有用户明确说明“不改代码”“不动代码”“先给方案”或同等意思时，才只提交方案并等待指示。实施不自动延伸到其他模块、线上发布或未来任务。
 
 ## 增量维护
 

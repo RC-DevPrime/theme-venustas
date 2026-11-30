@@ -6,6 +6,10 @@
     color: #1a1a1a;
     font-family: var(--font-primary, 'Montserrat', sans-serif);
   }
+  #shopify-section-{{ section.id }} .xmas-anchor {
+    display: block;
+    height: 0;
+  }
   #shopify-section-{{ section.id }} .xmas-weekly-deals__inner { width: min(calc(100% - 40px), 1340px); margin: 0 auto; }
   #shopify-section-{{ section.id }} .xmas-weekly-deals__title { margin: 0 0 40px; color: #8f1226; font-size: 40px; font-weight: 800; line-height: 1.2; }
   #shopify-section-{{ section.id }} .xmas-weekly-deals__countdown {
@@ -123,6 +127,8 @@
 {% endstyle %}
 
 {% assign deals_collection = section.settings.collection %}
+{%- assign anchor_id = section.settings.anchor_id | strip | remove_first: '#' -%}
+{%- if anchor_id != blank -%}<span class="xmas-anchor" id="{{ anchor_id | escape }}" aria-hidden="true"></span>{%- endif -%}
 <xmas-weekly-deals id="xmas-weekly-{{ section.id }}" class="xmas-weekly-deals" data-end="{{ section.settings.end_time | escape }}" aria-label="{{ section.settings.title | default: deals_collection.title | escape }}">
   <div class="xmas-weekly-deals__inner">
     {% if section.settings.title != blank %}<h2 class="xmas-weekly-deals__title">{{ section.settings.title | escape }}</h2>{% endif %}
@@ -184,6 +190,13 @@
 {
   "name": "xmas Weekly Deals",
   "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Section anchor ID",
+      "info": "Used by the xmas Offer Nav. Keep it in sync with the nav block target.",
+      "default": "weekly-deals"
+    },
     { "type": "text", "id": "title", "label": "Title", "default": "Weekly Deals" },
     { "type": "text", "id": "eyebrow", "label": "Countdown caption", "default": "ENDS SUNDAY 11:59 PM [TZ]" },
     { "type": "text", "id": "countdown_title", "label": "Countdown title", "default": "Time left on this week's picks" },

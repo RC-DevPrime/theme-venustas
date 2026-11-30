@@ -6,6 +6,10 @@
     color: #f9f2e8;
     font-family: var(--font-primary, 'Montserrat', sans-serif);
   }
+  #shopify-section-{{ section.id }} .xmas-anchor {
+    display: block;
+    height: 0;
+  }
   #shopify-section-{{ section.id }} .xmas-collection-tabs__inner {
     width: min(calc(100% - 40px), 1340px);
     margin: 0 auto;
@@ -133,6 +137,8 @@
   }
 {% endstyle %}
 
+{%- assign anchor_id = section.settings.anchor_id | strip | remove_first: '#' -%}
+{%- if anchor_id != blank -%}<span class="xmas-anchor" id="{{ anchor_id | escape }}" aria-hidden="true"></span>{%- endif -%}
 <xmas-collection-tabs class="xmas-collection-tabs" aria-labelledby="xmas-collections-title-{{ section.id }}">
   <div class="xmas-collection-tabs__inner">
     <header class="xmas-collection-tabs__header">
@@ -188,7 +194,15 @@
 {
   "name": "xmas Collection Tabs",
   "max_blocks": 4,
-  "settings": [],
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Section anchor ID",
+      "info": "Used by the xmas Offer Nav. Keep it in sync with the nav block target.",
+      "default": "buy-more-save-more"
+    }
+  ],
   "blocks": [
     {
       "type": "collection",
