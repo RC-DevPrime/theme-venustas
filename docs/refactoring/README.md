@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-11-30：[商品弹窗特性行抽成 snippet](logs/2026-11-30-product-item-popup-features.md)：temperature · custom_tag 统一到 `product-item-popup-features`，两个弹窗复用；字号 12px、Montserrat 400、颜色 ` #515151)`。
+
 2026-11-30：[两个编辑弹窗 Add To Cart 点击与加载反馈](logs/2026-11-30-popup-atc-adding-state.md)：新增 `setAtcButtonBusy()`，点击后保持红底、文案变 `Adding…` 并加白色小 spinner；去掉弹窗按钮的 hover 变黑；修正 `popup-cart.css` 中 `.is-loading` 把文案设成透明导致看不到 `Adding…` 的旧规则。
 
 2026-11-30：[编辑弹窗价格与选项不一致、切换不刷新](logs/2026-11-30-cart-edit-popup-variant-price.md)：`edit-product-variant` 改用调用方传入的 `selected_variant` 决定高亮项；两个弹窗价格统一为变体单价并在选项点击时同步（`syncPopupItemPrice`），商品页弹窗打开时按页面当前变体对齐；去掉 `From` 前缀。

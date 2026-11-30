@@ -1,0 +1,13 @@
+{%- if product != blank -%}
+  {%- liquid
+    assign popup_temperature = product.metafields.custom.temperature.value | default: product.metafields.custom.temperature | strip_html | strip
+    assign popup_tag = product.metafields.custom.custom_tag.value | default: product.metafields.custom.custom_tag | strip_html | strip
+  -%}
+  {%- if popup_temperature != blank or popup_tag != blank -%}
+    <p class="product-popup-features">
+      {%- if popup_temperature != blank -%}{{ popup_temperature | escape }}{%- endif -%}
+      {%- if popup_temperature != blank and popup_tag != blank %} · {% endif -%}
+      {%- if popup_tag != blank -%}{{ popup_tag | escape }}{%- endif -%}
+    </p>
+  {%- endif -%}
+{%- endif -%}
