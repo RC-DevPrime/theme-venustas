@@ -1,12 +1,22 @@
 # Shopify Theme 重构知识库
 
+2026-11-30：[两个编辑弹窗 Add To Cart 点击与加载反馈](logs/2026-11-30-popup-atc-adding-state.md)：新增 `setAtcButtonBusy()`，点击后保持红底、文案变 `Adding…` 并加白色小 spinner；去掉弹窗按钮的 hover 变黑；修正 `popup-cart.css` 中 `.is-loading` 把文案设成透明导致看不到 `Adding…` 的旧规则。
+
+2026-11-30：[编辑弹窗价格与选项不一致、切换不刷新](logs/2026-11-30-cart-edit-popup-variant-price.md)：`edit-product-variant` 改用调用方传入的 `selected_variant` 决定高亮项；两个弹窗价格统一为变体单价并在选项点击时同步（`syncPopupItemPrice`），商品页弹窗打开时按页面当前变体对齐；去掉 `From` 前缀。
+
 2026-11-28：[修复 collection.best-seller.json 非法 JSON](logs/collection/2026-11-28-best-seller-json-fix.md)：`promotion_image` 的 `background_image` 后混入字面量 `\r\n`，改为真实换行，模板可正常解析。
 
 2026-11-28：[商品编辑弹窗恢复 Standard／Tall 尺码切换](logs/product-detail/2026-11-28-product-popup-size-toggle.md)：`product-edit-option` 打开的 AJAX 商品弹窗在 `main.js` `openPopup` 里补 `initPopupSizeToggle`，复用购物车弹窗的 `.variant-type-toggle`；Liquid 未改。
 
 2026-11-28：[商品页导航粘顶位置修正](logs/product-detail/2026-11-28-product-nav-sticky-offset.md)：`product-nav` 粘顶 top 改为“Header 高度 + 公告栏 38px”（桌面 106／移动 78），滚动态不再隐藏 Header。
 
+2026-11-28：[编辑弹窗商品信息区：价格、特性与促销行](logs/2026-11-28-popup-product-summary.md)：编辑弹窗用选中变体单价（price_varies 加 From），购物车弹窗用行总价并随变体/数量重算；移除 Save，新增 temperature · custom_tag 特性行与 product-card-promotion 促销行。
+
+2026-11-28：[商品页导航粘顶位置修正](logs/product-detail/2026-11-28-product-nav-sticky-offset.md)：`product-nav` 粘顶 top 改为“Header 高度 + 公告栏 38px”（桌面 106／移动 78），滚动态不再隐藏 Header。
+
 2026-11-28：[集合促销 Box 移动端背景图](logs/collection/2026-11-28-promotion-box-mobile-image.md)：Promotion Box - Image／Sale 各增加移动端背景图设置，≤899px 切换，留空回退桌面图。
+
+2026-11-28：[编辑弹窗移动端底部抽屉样式](logs/2026-11-28-popup-nav-new-mobile-style.md)：两个编辑弹窗移动端参考 product-nav-new，改为非全屏底部抽屉、98px 商品摘要、灰色变体区、固定 ATC；桌面 600px 不变，数量留在滚动区。
 
 2026-11-28：[公告栏链接下划线与倒计时精简](logs/header/2026-11-28-announcement-link-underline-countdown.md)：整段 `link` 包裹不画下划线、富文本内嵌 `<a>` 才带下划线；倒计时去掉秒，数字改主题色加粗。
 
@@ -121,7 +131,7 @@
 
 修改前读取本入口、相关 project 文档、对应模块的四份文档；按模块／共享文件／关键词检索相关历史日志和 ADR，再阅读实际源码。跨模块修改必须读所有受影响模块。不能以文档代替源码核对。
 
-提交完整方案：目标、证据、文件范围、依赖影响、实施步骤、保留行为、验证方法、风险、回退方式和待确认项。业务代码必须取得用户对该方案的明确批准后才可修改。批准不自动延伸到其他文件、模块或线上发布。
+默认直接实施，不需要等待用户批准；先按任务范围核对目标和影响，再修改业务代码。只有用户明确说明“不改代码”“不动代码”“先给方案”或同等意思时，才只提交方案并等待指示。实施不自动延伸到其他模块、线上发布或未来任务。
 
 ## 增量维护
 

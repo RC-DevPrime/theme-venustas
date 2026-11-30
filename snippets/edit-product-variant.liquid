@@ -3,12 +3,13 @@
   assign variants_option1_arr = product.variants | map: 'option1'
   assign variants_option2_arr = product.variants | map: 'option2'
   assign variants_option3_arr = product.variants | map: 'option3'
+  assign variant_for_options = selected_variant | default: product.selected_or_first_available_variant
 %}
 
 <div class="nav-variants variants">
   <div class="no-js-hidden variants">
     {% for option in product.options_with_values %}
-      {% assign selected_option_value = product.selected_or_first_available_variant.options[forloop.index0] %}
+      {% assign selected_option_value = variant_for_options.options[forloop.index0] %}
 
       {% if option.name != 'Color' %}
         <fieldset
@@ -30,14 +31,14 @@
                     assign option_disabled = false
                   endif
                 elsif option.position == 2
-                  if variants_option1_arr[option_index] == product.selected_or_first_available_variant.option1
+                  if variants_option1_arr[option_index] == variant_for_options.option1
                     if variants_option2_arr[option_index] == value and variants_available_arr[option_index]
                       assign option_disabled = false
                     endif
                   endif
                 elsif option.position == 3
-                  if variants_option1_arr[option_index] == product.selected_or_first_available_variant.option1
-                    if variants_option2_arr[option_index] == product.selected_or_first_available_variant.option2
+                  if variants_option1_arr[option_index] == variant_for_options.option1
+                    if variants_option2_arr[option_index] == variant_for_options.option2
                       if variants_option3_arr[option_index] == value and variants_available_arr[option_index]
                         assign option_disabled = false
                       endif
@@ -90,14 +91,14 @@
                     assign option_disabled = false
                   endif
                 elsif option.position == 2
-                  if variants_option1_arr[option_index] == product.selected_or_first_available_variant.option1
+                  if variants_option1_arr[option_index] == variant_for_options.option1
                     if variants_option2_arr[option_index] == value and variants_available_arr[option_index]
                       assign option_disabled = false
                     endif
                   endif
                 elsif option.position == 3
-                  if variants_option1_arr[option_index] == product.selected_or_first_available_variant.option1
-                    if variants_option2_arr[option_index] == product.selected_or_first_available_variant.option2
+                  if variants_option1_arr[option_index] == variant_for_options.option1
+                    if variants_option2_arr[option_index] == variant_for_options.option2
                       if variants_option3_arr[option_index] == value and variants_available_arr[option_index]
                         assign option_disabled = false
                       endif
@@ -159,7 +160,7 @@
             {% assign swatch_file_url = color_value_raw | handle | append: '.png' | file_url %}
 
             <span
-              class="nav-variants-selector color {% if option.selected_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
+              class="nav-variants-selector color {% if selected_option_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
               data-id="nav-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}"
               data-option-value="{{ value | escape }}"
             >
@@ -180,7 +181,7 @@
                 name="nav-{{ option.name }}"
                 value="{{ value | escape }}"
                 form="{{ product_form_id }}"
-                {% if option.selected_value == value %}checked{% endif %}
+                {% if selected_option_value == value %}checked{% endif %}
               >
             </span>
 

@@ -1,3 +1,30 @@
+// Add To Cart busy state for the edit popups (same feedback as product-nav-new):
+// the label switches to "Adding…" and the button becomes non-interactive.
+function setAtcButtonBusy($btn, busy) {
+  if (!$btn || !$btn.length) return;
+
+  const $label = $btn.find('span').first();
+
+  if (busy) {
+    if ($label.length) {
+      if ($label.data('atcIdleLabel') === undefined) {
+        $label.data('atcIdleLabel', $label.text());
+      }
+      $label.text('Adding…');
+    }
+
+    $btn.addClass('is-loading').attr('aria-busy', 'true');
+    $btn.find('.atc-overlay').removeClass('show').css('display', 'none');
+  } else {
+    if ($label.length && $label.data('atcIdleLabel') !== undefined) {
+      $label.text($label.data('atcIdleLabel'));
+    }
+
+    $btn.removeClass('is-loading').removeAttr('aria-busy');
+    $btn.find('.atc-overlay').removeClass('show').css('display', '');
+  }
+}
+
 $(document).ready(function() {
     
 
@@ -432,6 +459,7 @@ $(document).on('click', '.form-btn.popup-atc .btn-atc', function (e) {
 
   $popup.addClass('open');
   $('body').addClass('no-scroll');
+  $(document).trigger('popup:opened', [$popup]);
 });
 
 // (Optional) close handlers
@@ -552,19 +580,38 @@ $(function () {
   // -------------------------
   // Popup open/close
   // -------------------------
-  function openPopup($popup) {
+  function initOpenedPopup($popup) {
     if (!$popup || !$popup.length) return;
-    $popup.addClass('open');
-    $('body').addClass('no-scroll');
 
     // Init variants UI every time we open (safe)
     initPopupSizeToggle($popup);
     refreshPopupVariantUI($popup);
+
+    // Match the variant the page currently has selected, then price it.
+    syncPopupToPageVariant($popup);
+    $popup.find('.product-update-item').each(function () {
+      syncPopupItemPrice($(this));
+    });
   }
+
+  function openPopup($popup) {
+    if (!$popup || !$popup.length) return;
+    $popup.addClass('open');
+    $('body').addClass('no-scroll');
+    initOpenedPopup($popup);
+  }
+
+  // Product page popup is opened directly by data-popup-id, so hook that too.
+  $(document).on('popup:opened', function (e, $popup) {
+    initOpenedPopup($popup);
+  });
 
   function closePopup($popup) {
     if (!$popup || !$popup.length) return;
     $popup.removeClass('open is-loading');
+    $popup.find('.btn-main').each(function () {
+      setAtcButtonBusy($(this), false);
+    });
     $('body').removeClass('no-scroll');
   }
 
@@ -967,6 +1014,100 @@ $(function () {
     if (!applyType(initialType)) applyType(initialType === 'tall' ? 'standard' : 'tall');
   }
 
+  function formatPopupPrice(cents) {
+    const amount = Number(cents) || 0;
+    if (window.Shopify && Shopify.formatMoney) {
+      return Shopify.formatMoney(amount, Shopify.money_format);
+    }
+    return '$' + (amount / 100).toFixed(2);
+  }
+
+  function getItemSelections($item) {
+    const selections = {};
+
+    $item.find('fieldset.variant[data-option-position]').each(function () {
+      const $fs = $(this);
+      const pos = parseInt($fs.attr('data-option-position'), 10);
+      const val = $fs.find('input.nav-variant-radio:checked').first().val();
+
+      if (pos && val) selections[pos] = String(val);
+    });
+
+    return selections;
+  }
+
+  function findVariantBySelections(variants, selections) {
+    const keys = Object.keys(selections);
+    if (!variants || !keys.length) return null;
+
+    const matches = variants.filter(function (v) {
+      return keys.every(k => String(v['option' + k]) === selections[k]);
+    });
+
+    return matches.filter(v => v.available)[0] || matches[0] || null;
+  }
+
+  // Keep the popup price on the variant its option chips show. Runs on every
+  // option click so both popups (product page / cart) stay in sync.
+  function syncPopupItemPrice($item) {
+    if (!$item || !$item.length) return;
+
+    const $popup = $item.closest('.product-update.popup-modal');
+    const variants = parsePopupVariants($popup);
+    if (!variants) return;
+
+    const variant = findVariantBySelections(variants, getItemSelections($item));
+    if (!variant) return;
+
+    const $final = $item.find('.product-price .final').first();
+    const $original = $item.find('.product-price .original').first();
+    if (!$final.length) return;
+
+    // The popup always shows one concrete variant, so no "From" prefix.
+    $final.find('.price-from').remove();
+
+    const $price = $final.find('.money').first().length ? $final.find('.money').first() : $final;
+    $price.text(formatPopupPrice(variant.price));
+
+    if ($original.length) {
+      if (variant.compare_at_price > variant.price) {
+        const $cap = $original.find('.money').first().length ? $original.find('.money').first() : $original;
+        $cap.text(formatPopupPrice(variant.compare_at_price));
+        $original.removeAttr('hidden').show();
+      } else {
+        $original.hide();
+      }
+    }
+  }
+
+  // The product page popup is rendered server-side with the default variant,
+  // so align it with the variant the page form currently has selected.
+  function syncPopupToPageVariant($popup) {
+    if (!$popup || !$popup.length) return;
+    if ($popup.closest('#popup-cart, .main-cart').length) return;
+
+    const pageVariantId = normalizeVariantId(
+      $('#main-product-id').val() ||
+        $('#main-product-id-nav').val() ||
+        $('.main-product-main-id').first().val()
+    );
+    if (!pageVariantId) return;
+
+    const variants = parsePopupVariants($popup);
+    if (!variants) return;
+
+    const variant = variants.filter(v => normalizeVariantId(v.id) === pageVariantId)[0];
+    if (!variant) return;
+
+    $popup.find('fieldset.variant[data-option-position]').each(function () {
+      const $fs = $(this);
+      const pos = parseInt($fs.attr('data-option-position'), 10);
+      const val = pos ? variant['option' + pos] : '';
+
+      if (val) setSelectedValue($fs, val);
+    });
+  }
+
   $(document).on('click', '.product-update.popup-modal .nav-variants-selector', function (e) {
     e.preventDefault();
 
@@ -981,6 +1122,7 @@ $(function () {
 
     setSelectedValue($fs, val);
     refreshPopupVariantUI($popup);
+    syncPopupItemPrice($opt.closest('.product-update-item'));
   });
 
   $(document).on('change', '.product-update.popup-modal input.nav-variant-radio', function () {
@@ -995,6 +1137,7 @@ $(function () {
 
     setSelectedValue($fs, val);
     refreshPopupVariantUI($popup);
+    syncPopupItemPrice($radio.closest('.product-update-item'));
   });
 
   function normalizeVariantId(id) {
@@ -1099,6 +1242,8 @@ $(function () {
       return;
     }
 
+    if ($btn.hasClass('is-loading')) return;
+
     refreshPopupVariantUI($popup);
 
     const variants = parsePopupVariants($popup);
@@ -1125,9 +1270,7 @@ $(function () {
     const lineKey = $popup.attr('data-line-key') || $btn.attr('data-line-key');
     const currentVariantId = normalizeVariantId($popup.attr('data-current-variant-id') || $btn.attr('data-current-variant-id'));
 
-    $btn.addClass('is-loading');
-    $btn.find('.atc-overlay').addClass('show').css('display', 'flex');
-    $btn.css('pointer-events', 'none');
+    setAtcButtonBusy($btn, true);
 
     getCart()
       .then(function (cart) {
@@ -1170,12 +1313,9 @@ $(function () {
       })
       .then(function () {
         $btn.removeClass('is-loading');
-        $btn.find('.atc-overlay').removeClass('show').css('display', '');
-        $btn.css('pointer-events', '');
+        setAtcButtonBusy($btn, false);
       }, function () {
-        $btn.removeClass('is-loading');
-        $btn.find('.atc-overlay').removeClass('show').css('display', '');
-        $btn.css('pointer-events', '');
+        setAtcButtonBusy($btn, false);
       });
   });
 
@@ -1311,27 +1451,33 @@ $(function () {
       });
     }
 
-    function updatePriceImageForPopup($popup, variant) {
+    function formatPopupMoney(cents) {
+      const amount = Number(cents) || 0;
+      if (window.Shopify && Shopify.formatMoney) {
+        return Shopify.formatMoney(amount, Shopify.money_format);
+      }
+      return '$' + (amount / 100).toFixed(2);
+    }
+
+    function updatePriceImageForPopup($item, variant) {
       if (!variant) return;
 
-      const $price = $popup.find('.product-price .final .money').first();
-      const $cap = $popup.find('.product-price .original .money').first();
-      const $img = $popup.find('.product-featured-image img').first();
+      const $final = $item.find('.product-price .final').first();
+      const $original = $item.find('.product-price .original').first();
+      const $price = $final.find('.money').first().length ? $final.find('.money').first() : $final;
+      const $cap = $original.find('.money').first().length ? $original.find('.money').first() : $original;
+      const $img = $item.find('.product-featured-image img').first();
 
       if ($price.length) {
-        if (window.Shopify && Shopify.formatMoney) {
-          $price.text(Shopify.formatMoney(variant.price, Shopify.money_format));
-        } else {
-          $price.text('$' + (variant.price / 100).toFixed(2));
-        }
+        $price.text(formatPopupMoney(variant.price));
       }
 
-      if ($cap.length) {
+      if ($original.length) {
         if (variant.compare_at_price > variant.price) {
-          $cap.text('$' + (variant.compare_at_price / 100).toFixed(2));
-          $cap.closest('.original').show();
+          $cap.text(formatPopupMoney(variant.compare_at_price));
+          $original.removeAttr('hidden').show();
         } else {
-          $cap.closest('.original').hide();
+          $original.hide();
         }
       }
 
@@ -1349,20 +1495,22 @@ $(function () {
 
         $fs.find('.nav-variants-selector').each(function () {
           const $sel = $(this);
-          const value = $sel.data('option-value');
+          // Read the raw attribute: jQuery .data() coerces numeric strings ("2" -> 2),
+          // which would never equal the string option values from the variants JSON.
+          const value = String($sel.attr('data-option-value') || '');
           if (!value) return;
 
           const enabled = variants.some(v => {
             if (!v.available) return false;
-            if (v[`option${pos}`] !== value) return false;
+            if (String(v[`option${pos}`]) !== value) return false;
 
             return Object.keys(selection).every(k => {
               if (Number(k) === pos) return true;
-              return v[`option${k}`] === selection[k];
+              return String(v[`option${k}`]) === String(selection[k]);
             });
           });
 
-          const $radio = $fs.find(`.nav-variant-radio[value="${value}"]`);
+          const $radio = findRadioByValue($fs, value);
 
           if (enabled) {
             $sel.removeClass('disabled');
@@ -1375,11 +1523,33 @@ $(function () {
       });
     }
 
+    function findRadioByValue($fieldset, value) {
+      return $fieldset.find('.nav-variant-radio').filter(function () {
+        return String($(this).val()) === String(value);
+      });
+    }
+
+    function findVariantForItemPrice($item, variants) {
+      const available = findVariantForItem($item, variants);
+      if (available) return available;
+
+      const selection = getItemSelection($item);
+      const keys = Object.keys(selection);
+      if (!keys.length) return null;
+
+      return variants.find(v => keys.every(k => v[`option${k}`] === selection[k])) || null;
+    }
+
     function refreshItemState($item, variants, $popup) {
-      recomputeAvailabilityForItem($item, variants);
-      updateVariantInfoForItem($item);
-      const variant = findVariantForItem($item, variants);
-      updatePriceImageForPopup($popup, variant);
+      try {
+        recomputeAvailabilityForItem($item, variants);
+        updateVariantInfoForItem($item);
+      } catch (e) {
+        console.warn('Popup variant state update failed', e);
+      }
+
+      // Price must follow the selected variant even if the availability pass above failed.
+      updatePriceImageForPopup($item, findVariantForItemPrice($item, variants));
     }
 
 
@@ -1490,7 +1660,7 @@ $(function () {
 
         const val = $sel.data('option-value');
         const $fs = $sel.closest('fieldset.variant');
-        const $radio = $fs.find(`.nav-variant-radio[value="${val}"]`);
+        const $radio = findRadioByValue($fs, val);
         if (!$radio.length || $radio.prop('disabled')) return;
 
         $fs.find('.nav-variants-selector').removeClass('selected');
@@ -1543,14 +1713,15 @@ $(function () {
       if (lineKey) $popup.data('line-key', lineKey);
 
       const variantId = parseInt(String(lineKey).split(':')[0], 10);
-      const currentVariant = variants.find(v => v.id === variantId) || variants[0];
+      const currentVariant = variants.find(v => v.id === variantId) || variants[0] || null;
 
       $firstItem.find('fieldset.variant').each(function () {
+        if (!currentVariant) return;
         const $fs = $(this);
         const pos = $fs.data('option-position');
         const val = currentVariant[`option${pos}`];
 
-        const $radio = $fs.find(`.nav-variant-radio[value="${val}"]`);
+        const $radio = findRadioByValue($fs, val);
         if ($radio.length) {
           $fs.find('.nav-variant-radio').prop('checked', false);
           $radio.prop('checked', true);
@@ -1562,6 +1733,7 @@ $(function () {
       });
 
       initPopupItem($firstItem, variants, $popup, true);
+      updatePriceImageForPopup($firstItem, findVariantForItemPrice($firstItem, variants));
     });
 
 
@@ -1646,11 +1818,13 @@ $(function () {
     $(document).on('click', `${CART_SCOPE} .btn-main`, function (e) {
       e.preventDefault();
 
-      const $popup = $(this).closest('.product-update.popup-modal');
+      const $btn = $(this);
+      const $popup = $btn.closest('.product-update.popup-modal');
       const variants = getPopupVariants($popup);
       const lineKey = $popup.data('line-key');
 
       if (!lineKey || !variants) return;
+      if ($btn.hasClass('is-loading')) return;
 
       const groups = {};
       $popup.find('.product-update-item').each(function () {
@@ -1665,6 +1839,7 @@ $(function () {
       });
 
       $popup.addClass('is-loading');
+      setAtcButtonBusy($btn, true);
 
       getCartData()
         .done(function (cart) {
@@ -1690,16 +1865,19 @@ $(function () {
             data: { updates: updates },
             success() {
               $popup.removeClass('open is-loading');
+              setAtcButtonBusy($btn, false);
               $('body').removeClass('no-scroll');
               if (window.refreshCart) refreshCart();
             },
             error() {
               $popup.removeClass('is-loading');
+              setAtcButtonBusy($btn, false);
             }
           });
         })
         .fail(function () {
           $popup.removeClass('is-loading');
+          setAtcButtonBusy($btn, false);
         });
 
     });

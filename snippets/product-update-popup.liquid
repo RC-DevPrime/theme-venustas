@@ -1,6 +1,6 @@
 
 <div class="popup-overlay"></div>
-<div class="popup-content">
+<div class="popup-content cart-edit-popup">
     <div class="popup-header justify-content-between px-lg-4 px-md-4 px-sm-3 pb-2">
         <h4 class="pp-bold pretitle f-black">
             Edit Option
@@ -42,48 +42,25 @@
                     </h3>
                     <div class="product-price pb-lg-3 pb-md-3 pb-sm-2">
                         <span class="final">
-                            {{ item.final_line_price | money | prepend: curSym }}
+                            <span class="money">{{ active_variant.price | money | prepend: curSym }}</span>
                         </span>
-                        
-                        {% assign final_compare = item.quantity | times: item.variant.compare_at_price  %}
-                        {% if final_compare > 0 %}
-                            <span class="original">
-                                {{ final_compare | money | prepend: curSym }}
-                            </span>
-
-                            {% assign totalLess = totalLess | plus: final_compare %}
-                        {% else %}
-                            {% assign totalLess = totalLess | plus: item.final_line_price %}
-                        {% endif %}
-                        
-                        {% assign discounted_price = item.total_discount %}
-
-                        {% assign totalSavings = 0 %}
-
-                        {% assign compare_price = item.variant.compare_at_price %}
-                        {% assign original_price = item.variant.price %}
-                        {% assign final_price = item.final_price %}
-                        {% assign quantity = item.quantity %}
-                        
-                        {% if compare_price > original_price %}
-                        {% assign price_saving = compare_price | minus: original_price %}
-                        {% else %}
-                        {% assign price_saving = 0 %}
-                        {% endif %}
-                    
-                        {% assign additional_discount = original_price | minus: final_price %}
-                    
-                        {% assign savings_per_item = price_saving | plus: additional_discount %}
-                        {% assign savings_total = savings_per_item | times: quantity %}
-                        {% assign totalSavings = totalSavings | plus: savings_total %}
-                        
-                        {% if totalSavings > 0 %}
-                            <span class="discounted">
-                            Save {{ totalSavings | money_without_trailing_zeros | prepend: curSym }}
-                            </span>
-                        {% endif %}
-
+                        <span class="original"{% unless active_variant.compare_at_price > active_variant.price %} hidden{% endunless %}>
+                            <span class="money">{{ active_variant.compare_at_price | money | prepend: curSym }}</span>
+                        </span>
                     </div>
+
+                    {%- liquid
+                        assign popup_temperature = product.metafields.custom.temperature.value | default: product.metafields.custom.temperature | strip_html | strip
+                        assign popup_tag = product.metafields.custom.custom_tag.value | default: product.metafields.custom.custom_tag | strip_html | strip
+                    -%}
+                    {%- if popup_temperature != blank or popup_tag != blank -%}
+                        <p class="product-popup-features">
+                            {%- if popup_temperature != blank -%}{{ popup_temperature | escape }}{%- endif -%}
+                            {%- if popup_temperature != blank and popup_tag != blank %} · {% endif -%}
+                            {%- if popup_tag != blank -%}{{ popup_tag | escape }}{%- endif -%}
+                        </p>
+                    {%- endif -%}
+                    {% render 'product-card-promotion', product: product %}
 
 
                     {% unless product.has_only_default_variant %}
@@ -117,7 +94,7 @@
             </div>
         </div>
         <div class="col-12">
-            <div class="bottom-container pt-lg-3 pt-md-3 pt-sm-2">
+            <div class="cart-add-more-row">
                 <div class=" col-lg-11 mx-auto">
                     <div class="btn-add-more">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24.771" height="24.771" viewBox="0 0 24.771 24.771" style="transform: rotate(45deg);">
@@ -129,14 +106,16 @@
                         </span>
                     </div>
                 </div>
-                <div class="btn-hover btn-main w-100 mt-lg-4 mt-md-4 mt-sm-3 text-center">
-                    <span class="pp-semibold body-lg f-white">
-                        Add To Cart                            
-                    </span>
-                    <div class="atc-overlay">
-                        <div class="atc-spinner"></div>
-                    </div>
-                </div>
+            </div>
+        </div>
+    </div>
+    <div class="cart-atc-footer">
+        <div class="btn-hover btn-main w-100 text-center">
+            <span class="pp-semibold body-lg f-white">
+                Add To Cart
+            </span>
+            <div class="atc-overlay">
+                <div class="atc-spinner"></div>
             </div>
         </div>
     </div>
