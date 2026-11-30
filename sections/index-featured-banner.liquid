@@ -1,16 +1,17 @@
 {% style %}
+    .featured-inner-container{
+        margin: 50px 0;
+        background: #F5F5F5;
+    }
     .featured-banner-section{
         content-visibility:auto;
         contain-intrinsic-size: 1px 760px;
     }
     .featured-banner-section .featured-inner-section{
-        background: #F3F3F3;
-        border-radius: 16px 16px 16px 16px;
-        height:560px;
+        max-width:1720px;
+        margin:0 auto;
+        width:calc(100% - 100px);
         overflow:hidden;
-    }
-    .featured-banner-section .height-content{
-        height:400px;
     }
     .featured-banner-section .flow-images{
         --bs-gutter-x:1rem;
@@ -37,6 +38,17 @@
         height: 180px;
         margin-top:-5% !important;
     }
+    .featured-banner-section .featured-title{
+        font-size: 34px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom:30px;
+    }
+    .featured-banner-section .featured-btn-label{
+        font-size: 18px;
+        color:#fff;
+    }
+    
     /* FOR MOBILE PHONE */
     @media only screen and (max-width: 768px) {
         .featured-banner-section .featured-inner-section{
@@ -63,7 +75,7 @@
     }
 
 {% endstyle %}
-<div class="container section-content ">
+<div class="featured-inner-container">
     <div class="featured-inner-section">
         <div class="row h-100 align-items-center">
             <div class="col-lg-6 col-md-6 col-sm-12 vertical-animation-container">
@@ -144,11 +156,11 @@
             </div>
             <div class="col-lg-6 col-md-6 col-sm-12 h-100">
                 <div class="m-auto d-flex flex-column gap-2 height-content justify-content-center h-100" style="width: fit-content;">
-                    <div class="section-title pp-bold title-sm text-center">
+                    <div class="featured-title">
                         {{ section.settings.heading }}
                     </div>
                     <a href="{{ section.settings.link }}" class="section-btn btn-hover btn-main btn-no-animation mx-auto py-lg-3 py-md-3 py-sm-1 px-lg-4 px-md-4 px-sm-4">
-                        <span class="pp-medium body-sm l-h-normal">
+                        <span class="featured-btn-label">
                             {{ section.settings.btn_label }}
                         </span>
                     </a>
