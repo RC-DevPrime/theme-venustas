@@ -55,4 +55,5 @@
 - 用户提供 18 张图片与三个 tab 的标题，按 tab 顺序填入 `templates/index.json` 的同一 section 实例（保留编辑器已生成的 block key 与 block_order）：Tab 1 = index-fit_1…6（Heated Vests／Heated Jackets／Heated Hoodies／Gloves & Socks／Kids／Battery & More），Tab 2 = index-fit_7…12（Hunting／Motorcycle／Extreme Cold／Skiing／Work／Golf），Tab 3 = index-fit_13…18（Hand Warmers／Heated Socks／Heated Beanie／Heated Gloves／Scarf & Shawl／Gift Cards）。
 - 图片按主题惯例写 `shopify://shop_images/<文件>.webp`（文件在 Content → Files），靠 `image_tag` 输出 270/400/540/640 多尺寸 srcset；实测 CDN 文件名 1–9 无前导零、10–18 为两位数字（用户描述的 `index-fit_01` 实际是 `index-fit_1`），18 个地址逐个校验均返回 200。
 - section 增加图片兜底分支：图片为对象时用 `image_tag`，为 http 字符串时输出普通 `<img width height>`，其它未解析引用不输出图片，避免破图。
-- 校验：`templates/index.json` 去注释后 `JSON.parse` 通过，blocks 与 block_order 均 18 项，按 tab 分组顺序与三张截图一致；section 的 `if/for` 计数一致、脚本 `node --check` 通过。未启动浏览器验证图片是否解析。
+- 渲染修复：首次上线报 `Liquid error (sections/index-heated-fit line 234): input to image_tag must be an image_url`，说明 `shopify://shop_images/` 在该实例下解析出的对象有 `width` 但不是标准 image drop。改为不依赖 `image_tag`：依次取 `.src` / `.url` / 原字符串得到 CDN 地址，仅当地址含 `//` 时输出 `<img>`，并用 `&width=`（无查询参时用 `?width=`）拼出 270/400/640 的 srcset；CDN 实测 `width` 参数生效（原始 42918 字节 → 270 宽 16597 字节）。
+- 校验：`templates/index.json` 去注释后 `JSON.parse` 通过，blocks 与 block_order 均 18 项，按 tab 分组顺序与三张截图一致；section 的 `if/for/unless` 计数一致、脚本 `node --check` 通过。未启动浏览器验证图片是否解析。
