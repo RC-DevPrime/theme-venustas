@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-11-30：[新增首页 Find you Heated Fit 分类网格](logs/2026-11-30-index-heated-fit.md)：新增 `index-heated-fit`，3 个可编辑 tab 各 6 张卡片，网格 6 列（合计最大 1720）／移动 2 列正方形；卡片文案 22px 大写白字，hover 变主题色且图片 `scale(1.04)`；模板插在 Tab Product List 之后。
+
 2026-11-30：[首页产品标签页按新 Figma 改造](logs/2026-11-30-index-product-tabs-redesign.md)：tab 改 36 高／6px 圆角／1px 边框的品牌色实底样式，桌面箭头移到 tab 行右侧（40px 圆、`rgba(185,50,5,.12)` 底、16px chevron）；箭头改为整段一组并按激活 panel 控制，删除按商品图居中的定位逻辑。
 
 2026-11-30：[商品弹窗特性行抽成 snippet](logs/2026-11-30-product-item-popup-features.md)：temperature · custom_tag 统一到 `product-item-popup-features`，两个弹窗复用；字号 12px、Montserrat 400、颜色 `var(--Venustas-5, #515151)`。
