@@ -71,6 +71,12 @@
     gap: 14px;
   }
 
+  #shopify-section-{{ section.id }} .xmas-hero__bottom {
+    --heatingP-button-bg: #ffc857;
+    --heatingP-button-bg-hover: #f0b53f;
+    --heatingP-button-color: #fff;
+  }
+
   #shopify-section-{{ section.id }} .xmas-hero__eyebrow {
     display: flex;
     align-items: center;
@@ -129,19 +135,10 @@
   }
 
   #shopify-section-{{ section.id }} .xmas-hero__button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 200px;
-    height: 48px;
-    border-radius: 6px;
-    background: #ffc857;
-    color: #fff;
+    min-width: 0;
+    min-height: 48px;
     font-size: 16px;
-    font-weight: 600;
-    line-height: 1.2;
-    text-align: center;
-    text-decoration: none;
   }
 
   #shopify-section-{{ section.id }} .xmas-hero__button:focus-visible {
@@ -402,7 +399,7 @@
         </div>
 
         <div class="xmas-hero__bottom">
-          <a class="xmas-hero__button" href="{{ button_link | escape }}">Shop the Sale</a>
+          {%- render 'heatingP-button', label: 'Shop the Sale', url: button_link, variant: 'primary', class: 'xmas-hero__button' -%}
           <p class="xmas-hero__note">Applied in cart · Order by Dec 15 for Christmas</p>
         </div>
       </div>

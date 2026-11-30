@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-11-30：[圣诞页 Hero CTA 接入 heatingP-button](logs/2026-11-30-xmas-hero-heatingP-button.md)：Shop the Sale 改由 heatingP-button 渲染，父级 `.xmas-hero__bottom` 传入黄底、hover 黄与白字变量；保留 200×48 尺寸与移动端满宽。
+
 2026-11-30：[圣诞页 Add to Cart 接入 heatingP-button](logs/2026-11-30-xmas-atc-heatingP-button.md)：旗舰礼赠与购物车推荐加购按钮复用 heatingP-button 的 label/icon/变体，颜色改由父级 CSS 变量控制；购物车推荐 best fit 用 primary，其余用 secondary。
 
 2026-11-30：[Christmas Hero 移动端权益卡](logs/2026-11-30-xmas-hero-mobile-benefits.md)：恢复四项图标文案，按 Figma 改为两列卡片；仅调整移动端 CSS，复用已有图标与内容。
