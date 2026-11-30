@@ -230,29 +230,9 @@
                 <li class="index-heated-fit__cell" {{ block.shopify_attributes }}>
                   <{{ card_tag }} class="index-heated-fit__card"{% if block.settings.link != blank %} href="{{ block.settings.link }}"{% endif %}>
                     {%- assign card_image = block.settings.image -%}
-                    {%- assign card_url = card_image | append: '' -%}
-                    {%- unless card_url contains 'cdn.shopify.com' or card_url contains 'shopify://shop_images/' -%}
-                      {%- assign card_url = card_image.src | default: card_image.url -%}
-                      {%- if card_url == blank and card_image != blank -%}
-                        {%- assign card_url = card_image | file_url -%}
-                      {%- endif -%}
-                    {%- endunless -%}
-                    {%- if card_url contains 'shopify://shop_images/' -%}
-                      {%- assign card_url = card_url | replace: 'shopify://shop_images/', 'https://cdn.shopify.com/s/files/1/0457/1099/9709/files/' -%}
-                    {%- endif -%}
-                    {%- if card_url contains 'cdn.shopify.com' -%}
-                      {%- assign card_sep = '&' -%}
-                      {%- unless card_url contains '?' -%}{%- assign card_sep = '?' -%}{%- endunless -%}
-                      <img
-                        src="{{ card_url }}{{ card_sep }}width=640"
-                        srcset="{{ card_url }}{{ card_sep }}width=270 270w, {{ card_url }}{{ card_sep }}width=400 400w, {{ card_url }}{{ card_sep }}width=640 640w"
-                        sizes="(max-width: 767px) 50vw, 16vw"
-                        alt="{{ block.settings.label | escape }}"
-                        width="270"
-                        height="280"
-                        loading="lazy"
-                        decoding="async"
-                      >
+                    {%- if card_image != blank -%}
+                      {%- assign card_alt = card_image.alt | default: block.settings.label -%}
+                      {{ card_image | image_url: width: 720 | image_tag: widths: '180, 270, 360, 540, 720', sizes: '(max-width: 767px) calc((100vw - 60px) / 2), (min-width: 1760px) 270px, calc((100vw - 140px) / 6)', loading: 'lazy', decoding: 'async', alt: card_alt }}
                     {%- endif -%}
                     {%- if block.settings.label != blank -%}
                       <span class="index-heated-fit__label">{{ block.settings.label | escape }}</span>
