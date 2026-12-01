@@ -777,7 +777,7 @@
                                         {% for item in search.results %}
                                             {% if item.object_type == 'product' and rendered_product_count < initial_product_count %}
                                                 <div class="col-lg-4 col-md-4 col-sm-6 search-item">
-                                                    {% render 'search-product-item', product: item, badge_detail: true %}
+                                                    {% render 'product-item', product: item, image_sizes: '(max-width: 575px) 100vw, (max-width: 1279px) 45vw, 25vw' %}
                                                 </div>
                                                 {% assign rendered_product_count = rendered_product_count | plus: 1 %}
                                             {% endif %}
@@ -904,7 +904,7 @@
       {% case item.object_type %}
 
         {% when 'product' %}
-          {% capture product_html %}{% render 'search-product-item', product: item, badge_detail: true %}{% endcapture %}
+          {% capture product_html %}{% render 'product-item', product: item, image_sizes: '(max-width: 575px) 100vw, (max-width: 1279px) 45vw, 25vw' %}{% endcapture %}
           window.SearchData.products.push({
             title: {{ item.title | json }},
             url: {{ item.url | json }},

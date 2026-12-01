@@ -1,5 +1,11 @@
 # Collection 实际文件清单
 
+## 2026-12-01 搜索页卡片统一到 product-item
+
+- [sections/main-search.liquid](../../../../sections/main-search.liquid)：L780 首屏、L907 `SearchData` 的 `product_html` 捕获、[templates/search.ajax.liquid](../../../../templates/search.ajax.liquid) L13 筛选接口，三处 render 由 `search-product-item` 改为 `product-item`，并传 `image_sizes`。
+- [snippets/product-item.liquid](../../../../snippets/product-item.liquid) L63–67：`.block-variant-options` 改为 `capture + strip + if`，无色板时不输出空包装层（该容器在 `res-product-item.css` 内有 30px 上下留白）。
+- `snippets/search-product-item.liquid` 保留但已无引用；`assets/search.css` L157–193 的 `.search-product-item` 规则为死代码。筛选／排序／分页逻辑未改；详见 [任务日志](../../logs/2026-12-01-search-product-item-to-product-item.md)。
+
 ## 2026-11-30 product-item 商品卡改造
 
 - 新增 [snippets/product-card-media.liquid](../../../../snippets/product-card-media.liquid)：主图、hover 图、`sale-badge`、`product-badge`、quick add；单变体走 `.atc-form`，多变体走 `.form-btn.popup-atc`。

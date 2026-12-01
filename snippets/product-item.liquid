@@ -60,8 +60,10 @@
       <div class="product-card__promotion">{{ card_promotion }}</div>
     {%- endif -%}
 
-    <div class="block-variant-options pb-2">
-      {% render 'product-variant-colors', product: product %}
-    </div>
+    {%- capture card_variant_colors -%}{%- render 'product-variant-colors', product: product -%}{%- endcapture -%}
+    {%- assign card_variant_colors = card_variant_colors | strip -%}
+    {%- if card_variant_colors != blank -%}
+      <div class="block-variant-options pb-2">{{ card_variant_colors }}</div>
+    {%- endif -%}
   </div>
 </div>

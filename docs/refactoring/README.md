@@ -1,5 +1,9 @@
 # Shopify Theme 重构知识库
 
+2026-12-01：[搜索页卡片统一到 product-item](logs/2026-12-01-search-product-item-to-product-item.md)：`main-search` 首屏、Load More（`SearchData` HTML）、筛选后 `view=ajax`（`templates/search.ajax.liquid`）三处改渲染 `product-item`；`product-item` 色板包装层改为有内容才输出。
+
+2026-12-01：[product-item 桌面断点对齐 900px](logs/collection/2026-12-01-product-item-desktop-breakpoint-900.md)：`res-product-item.css` 的 `.product-item--new` 桌面块由 `min-width: 768px` 改为 `900px`，收藏按钮与字号在 768–899px 不再按桌面渲染；跨所有 render `product-item` 的 section。
+
 2026-11-30：[product-item 商品卡改造](logs/collection/2026-11-30-product-item-card-redesign.md)：主图抽成 `product-card-media`，hover 第二张图、quick add 取代底部 Add（移动圆形／桌面 hover），缺货 #808080，New 标签桌面右上／移动左下；`product-collection` 未改。
 
 2026-11-30：[商品弹窗特性行抽成 snippet](logs/2026-11-30-product-item-popup-features.md)：temperature · custom_tag 统一到 `product-item-popup-features`，两个弹窗复用；字号 12px、Montserrat 400、颜色 ` #515151)`。
