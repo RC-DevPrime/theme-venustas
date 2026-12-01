@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-12-01：[空购物车抽屉进度卡滚动条修复](logs/2026-12-01-cart-drawer-empty-scrollbar.md)：空购物车时抽屉滚动区收缩导致进度卡被裁切并出现滚动条；改为进度卡完整展示、仅空状态内容滚动。
+
 2026-12-01：[购物车页面 /cart 同步 $300 三态模块](logs/2026-12-01-cart-page-xmas-progress-sync.md)：主购物车页复用抽屉同款模块；空/未满/满三态改为 Liquid 首屏直出，JS 不再读页面快照；按钮在 Main Cart 与 Popup Cart 分别配置。
 
 2026-12-01：[购物车抽屉 $300 进度条三态改造](logs/2026-12-01-cart-drawer-xmas-progress.md)：抽屉顶部由运费进度改为圣诞三态模块；empty/partial/unlocked 按①/②折后金额与 $300 比较，③$30 加回；按钮文案/链接可在 Popup Cart 配置，其余写死。

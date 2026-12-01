@@ -5,7 +5,7 @@
 {% assign membership_points_text = section.settings.membership_points_text | default: 'and earn [points] points on this order now!' %}
 {% assign membership_points_rendered = membership_points_text | replace: '[points]', membership_points %}
 
-<div id="popup-cart" data-section-id="{{ section.id }}">
+<div id="popup-cart"{% if cart.item_count == 0 %} class="is-empty"{% endif %} data-section-id="{{ section.id }}">
     <script type="application/json" data-cart-snapshot>{{ cart | json | replace: '</', '<\/' }}</script>
 
     <div class="overlay"></div>
