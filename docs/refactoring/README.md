@@ -1,6 +1,8 @@
 # Shopify Theme 重构知识库
 
-2026-11-30：[Heated Fit 上传图片输出优化](logs/2026-11-30-index-heated-fit-images.md)：按用户补充要求改为 image_picker → image_url → image_tag，移除全部 CDN 兼容逻辑，保留响应式尺寸及懒加载。
+2026-11-30：[product-item 商品卡改造](logs/collection/2026-11-30-product-item-card-redesign.md)：主图抽成 `product-card-media`，hover 第二张图、quick add 取代底部 Add（移动圆形／桌面 hover），缺货 #808080，New 标签桌面右上／移动左下；`product-collection` 未改。
+
+2026-11-30：[商品弹窗特性行抽成 snippet](logs/2026-11-30-product-item-popup-features.md)：temperature · custom_tag 统一到 `product-item-popup-features`，两个弹窗复用；字号 12px、Montserrat 400、颜色 ` #515151)`。
 
 2026-11-30：[新增首页 Find you Heated Fit 分类网格](logs/2026-11-30-index-heated-fit.md)：新增 `index-heated-fit`，3 个可编辑 tab 各 6 张卡片，网格 6 列（合计最大 1720）／移动 2 列正方形；卡片文案 22px 大写白字，hover 变主题色且图片 `scale(1.04)`；模板插在 Tab Product List 之后。
 
