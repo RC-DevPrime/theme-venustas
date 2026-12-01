@@ -12,12 +12,6 @@
   -%}
 
   <div class="product-details">
-    {%- capture card_features -%}{%- render 'product-item-popup-features', product: product -%}{%- endcapture -%}
-    {%- assign card_features = card_features | strip -%}
-    {%- if card_features != blank -%}
-      <div class="product-card__features">{{ card_features }}</div>
-    {%- endif -%}
-
     <div class="product-card__head">
       <a href="{{ product.url }}" class="product-card__title">
         <span class="product-card__title-text">{{ product.title | escape }}</span>
@@ -36,6 +30,11 @@
         ></button>
       </div>
     </div>
+    {%- capture card_features -%}{%- render 'product-item-popup-features', product: product -%}{%- endcapture -%}
+    {%- assign card_features = card_features | strip -%}
+    {%- if card_features != blank -%}
+      <div class="product-card__features">{{ card_features }}</div>
+    {%- endif -%}
 
     <div class="product-card__price">
       <span class="text-sale-price f-main product-card__price-current">
@@ -54,16 +53,15 @@
 
     {% render 'okendo-reviews-product-rating-summary', product: product %}
 
-    {%- capture card_promotion -%}{%- render 'product-card-promotion', product: product -%}{%- endcapture -%}
-    {%- assign card_promotion = card_promotion | strip -%}
-    {%- if card_promotion != blank -%}
-      <div class="product-card__promotion">{{ card_promotion }}</div>
-    {%- endif -%}
-
     {%- capture card_variant_colors -%}{%- render 'product-variant-colors', product: product -%}{%- endcapture -%}
     {%- assign card_variant_colors = card_variant_colors | strip -%}
     {%- if card_variant_colors != blank -%}
       <div class="block-variant-options pb-2">{{ card_variant_colors }}</div>
+    {%- endif -%}
+    {%- capture card_promotion -%}{%- render 'product-card-promotion', product: product -%}{%- endcapture -%}
+    {%- assign card_promotion = card_promotion | strip -%}
+    {%- if card_promotion != blank -%}
+      <div class="product-card__promotion">{{ card_promotion }}</div>
     {%- endif -%}
   </div>
 </div>
