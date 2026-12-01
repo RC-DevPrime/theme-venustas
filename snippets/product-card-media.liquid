@@ -1,0 +1,154 @@
+{%- comment -%}
+  Product card media: main image, hover image, discount badge, New badge and quick add.
+
+  Parameters:
+    product              required - Product object.
+    image_loading        optional - Defaults to 'lazy'.
+    image_fetchpriority  optional - Defaults to 'auto'.
+    image_sizes          optional - Defaults to '(max-width: 767px) 100vw, 50vw'.
+
+  Quick add reuses the existing product card flows:
+  - single variant: .atc-form submit handled by popup-cart.js;
+  - multiple variants: .form-btn.popup-atc button handled by main.js.
+{%- endcomment -%}
+
+{%- liquid
+  assign card_variant = product.selected_or_first_available_variant
+  assign card_available = card_variant.available
+  assign card_image_loading = image_loading | default: 'lazy'
+  assign card_image_fetchpriority = image_fetchpriority | default: 'auto'
+  assign card_image_sizes = image_sizes | default: '(max-width: 767px) 50vw, 25vw'
+  assign card_color_option_index = 0
+
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'color' or option_name == 'colour'
+      assign card_color_option_index = forloop.index
+    endif
+  endfor
+-%}
+
+<div class="product-card-media">
+  <div class="product-image" data-link="{{ product.url }}">
+    {%- render 'sale-badge', product: product -%}
+    {%- render 'product-badge', product: product -%}
+
+    {%- if card_color_option_index > 0 -%}
+      {%- assign option_key = 'option' | append: card_color_option_index -%}
+      {%- assign color_array_index = card_color_option_index | minus: 1 -%}
+      {%- assign color_option_obj = product.options_with_values[color_array_index] -%}
+      {%- assign active_color_value = card_variant.options[color_array_index] -%}
+
+      {%- for color_value in color_option_obj.values -%}
+        {%- assign matching_variants = product.variants | where: option_key, color_value -%}
+        {%- assign variant_with_image = blank -%}
+        {%- for variant in matching_variants -%}
+          {%- if variant.image != blank -%}
+            {%- assign variant_with_image = variant -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if variant_with_image != blank -%}
+          {%- assign img_small = variant_with_image.image | img_url: '400x533' | image_url: 'format:auto' -%}
+          {%- assign img_large = variant_with_image.image | img_url: '800x1066' | image_url: 'format:auto' -%}
+          <img
+            class="{% if color_value == active_color_value %}active{% endif %}"
+            data-variant="{{ variant_with_image.id }}"
+            src="{{ img_small }}"
+            srcset="{{ img_small }} 400w, {{ img_large }} 800w"
+            sizes="{{ card_image_sizes }}"
+            width="400"
+            height="533"
+            alt="{{ product.title | escape }} - {{ color_value | escape }}"
+            loading="{% if color_value == active_color_value %}{{ card_image_loading }}{% else %}lazy{% endif %}"
+            fetchpriority="{% if color_value == active_color_value %}{{ card_image_fetchpriority }}{% else %}auto{% endif %}"
+            decoding="async"
+          >
+        {%- endif -%}
+      {%- endfor -%}
+    {%- elsif product.featured_image != blank -%}
+      {%- assign img_small = product.featured_image | img_url: '400x533' | image_url: 'format:auto' -%}
+      {%- assign img_large = product.featured_image | img_url: '800x1066' | image_url: 'format:auto' -%}
+      <img
+        class="active"
+        src="{{ img_small }}"
+        srcset="{{ img_small }} 400w, {{ img_large }} 800w"
+        sizes="{{ card_image_sizes }}"
+        width="400"
+        height="533"
+        alt="{{ product.title | escape }}"
+        loading="{{ card_image_loading }}"
+        fetchpriority="{{ card_image_fetchpriority }}"
+        decoding="async"
+      >
+    {%- endif -%}
+
+    {%- assign hover_img = product.media[1].image | default: product.media.first.image -%}
+    {%- if hover_img != blank -%}
+      {%- assign hover_img_small = hover_img | img_url: '300x400' | image_url: 'format:auto' -%}
+      {%- assign hover_img_large = hover_img | img_url: '600x800' | image_url: 'format:auto' -%}
+      <img
+        class="hover-image"
+        src="{{ hover_img_small }}"
+        srcset="{{ hover_img_small }} 300w, {{ hover_img_large }} 600w"
+        sizes="{{ card_image_sizes }}"
+        width="300"
+        height="400"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      >
+    {%- endif -%}
+  </div>
+
+  {%- if product.has_only_default_variant -%}
+    {%- if card_available -%}
+      {%- form 'product', product, class: 'atc-form product-card__quick-add-form', novalidate: 'novalidate', data-type: 'add-to-cart-form', action: 'javascript:void(0)' -%}
+        <input type="hidden" name="id" class="product-main-id" value="{{ card_variant.id }}">
+        <button
+          type="submit"
+          name="add"
+          class="product-card__quick-add btn-atc"
+          aria-label="Quick add {{ product.title | escape }}"
+        >
+          <span class="product-card__quick-add-label">
+            <span class="product-card__quick-add-icon" aria-hidden="true">{%- render 'header-icons', icon: 'cart' -%}</span>
+            <span class="product-card__quick-add-text">Quick add</span>
+          </span>
+          <div class="atc-overlay"><div class="atc-spinner"></div></div>
+        </button>
+      {%- endform -%}
+    {%- else -%}
+      <button
+        type="button"
+        class="product-card__quick-add btn-atc is-sold-out"
+        disabled
+        aria-disabled="true"
+        aria-label="Sold out"
+      >
+        <span class="product-card__quick-add-label">
+          <span class="product-card__quick-add-icon" aria-hidden="true">{%- render 'header-icons', icon: 'cart' -%}</span>
+          <span class="product-card__quick-add-text">Quick add</span>
+        </span>
+      </button>
+    {%- endif -%}
+  {%- else -%}
+    <div class="form-btn popup-atc">
+      <button
+        type="button"
+        name="add"
+        class="product-card__quick-add btn-atc{% unless card_available %} is-sold-out{% endunless %}"
+        data-popup-handle="{{ product.handle }}"
+        {% unless card_available %}disabled aria-disabled="true"{% endunless %}
+        aria-label="{% if card_available %}Quick add {{ product.title | escape }}{% else %}Sold out{% endif %}"
+      >
+        <span class="product-card__quick-add-label">
+          <span class="product-card__quick-add-icon" aria-hidden="true">{%- render 'header-icons', icon: 'cart' -%}</span>
+          <span class="product-card__quick-add-text">Quick add</span>
+        </span>
+        <div class="atc-overlay"><div class="atc-spinner"></div></div>
+      </button>
+    </div>
+  {%- endif -%}
+</div>

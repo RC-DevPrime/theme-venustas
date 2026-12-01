@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-11-30：[product-item 商品卡改造](logs/collection/2026-11-30-product-item-card-redesign.md)：主图抽成 `product-card-media`，hover 第二张图、quick add 取代底部 Add（移动圆形／桌面 hover），缺货 #808080，New 标签桌面右上／移动左下；`product-collection` 未改。
+
 2026-11-30：[商品弹窗特性行抽成 snippet](logs/2026-11-30-product-item-popup-features.md)：temperature · custom_tag 统一到 `product-item-popup-features`，两个弹窗复用；字号 12px、Montserrat 400、颜色 ` #515151)`。
 
 2026-11-30：[两个编辑弹窗 Add To Cart 点击与加载反馈](logs/2026-11-30-popup-atc-adding-state.md)：新增 `setAtcButtonBusy()`，点击后保持红底、文案变 `Adding…` 并加白色小 spinner；去掉弹窗按钮的 hover 变黑；修正 `popup-cart.css` 中 `.is-loading` 把文案设成透明导致看不到 `Adding…` 的旧规则。

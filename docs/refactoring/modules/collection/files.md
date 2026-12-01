@@ -1,5 +1,14 @@
 # Collection 实际文件清单
 
+## 2026-11-30 product-item 商品卡改造
+
+- 新增 [snippets/product-card-media.liquid](../../../../snippets/product-card-media.liquid)：主图、hover 图、`sale-badge`、`product-badge`、quick add；单变体走 `.atc-form`，多变体走 `.form-btn.popup-atc`。
+- [snippets/product-item.liquid](../../../../snippets/product-item.liquid)：根类增加 `product-item--new`；顺序为副标题 → 标题 + Swym 收藏 → 价格 → 原 Okendo 星级 → 促销行 → 原 `product-variant-colors` 色板（最后）；删除底部 Add、custom-label、in-cart-badge。
+- [assets/res-product-item.css](../../../../assets/res-product-item.css)：卡片布局与 quick add 样式；星级/色板使用原主题样式；新增 `.variant-colors-dropdown.is-portaled` 样式，使下拉开在卡片外仍可见；色板容器与浮窗底部留 20px 给 `New` 标签。
+- `snippets/product-variant-colors.liquid` 保留原色板逻辑，仅有 `NEW`→`New` 文案变更；`assets/style.css`、`assets/product.css` 的 New 黑色标签样式属于已有改动，本次未动。
+- [assets/main.js](../../../../assets/main.js)：`.product-item--new` 色板下拉打开时 portal 到 `<body>` 并用 fixed 定位；面板宽度/左边界取主色块行（含下拉箭头），色块尺寸与间距读取主行 computed style，保证上下对齐；quick add 点击停止冒泡，图片点击忽略按钮/表单，修复移动端点购物车跳详情页。
+- 未改 `product-collection`、`search-product-item`、schema；详见 [任务日志](../../logs/collection/2026-11-30-product-item-card-redesign.md)。
+
 ## 2026-11-28 促销 Box 移动端背景图
 
 - sections/main-collection.liquid：promotion_image、promotion_sale 两个块各新增 `background_image_mobile`（image_picker，留空回退桌面图）；渲染 @L612–645／@L660–693 输出 `--desktop`／`--mobile` 两张 `.bg-image`。
