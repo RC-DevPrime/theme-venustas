@@ -10,7 +10,7 @@
           "url": {{ item.url | json }},
           "price": {{ item.price | json }},
           "created_at": {{ item.published_at | date: "%Y-%m-%dT%H:%M:%S" | json }},
-          "html": {% capture html %}{% render 'search-product-item', product: item, badge_detail: true %}{% endcapture %}
+          "html": {% capture html %}{% render 'product-item', product: item, image_sizes: '(max-width: 575px) 100vw, (max-width: 1279px) 45vw, 25vw' %}{% endcapture %}
                   {{ html | strip | replace: "\n", " " | json }}
         }
         {% assign has_product = true %}

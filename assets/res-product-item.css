@@ -275,9 +275,10 @@
     color: #161616;
     text-decoration: none;
 }
-.product-item--new .product-card__promotion{
-    margin-top:-8px;
+.product-item--new [data-oke-star-rating]:has(.oke-sr-static) + .product-card__promotion {
+    margin-top: -8px;
 }
+
 .product-item--new .product-card__title-text {
     display: -webkit-box;
     overflow: hidden;
@@ -436,7 +437,7 @@
     outline-offset: 2px;
 }
 
-@media only screen and (min-width: 768px) {
+@media only screen and (min-width: 900px) {
     .product-item--new .product-card__head {
         gap: 16px;
     }
