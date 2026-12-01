@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-12-01：[购物车页面 /cart 同步 $300 三态模块](logs/2026-12-01-cart-page-xmas-progress-sync.md)：主购物车页复用抽屉同款模块；空/未满/满三态改为 Liquid 首屏直出，JS 不再读页面快照；按钮在 Main Cart 与 Popup Cart 分别配置。
+
 2026-12-01：[购物车抽屉 $300 进度条三态改造](logs/2026-12-01-cart-drawer-xmas-progress.md)：抽屉顶部由运费进度改为圣诞三态模块；empty/partial/unlocked 按①/②折后金额与 $300 比较，③$30 加回；按钮文案/链接可在 Popup Cart 配置，其余写死。
 
 2026-12-01：[主集合换新卡片核对 + 移除 custom-label／Proviews](logs/collection/2026-12-01-main-collection-product-item-cleanup.md)：`main-collection` 已用 `product-item`，本轮修正 `image_sizes`（900–1279px 实为 2 列）并从 `product-collection`／`search-product-item` 删除 custom-label 与 Proviews 徽章。

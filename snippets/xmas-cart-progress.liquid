@@ -3,78 +3,109 @@
 {%- assign button_url = button_url | strip -%}
 {%- if button_url == blank -%}{%- assign button_url = '/collections/campaign' -%}{%- endif -%}
 
+{%- assign progress_threshold = 30000 -%}
+{%- assign progress_discount_title = 'extra $30 off $300+' -%}
+{%- assign progress_subtotal = cart.total_price -%}
+{%- for application in cart.cart_level_discount_applications -%}
+  {%- assign application_title = application.title | strip | downcase -%}
+  {%- if application_title == progress_discount_title -%}
+    {%- assign progress_subtotal = progress_subtotal | plus: application.total_allocated_amount -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for item in cart.items -%}
+  {%- for allocation in item.line_level_discount_allocations -%}
+    {%- assign allocation_title = allocation.discount_application.title | strip | downcase -%}
+    {%- if allocation_title == progress_discount_title -%}
+      {%- assign progress_subtotal = progress_subtotal | plus: allocation.amount -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if cart.item_count == 0 -%}
+  {%- assign progress_state = 'empty' -%}
+{%- elsif progress_subtotal >= progress_threshold -%}
+  {%- assign progress_state = 'unlocked' -%}
+{%- else -%}
+  {%- assign progress_state = 'partial' -%}
+{%- endif -%}
+{%- assign progress_remaining = progress_threshold | minus: progress_subtotal | at_least: 0 -%}
+{%- assign progress_percent = progress_subtotal | times: 100.0 | divided_by: progress_threshold -%}
+{%- if progress_percent > 100 -%}{%- assign progress_percent = 100 -%}{%- endif -%}
+{%- assign progress_percent_text = progress_percent | floor -%}
+{%- if progress_percent_text > 99 -%}{%- assign progress_percent_text = 99 -%}{%- endif -%}
+
 {% style %}
-  #popup-cart .xmas-cart-progress { display: block; margin: 0 0 20px; font-family: var(--font-primary, 'Montserrat', sans-serif); }
-  #popup-cart .xmas-cart-progress [hidden] { display: none; }
-  #popup-cart .xmas-cart-progress__card { display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; width: 100%; padding: 24px 16px; border: 1px solid #f0d9cf; border-radius: 16px; background: #fff; }
-  #popup-cart .xmas-cart-progress__promo { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 12px; border-radius: 12px; background: #fff1e9; text-align: center; }
-  #popup-cart .xmas-cart-progress__copy { display: flex; flex-direction: column; gap: 12px; }
-  #popup-cart .xmas-cart-progress__headline { margin: 0; color: #2b1a14; font-size: 24px; font-weight: 700; line-height: 1.2; }
-  #popup-cart .xmas-cart-progress__headline strong { color: #b93205; font-weight: inherit; }
-  #popup-cart .xmas-cart-progress__subtitle { margin: 0; color: #1a1a1a; font-size: 16px; font-weight: 500; line-height: 1.2; }
-  #popup-cart .xmas-cart-progress__meter { display: flex; flex-direction: column; gap: 4px; }
-  #popup-cart .xmas-cart-progress__bar { display: flex; align-items: center; padding-right: 12px; }
-  #popup-cart .xmas-cart-progress__track { position: relative; flex: 1 1 auto; min-width: 0; height: 14px; margin-right: -32px; overflow: hidden; border-radius: 7px; background: #f3ddd2; }
-  #popup-cart .xmas-cart-progress__fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c64d14 0%, #ff983e 75.481%, #b93205 100%); transition: width .35s ease; }
-  #popup-cart .xmas-cart-progress__gift { position: relative; z-index: 1; display: flex; flex: 0 0 32px; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; height: 32px; border: 2px solid #f3ddd2; border-radius: 50%; background: #fff; box-shadow: 0 0 2px rgba(0, 0, 0, .12); }
-  #popup-cart .xmas-cart-progress__gift-icon { width: 20px; height: 20px; color: #f3ddd2; }
-  #popup-cart .xmas-cart-progress__gift-icon svg { display: block; width: 100%; height: 100%; }
-  #popup-cart .xmas-cart-progress[data-state="unlocked"] .xmas-cart-progress__gift { box-shadow: 0 0 8px rgba(255, 217, 0, .2); }
-  #popup-cart .xmas-cart-progress__labels { display: flex; align-items: center; justify-content: space-between; color: #1a1a1a; font-size: 14px; line-height: 17px; }
-  #popup-cart .xmas-cart-progress__label { font-weight: 700; }
-  #popup-cart .xmas-cart-progress__goal { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  #popup-cart .xmas-cart-progress__goal strong { font-weight: 700; }
-  #popup-cart .xmas-cart-progress__goal span { color: #b93205; font-weight: 600; }
-  #popup-cart .xmas-cart-progress__offers { display: flex; flex-direction: column; gap: 24px; }
-  #popup-cart .xmas-cart-progress__heading { margin: 0; color: #2b1a14; font-size: 24px; font-weight: 700; line-height: 1.2; text-align: center; }
-  #popup-cart .xmas-cart-progress__tiers { display: flex; gap: 20px; }
-  #popup-cart .xmas-cart-progress__tier { display: flex; flex: 1 1 0; flex-direction: column; gap: 4px; min-width: 0; padding: 22px 0 12px; border: 2px solid rgba(185, 50, 5, .12); border-radius: 12px; background: #fff; text-align: center; }
-  #popup-cart .xmas-cart-progress__tier--best { padding-top: 0; border-color: #b93205; background: #fff1e9; }
-  #popup-cart .xmas-cart-progress__ribbon { margin: 0; padding: 0 6px; border-radius: 10px 10px 0 0; background: #b93205; color: #fff; font-size: 12px; font-weight: 600; line-height: 20px; letter-spacing: 1.44px; text-transform: uppercase; }
-  #popup-cart .xmas-cart-progress__tier-price { margin: 0; color: #b93205; font-size: 34px; font-weight: 700; line-height: 1.2; }
-  #popup-cart .xmas-cart-progress__tier-label { margin: 0; color: #515151; font-size: 14px; font-weight: 500; line-height: 20px; }
-  #popup-cart .xmas-cart-progress__button { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 12px 20px; border-radius: 6px; background: #b93205; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color .28s ease; }
-  #popup-cart .xmas-cart-progress__button:hover { background: #8f2403; color: #fff; }
-  #popup-cart .xmas-cart-progress__button:focus-visible { outline: 2px solid #b93205; outline-offset: 3px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress { display: block; margin: 0 0 20px; font-family: var(--font-primary, 'Montserrat', sans-serif); }
+  .main-cart .xmas-cart-progress { max-width: 580px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress [hidden] { display: none; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__card { display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; width: 100%; padding: 24px 16px; border: 1px solid #f0d9cf; border-radius: 16px; background: #fff; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__promo { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 12px; border-radius: 12px; background: #fff1e9; text-align: center; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__copy { display: flex; flex-direction: column; gap: 12px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__headline { margin: 0; color: #2b1a14; font-size: 24px; font-weight: 700; line-height: 1.2; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__headline strong { color: #b93205; font-weight: inherit; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__subtitle { margin: 0; color: #1a1a1a; font-size: 16px; font-weight: 500; line-height: 1.2; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__meter { display: flex; flex-direction: column; gap: 4px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__bar { display: flex; align-items: center; padding-right: 12px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__track { position: relative; flex: 1 1 auto; min-width: 0; height: 14px; margin-right: -32px; overflow: hidden; border-radius: 7px; background: #f3ddd2; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c64d14 0%, #ff983e 75.481%, #b93205 100%); transition: width .35s ease; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__gift { position: relative; z-index: 1; display: flex; flex: 0 0 32px; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; height: 32px; border: 2px solid #f3ddd2; border-radius: 50%; background: #fff; box-shadow: 0 0 2px rgba(0, 0, 0, .12); }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__gift-icon { width: 20px; height: 20px; color: #f3ddd2; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__gift-icon svg { display: block; width: 100%; height: 100%; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress[data-state="unlocked"] .xmas-cart-progress__gift { box-shadow: 0 0 8px rgba(255, 217, 0, .2); }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__labels { display: flex; align-items: center; justify-content: space-between; color: #1a1a1a; font-size: 14px; line-height: 17px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__label { font-weight: 700; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__goal { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__goal strong { font-weight: 700; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__goal span { color: #b93205; font-weight: 600; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__offers { display: flex; flex-direction: column; gap: 24px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__heading { margin: 0; color: #2b1a14; font-size: 24px; font-weight: 700; line-height: 1.2; text-align: center; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__tiers { display: flex; gap: 20px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__tier { display: flex; flex: 1 1 0; flex-direction: column; gap: 4px; min-width: 0; padding: 22px 0 12px; border: 2px solid rgba(185, 50, 5, .12); border-radius: 12px; background: #fff; text-align: center; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__tier--best { padding-top: 0; border-color: #b93205; background: #fff1e9; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__ribbon { margin: 0; padding: 0 6px; border-radius: 10px 10px 0 0; background: #b93205; color: #fff; font-size: 12px; font-weight: 600; line-height: 20px; letter-spacing: 1.44px; text-transform: uppercase; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__tier-price { margin: 0; color: #b93205; font-size: 34px; font-weight: 700; line-height: 1.2; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__tier-label { margin: 0; color: #515151; font-size: 14px; font-weight: 500; line-height: 20px; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__button { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 12px 20px; border-radius: 6px; background: #b93205; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color .28s ease; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__button:hover { background: #8f2403; color: #fff; }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress__button:focus-visible { outline: 2px solid #b93205; outline-offset: 3px; }
 
   @media (prefers-reduced-motion: reduce) {
-    #popup-cart .xmas-cart-progress__fill,
-    #popup-cart .xmas-cart-progress__button { transition: none; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__fill,
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__button { transition: none; }
   }
 
   @media (max-width: 767px) {
-    #popup-cart .xmas-cart-progress { margin-bottom: 16px; }
-    #popup-cart .xmas-cart-progress__card { gap: 20px; padding: 20px 12px; }
-    #popup-cart .xmas-cart-progress__promo { padding: 16px 12px 12px; }
-    #popup-cart .xmas-cart-progress__headline { font-size: 20px; }
-    #popup-cart .xmas-cart-progress__heading { font-size: 20px; }
-    #popup-cart .xmas-cart-progress__offers { gap: 20px; }
-    #popup-cart .xmas-cart-progress__tiers { gap: 12px; }
-    #popup-cart .xmas-cart-progress__tier { padding-top: 20px; }
-    #popup-cart .xmas-cart-progress__tier--best { padding-top: 0; }
-    #popup-cart .xmas-cart-progress__tier-price { font-size: 28px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress { margin-bottom: 16px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__card { gap: 20px; padding: 20px 12px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__promo { padding: 16px 12px 12px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__headline { font-size: 20px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__heading { font-size: 20px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__offers { gap: 20px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__tiers { gap: 12px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__tier { padding-top: 20px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__tier--best { padding-top: 0; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress__tier-price { font-size: 28px; }
   }
 {% endstyle %}
 
-<xmas-cart-progress class="xmas-cart-progress" data-state="empty">
+<xmas-cart-progress class="xmas-cart-progress" data-state="{{ progress_state }}">
   <div class="xmas-cart-progress__card">
     <div class="xmas-cart-progress__promo">
-      <div class="xmas-cart-progress__copy" data-state-content="empty">
+      <div class="xmas-cart-progress__copy" data-state-content="empty"{% if progress_state != 'empty' %} hidden{% endif %}>
         <p class="xmas-cart-progress__headline">Add <strong>$300.00</strong> to unlock <strong>$30 OFF</strong></p>
         <p class="xmas-cart-progress__subtitle">You're one step away from extra savings</p>
       </div>
-      <div class="xmas-cart-progress__copy" data-state-content="partial" hidden>
-        <p class="xmas-cart-progress__headline">You're <strong><span data-remaining>$0.00</span> away</strong> from <strong>$30 OFF</strong></p>
-        <p class="xmas-cart-progress__subtitle"><span data-percent>0</span>% of the way there</p>
+      <div class="xmas-cart-progress__copy" data-state-content="partial"{% if progress_state != 'partial' %} hidden{% endif %}>
+        <p class="xmas-cart-progress__headline">You're <strong><span data-remaining>{{ progress_remaining | money }}</span> away</strong> from <strong>$30 OFF</strong></p>
+        <p class="xmas-cart-progress__subtitle"><span data-percent>{{ progress_percent_text }}</span>% of the way there</p>
       </div>
-      <div class="xmas-cart-progress__copy" data-state-content="unlocked" hidden>
+      <div class="xmas-cart-progress__copy" data-state-content="unlocked"{% if progress_state != 'unlocked' %} hidden{% endif %}>
         <p class="xmas-cart-progress__headline">You've unlocked <strong>$30 OFF</strong></p>
         <p class="xmas-cart-progress__subtitle">Your extra savings are ready</p>
       </div>
       <div class="xmas-cart-progress__meter">
         <div class="xmas-cart-progress__bar">
-          <div class="xmas-cart-progress__track" role="progressbar" aria-label="Progress toward $300" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="xmas-cart-progress__fill" data-fill></div>
+          <div class="xmas-cart-progress__track" role="progressbar" aria-label="Progress toward $300" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent | round }}" aria-valuetext="{{ progress_subtotal | money | escape }} in cart; $300 target">
+            <div class="xmas-cart-progress__fill" data-fill style="width: {{ progress_percent | round: 2 }}%;"></div>
           </div>
           <span class="xmas-cart-progress__gift" aria-hidden="true">
             <span class="xmas-cart-progress__gift-icon">{% render 'heating-icons', icon: 'gift' %}</span>

@@ -6,16 +6,6 @@ if (!customElements.get('xmas-cart-progress')) {
       const { signal } = this.controller;
       this.version = 0;
 
-      const snapshot = this.closest('#popup-cart')?.querySelector('[data-cart-snapshot]');
-      if (snapshot) {
-        try {
-          const cart = JSON.parse(snapshot.textContent);
-          if (Number.isFinite(cart.total_price)) this.render(cart);
-        } catch (error) {
-          // The cart:updated event and the refresh below can still recover.
-        }
-      }
-
       document.addEventListener('cart:updated', (event) => {
         if (!event.detail || !Number.isFinite(event.detail.total_price)) return;
         // A confirmed cart event wins over any older refresh still in flight.
@@ -24,7 +14,6 @@ if (!customElements.get('xmas-cart-progress')) {
       }, { signal });
       window.addEventListener('pageshow', (event) => { if (event.persisted) this.refresh(); }, { signal });
       window.addEventListener('focus', () => this.refresh(), { signal });
-      this.refresh();
     }
 
     async refresh() {

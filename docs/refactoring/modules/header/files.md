@@ -190,7 +190,7 @@
 | [snippets/cart-item-discounts.liquid](../../../../snippets/cart-item-discounts.liquid) | — | [icon-discount.liquid](../../../../snippets/icon-discount.liquid) @L4 |
 | [snippets/edit-product-variant.liquid](../../../../snippets/edit-product-variant.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
 | [snippets/free-shipping-progress.liquid](../../../../snippets/free-shipping-progress.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
-| [snippets/xmas-cart-progress.liquid](../../../../snippets/xmas-cart-progress.liquid) | — | [heating-icons.liquid](../../../../snippets/heating-icons.liquid) @L80；[assets/xmas-cart-progress.js](../../../../assets/xmas-cart-progress.js) @L105 |
+| [snippets/xmas-cart-progress.liquid](../../../../snippets/xmas-cart-progress.liquid) | — | [heating-icons.liquid](../../../../snippets/heating-icons.liquid) @L111；[assets/xmas-cart-progress.js](../../../../assets/xmas-cart-progress.js) @L136 |
 | [snippets/global-vars.liquid](../../../../snippets/global-vars.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
 | [snippets/header-mega-bundle-panel.liquid](../../../../snippets/header-mega-bundle-panel.liquid) | — | [header-mega-bundle-product-card.liquid](../../../../snippets/header-mega-bundle-product-card.liquid) @L22 |
 | [snippets/header-mega-bundle-product-card.liquid](../../../../snippets/header-mega-bundle-product-card.liquid) | — | [product-menu-badge.liquid](../../../../snippets/product-menu-badge.liquid) @L16 |

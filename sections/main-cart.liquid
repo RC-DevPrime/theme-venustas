@@ -37,16 +37,12 @@
                                     </p>
                                 </div>
                             </div>
-                            {% render 'free-shipping-progress',
-                                enable: settings.enable_calculator_free_shipping,
-                                threshold: settings.total_price,
-                                text_color: settings.text_color,
-                                background_color: settings.background_color,
-                                bg_30: settings.bg_30,
-                                bg_60: settings.bg_60,
-                                bg_100: settings.bg_100,
-                                enable_animation_progress_bar: settings.enable_animation_progress_bar
-                            %}
+                            <div class="mt-4">
+                                {% render 'xmas-cart-progress',
+                                    button_label: section.settings.cart_progress_button_text,
+                                    button_url: section.settings.cart_progress_button_link
+                                %}
+                            </div>
                         </div>
                         <table>
                             <tbody>
@@ -417,6 +413,11 @@
                             </h1>
                         </div>
 
+                        {% render 'xmas-cart-progress',
+                            button_label: section.settings.cart_progress_button_text,
+                            button_url: section.settings.cart_progress_button_link
+                        %}
+
                         <h5 class="pretitle-lg pp-bold f-black mb-4 text-lg-start text-md-start text-sm-center">
                             Your cart is empty
                         </h5>
@@ -474,6 +475,22 @@
             "type": "url",
             "id": "shop_url",
             "label": "Shop URL"
+        },
+        {
+            "type": "header",
+            "content": "Cart progress button"
+        },
+        {
+            "type": "text",
+            "id": "cart_progress_button_text",
+            "label": "Cart progress button text",
+            "default": "Shop eligible items"
+        },
+        {
+            "type": "url",
+            "id": "cart_progress_button_link",
+            "label": "Cart progress button link",
+            "info": "Leave blank to link to /collections/campaign."
         },
         {
             "type": "checkbox", 

@@ -45,3 +45,5 @@
 - 卡片放在滚动区顶部而非固定 header；短视口下卡片会占据较多高度，商品列表需向下滚动。
 - 设计稿 partial 的 40% 文字与约 64.6% 填充不一致；实现以实际比例为准（$120 → 40% 文字与 40% 填充）。
 - 回退：恢复 `sections/popup-cart.liquid` 中被移除的 `free-shipping-progress` render，移除新 snippet／asset／schema 字段与文档改动；不涉及数据迁移。不自动提交、推送或发布。
+
+2026-12-01 后续：用户要求 /cart 页面同步该模块。主购物车页已接入同一 snippet，组件改为 Liquid 首屏直出（SSR），JS 不再读取页面 snapshot，CSS 作用域扩展到 `.main-cart`；本日志第 44 条“无 JS 默认空态”已由 SSR 取代。见 [购物车页面同步日志](2026-12-01-cart-page-xmas-progress-sync.md)。
