@@ -1,5 +1,12 @@
 # Collection 实际文件清单
 
+## 2026-12-01 主集合换新卡片核对 + 移除 custom-label／Proviews
+
+- [sections/main-collection.liquid](../../../../sections/main-collection.liquid) L769：已是 `{% render 'product-item' %}`；本轮把 `image_sizes` 改为 `'(max-width: 1279px) 50vw, 33vw'`（900–1279px 的 `.products-row` 是 2 列）。
+- [snippets/product-collection.liquid](../../../../snippets/product-collection.liquid)：删除 Proviews 徽章（`prorw_preview_badge_setup`）与 `custom-label` 块及其 `product_label` 赋值；该 snippet 换卡后已无引用。
+- [snippets/search-product-item.liquid](../../../../snippets/search-product-item.liquid)：同上；原 Proviews 与收藏按钮共用 `if` 包裹，删除后收藏按钮保留为独立块。该 snippet 亦无引用。
+- 未改 campaign 的 row／column 卡片与 PDP 的同类区块；详见 [任务日志](../../logs/collection/2026-12-01-main-collection-product-item-cleanup.md)。
+
 ## 2026-12-01 搜索页卡片统一到 product-item
 
 - [sections/main-search.liquid](../../../../sections/main-search.liquid)：L780 首屏、L907 `SearchData` 的 `product_html` 捕获、[templates/search.ajax.liquid](../../../../templates/search.ajax.liquid) L13 筛选接口，三处 render 由 `search-product-item` 改为 `product-item`，并传 `image_sizes`。

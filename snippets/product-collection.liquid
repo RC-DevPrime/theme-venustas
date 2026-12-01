@@ -124,38 +124,13 @@ assign sale_badge_type = 'discount'
                     {% render 'product-variant-colors', product: product %}
                 </div>
             {% endif %}
-            {% if product.metafields.proviews.totalReviewCount != 0 %}
-                <div class="d-flex align-items-center justify-content-between">
-                    <p tabindex="0" 
-                        class="prorw_preview_badge_setup d-block pb-1" 
-                        id="prorw_preview_badge_id_{{ product.id }}" 
-                        data-product-id="{{ product.id }}" 
-                        data-average-ratings="{% if product.metafields.proviews.averageRatings != blank %}{{ product.metafields.proviews.averageRatings}}{% else %}0{% endif %}" 
-                        data-count="{% if product.metafields.proviews.totalReviewCount != blank %}{{ product.metafields.proviews.totalReviewCount}}{% else %}0{% endif %}"> 
-                    </p> 
-                </div>
-            {% endif %}
+
 
             <div class="wishlist-button">
                 <!-- Swym Wishlist Plus EPI Button with default first variant -->
                 <button aria-label="Add to Wishlist" data-with-epi="true" class="swym-button swym-add-to-wishlist-view-product product_{{product.id}}" data-swaction="addToWishlist" data-product-id="{{product.id | json}}" data-variant-id="{{product.variants[0].id}}" data-product-url="{{ shop.url }}{{ product.url }}">
                 </button>
 
-            </div>
-            {%- liquid
-                assign product_label = product.metafields.custom.custom_tag.value
-                if product_label == blank
-                    assign product_label = product.metafields.custom.custom_tag
-                endif
-                assign product_label = product_label | strip_html | strip
-                if product_label == blank
-                    assign product_label = 'FASHION | CONVENIENT'
-                endif
-            -%}
-            <div class="custom-label pb-1 d-lg-block d-md-block d-sm-none">
-                <span class="pp-semibold body">
-                    {{ product_label }}
-                </span>
             </div>
             <a class="product-collection-title" href="{{ product.url }}">
                 <span class="product-collection-title__text">{{ product.title | escape }}</span>

@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-12-01：[主集合换新卡片核对 + 移除 custom-label／Proviews](logs/collection/2026-12-01-main-collection-product-item-cleanup.md)：`main-collection` 已用 `product-item`，本轮修正 `image_sizes`（900–1279px 实为 2 列）并从 `product-collection`／`search-product-item` 删除 custom-label 与 Proviews 徽章。
+
 2026-12-01：[搜索页卡片统一到 product-item](logs/2026-12-01-search-product-item-to-product-item.md)：`main-search` 首屏、Load More（`SearchData` HTML）、筛选后 `view=ajax`（`templates/search.ajax.liquid`）三处改渲染 `product-item`；`product-item` 色板包装层改为有内容才输出。
 
 2026-12-01：[product-item 桌面断点对齐 900px](logs/collection/2026-12-01-product-item-desktop-breakpoint-900.md)：`res-product-item.css` 的 `.product-item--new` 桌面块由 `min-width: 768px` 改为 `900px`，收藏按钮与字号在 768–899px 不再按桌面渲染；跨所有 render `product-item` 的 section。
