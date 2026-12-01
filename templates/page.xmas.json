@@ -9,13 +9,365 @@
  */
 {
   "sections": {
-    "main_page_3cKYFc": {
-      "type": "main-page",
-      "name": "Main Page",
-      "settings": {}
+    "xmas_christmas_hero_PYeBqp": {
+      "type": "xmas-christmas-hero",
+      "name": "xmas Christmas Hero",
+      "settings": {
+        "desktop_banner": "shopify://shop_images/xmas-banner.webp",
+        "mobile_banner": "shopify://shop_images/xmas-banner-mobile.webp",
+        "holiday_icon": "shopify://shop_images/giftG-flower.webp",
+        "button_link": ""
+      }
+    },
+    "xmas_ways_to_save": {
+      "type": "xmas-ways-to-save",
+      "name": "xmas Ways to Save",
+      "settings": {
+        "holiday_icon": "shopify://shop_images/xmas-icon.webp",
+        "link_1": "shopify://collections/campaign",
+        "ribbon_1": "shopify://shop_images/xmas-green.webp",
+        "link_2": "shopify://collections/weekly-hot-deals",
+        "ribbon_2": "shopify://shop_images/xmas-red.webp",
+        "link_3": "",
+        "ribbon_3": "shopify://shop_images/xmas-yellow.webp"
+      }
+    },
+    "xmas_offer_nav": {
+      "type": "xmas-offer-nav",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Buy More, Save More",
+            "target_id": "buy-more-save-more"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Weekly Deals",
+            "target_id": "weekly-deals"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Spend $300+",
+            "target_id": "spend-300"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "name": "xmas Offer Nav",
+      "settings": {
+        "background_color": "#0b2a1d",
+        "active_color": "#ffc107",
+        "text_color": "#b1bbb7",
+        "index_color": "#f6e5bd",
+        "aria_label": "Christmas offers"
+      }
+    },
+    "xmas_collection_tabs": {
+      "type": "xmas-collection-tabs",
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "label": "All",
+            "collection": "all-sales"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "label": "Men",
+            "collection": "men"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "label": "Women",
+            "collection": "womens"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "label": "Kids",
+            "collection": "kids"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4"
+      ],
+      "name": "xmas Collection Tabs",
+      "settings": {
+        "anchor_id": "buy-more-save-more"
+      }
+    },
+    "xmas_weekly_deals": {
+      "type": "xmas-weekly-deals",
+      "name": "xmas Weekly Deals",
+      "settings": {
+        "anchor_id": "weekly-deals",
+        "title": "Weekly Deals",
+        "eyebrow": "MAKE THIS SEASON EXTRA WARM",
+        "countdown_title": "Warm Gifts. Special Savings",
+        "subtitle": "Find something warm for everyone on your list",
+        "end_time": "2026-12-02T24:00:00-08:00",
+        "collection": "weekly-hot-deals",
+        "note": "Weekly Deals don't combine with ①, but they count toward ③ Extra $30 off $300+.",
+        "previous_label": "Previous products",
+        "next_label": "Next products",
+        "pagination_label": "Product pages",
+        "page_label": "Go to product"
+      }
+    },
+    "xmas_cart_savings": {
+      "type": "xmas-cart-savings",
+      "blocks": {
+        "empty_pick_1": {
+          "type": "empty_pick",
+          "settings": {
+            "product": "apex-heated-jacket-liner-heated-pants-liner-set",
+            "title": "Apex Jacket + Pants",
+            "badge": "UNLOCKS -$30",
+            "best_fit": false,
+            "best_fit_label": "BEST FIT"
+          }
+        },
+        "empty_pick_2": {
+          "type": "empty_pick",
+          "settings": {
+            "product": "volcano-pro-dual-battery-12v-heated-vest-for-men",
+            "title": "Volcano Pro Vest",
+            "badge": "UNLOCKS -$30",
+            "best_fit": false,
+            "best_fit_label": "BEST FIT"
+          }
+        },
+        "empty_pick_3": {
+          "type": "empty_pick",
+          "settings": {
+            "product": "7-4v-12v-battery-pack-7200mah",
+            "title": "7.5K Battery",
+            "badge": "{shortfall} SHORT",
+            "best_fit": false,
+            "best_fit_label": "BEST FIT"
+          }
+        },
+        "partial_pick_4": {
+          "type": "partial_pick",
+          "settings": {
+            "product": "unisex-waterproof-7-4v-heated-gloves",
+            "title": "Heated Gloves",
+            "badge": "UNLOCKS -$30",
+            "best_fit": true,
+            "best_fit_label": "BEST FIT"
+          }
+        },
+        "partial_pick_5": {
+          "type": "partial_pick",
+          "settings": {
+            "product": "7-4v-12v-battery-pack-7200mah",
+            "title": "7.5K Battery",
+            "badge": "UNLOCKS -$30",
+            "best_fit": false,
+            "best_fit_label": "BEST FIT"
+          }
+        },
+        "partial_pick_6": {
+          "type": "partial_pick",
+          "settings": {
+            "product": "heated-socks-for-men-and-women-7-4v",
+            "title": "Heated Socks",
+            "badge": "{shortfall} SHORT",
+            "best_fit": false,
+            "best_fit_label": "BEST FIT"
+          }
+        }
+      },
+      "block_order": [
+        "empty_pick_1",
+        "empty_pick_2",
+        "empty_pick_3",
+        "partial_pick_4",
+        "partial_pick_5",
+        "partial_pick_6"
+      ],
+      "name": "xmas Cart Savings",
+      "settings": {
+        "anchor_id": "spend-300",
+        "discount_title": "Extra $30 off $300+",
+        "empty_note": "<p>Start with a flagship: <strong>Apex</strong> or <strong>Volcano</strong> unlocks the $30 on its own.</p>",
+        "partial_note": "<p>The $30 comes off your whole order, so a <strong>&lcub;product_price&rcub;</strong> add-on really costs you only <strong>&lcub;after_savings&rcub;</strong>.</p>",
+        "continue_link": ""
+      }
+    },
+    "xmas_flagship_gifts": {
+      "type": "xmas-flagship-gifts",
+      "blocks": {
+        "product_group_1": {
+          "type": "product_group",
+          "settings": {
+            "color": "red",
+            "heading": "Heated vests & jackets",
+            "link_label": "Shop the full collection",
+            "link": "shopify://collections/new-arrivals",
+            "product_1": "volcano-pro-dual-battery-12v-heated-vest-for-men",
+            "title_1": "VolcanoTM Pro Dual-Battery Heated Vest",
+            "eyebrow_1": "Built for -40°F",
+            "description_1": "Two batteries in the box.",
+            "product_2": "apex-heated-jacket-liner-heated-pants-liner-set",
+            "title_2": "ApexTM Heated Jacket + Pant Liner",
+            "eyebrow_2": "Runs on your bike's 12V",
+            "description_2": "Jacket $199.99 · Pants $179.99"
+          }
+        },
+        "product_group_2": {
+          "type": "product_group",
+          "settings": {
+            "color": "gold",
+            "heading": "Heated gloves & socks",
+            "link_label": "Shop the full collection",
+            "link": "shopify://collections/heated-accessories",
+            "product_1": "unisex-waterproof-heated-gloves-7-4v",
+            "title_1": "",
+            "eyebrow_1": "Gift pick",
+            "description_1": "Warm fingertips for 6 hours.",
+            "product_2": "heated-socks-for-men-and-women-7-4v",
+            "title_2": "",
+            "eyebrow_2": "Stocking stuffer",
+            "description_2": "Rechargeable, machine washable."
+          }
+        }
+      },
+      "block_order": [
+        "product_group_1",
+        "product_group_2"
+      ],
+      "name": "xmas Flagship Gifts",
+      "settings": {
+        "title": "Our flagships reach $300 on their own",
+        "button_label": "Add to Cart",
+        "sold_out_label": "Sold Out"
+      }
+    },
+    "xmas_top_up": {
+      "type": "xmas-top-up",
+      "name": "xmas Top Up",
+      "settings": {
+        "title": "Top up to $300",
+        "intro": "Gifts that keep them warm.",
+        "product_1": "7-4v-12v-battery-pack-10000mah",
+        "product_2": "mini-7-4v-battery-pack-4800mah",
+        "product_3": "unisex-waterproof-heated-gloves-7-4v",
+        "product_4": "unisex-heated-fleece-scarf-7-4v",
+        "button_label": "Shop all accessories",
+        "button_link": "shopify://collections/heated-accessories"
+      }
+    },
+    "gift_guide_egift_bLPPzB": {
+      "type": "gift-guide-egift",
+      "name": "Gift Guide eGift",
+      "settings": {
+        "anchor_id": "",
+        "title": "Out of Time? Send an e-Gift Card.",
+        "description": "Delivered instantly by email. They pick the size and the style.",
+        "desktop_image": "shopify://shop_images/giftG-banner-two.webp",
+        "mobile_image": "shopify://shop_images/giftG-banner-two-mobile.webp",
+        "button_label": "Buy a e-Gift Card",
+        "mobile_button_label": "",
+        "button_link": ""
+      }
+    },
+    "xmas_faq": {
+      "type": "xmas-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "How do the Christmas sale discounts work?",
+            "answer": "<p>There are 3 ways to save:</p><p>Buy More, Save More: Get $20 off 1 select item or $50 off 2+ select items.</p><p>Weekly Deals: Enjoy special discounts on selected products.</p><p>Extra Savings: Get an additional $30 off orders of $300+.</p><p>Eligible discounts are automatically applied in your cart.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I combine different Christmas sale offers?",
+            "answer": "<p>Yes! You can mix and match products from Buy More, Save More and Weekly Deals in one order. Each deal applies separately to eligible products, and you can still enjoy an extra $30 off orders of $300+.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Which products qualify for the $30 off $300 offer?",
+            "answer": "<p>Almost everything! Volcano, Apex, heated apparel, batteries and accessories all count toward your $300 qualifying order total, including products from both promotional categories. Gift cards are excluded from the offer and don't count toward the qualifying order total.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "When should I order to receive my gift by Christmas?",
+            "answer": "<p>Place your order by December 15 for delivery by Christmas within the contiguous U.S. Orders placed after December 15 may not arrive in time. For a last-minute gift, consider our instant e-Gift Cards!</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Are gifts eligible for returns or exchanges?",
+            "answer": "<p>Absolutely! We understand that gifting is all about getting the right fit. Eligible purchases can be returned or exchanged through January 15, 2027. Please refer to our Return &amp; Exchange Policy for details.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How do e-Gift Cards work?",
+            "answer": "<p>Our e-Gift Cards are delivered instantly by email, making them perfect for last-minute gifts. Choose your preferred amount, and let your loved ones pick their favorite heated apparel and the right size.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "What payment methods are available?",
+            "answer": "<p>We accept major payment methods at checkout. You can also enjoy flexible payments with Shop Pay, Afterpay or Klarna, allowing you to split your purchase into 4 payments, subject to provider eligibility and terms.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7"
+      ],
+      "name": "xmas FAQ",
+      "settings": {
+        "title": "FAQ"
+      }
     }
   },
   "order": [
-    "main_page_3cKYFc"
+    "xmas_christmas_hero_PYeBqp",
+    "xmas_ways_to_save",
+    "xmas_offer_nav",
+    "xmas_collection_tabs",
+    "xmas_weekly_deals",
+    "xmas_cart_savings",
+    "xmas_flagship_gifts",
+    "xmas_top_up",
+    "gift_guide_egift_bLPPzB",
+    "xmas_faq"
   ]
 }
