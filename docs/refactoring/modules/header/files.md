@@ -184,12 +184,13 @@
 | 文件 | 模板统计 | 直接静态依赖（调用方位置） |
 | --- | --- | --- |
 | [sections/header.liquid](../../../../sections/header.liquid) | — | [icon_currency.liquid](../../../../snippets/icon_currency.liquid) @L231；[mega-menu.liquid](../../../../snippets/mega-menu.liquid) @L449；[header-mega-mobile-display-1.liquid](../../../../snippets/header-mega-mobile-display-1.liquid) @L676；[header-mega-mobile-display-2.liquid](../../../../snippets/header-mega-mobile-display-2.liquid) @L678；[header-mega-mobile-display-3.liquid](../../../../snippets/header-mega-mobile-display-3.liquid) @L680；[header-mega-mobile-display-4.liquid](../../../../snippets/header-mega-mobile-display-4.liquid) @L682；[header-mega-mobile-display-5.liquid](../../../../snippets/header-mega-mobile-display-5.liquid) @L684；[header-mega-mobile-display-6.liquid](../../../../snippets/header-mega-mobile-display-6.liquid) @L686 |
-| [sections/popup-cart.liquid](../../../../sections/popup-cart.liquid) | — | [global-vars.liquid](../../../../snippets/global-vars.liquid) @L1；[free-shipping-progress.liquid](../../../../snippets/free-shipping-progress.liquid) @L34；[product-update-popup.liquid](../../../../snippets/product-update-popup.liquid) @L116；[cart-item-discounts.liquid](../../../../snippets/cart-item-discounts.liquid) @L193；[cart-discount-codes.liquid](../../../../snippets/cart-discount-codes.liquid) @L348 |
+| [sections/popup-cart.liquid](../../../../sections/popup-cart.liquid) | — | [global-vars.liquid](../../../../snippets/global-vars.liquid) @L1；[xmas-cart-progress.liquid](../../../../snippets/xmas-cart-progress.liquid) @L44；[product-update-popup.liquid](../../../../snippets/product-update-popup.liquid) @L110；[cart-item-discounts.liquid](../../../../snippets/cart-item-discounts.liquid) @L187；[cart-discount-codes.liquid](../../../../snippets/cart-discount-codes.liquid) @L342、@L358 |
 | [sections/search.liquid](../../../../sections/search.liquid) | — | [search-recommendations.liquid](../../../../snippets/search-recommendations.liquid) @L49；[predictive-search.js](../../../../assets/predictive-search.js) @L1 |
 | [snippets/cart-discount-codes.liquid](../../../../snippets/cart-discount-codes.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
 | [snippets/cart-item-discounts.liquid](../../../../snippets/cart-item-discounts.liquid) | — | [icon-discount.liquid](../../../../snippets/icon-discount.liquid) @L4 |
 | [snippets/edit-product-variant.liquid](../../../../snippets/edit-product-variant.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
 | [snippets/free-shipping-progress.liquid](../../../../snippets/free-shipping-progress.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
+| [snippets/xmas-cart-progress.liquid](../../../../snippets/xmas-cart-progress.liquid) | — | [heating-icons.liquid](../../../../snippets/heating-icons.liquid) @L80；[assets/xmas-cart-progress.js](../../../../assets/xmas-cart-progress.js) @L105 |
 | [snippets/global-vars.liquid](../../../../snippets/global-vars.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
 | [snippets/header-mega-bundle-panel.liquid](../../../../snippets/header-mega-bundle-panel.liquid) | — | [header-mega-bundle-product-card.liquid](../../../../snippets/header-mega-bundle-product-card.liquid) @L22 |
 | [snippets/header-mega-bundle-product-card.liquid](../../../../snippets/header-mega-bundle-product-card.liquid) | — | [product-menu-badge.liquid](../../../../snippets/product-menu-badge.liquid) @L16 |
@@ -235,6 +236,7 @@
 - [assets/style.css](../../../../assets/style.css)
 - [assets/swiper-bundle.min.css](../../../../assets/swiper-bundle.min.css)
 - [assets/swiper-bundle.min.js](../../../../assets/swiper-bundle.min.js)
+- [assets/xmas-cart-progress.js](../../../../assets/xmas-cart-progress.js)
 - [layout/theme.liquid](../../../../layout/theme.liquid)
 
 外部数据／接口与消费者详见 architecture.md 和项目 module-map；此清单不把全局加载资源重复展开为 snippet 边。

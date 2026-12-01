@@ -102,7 +102,7 @@ header 顶部根据 announcement_bar 开关、非空公告及倒计时时间计�
 - main.js 管桌面 hover、移动开关／层级、公告、搜索展开、Header 高度事件及共享商品行为。
 - global.js 的 initHeaderLocalizationSwitcher 绑定 `.header .icon-local`，Header 输出 icon_currency；国家／币种运行结果依赖市场配置，尚未验证。
 - search section 加载 predictive-search.js 并渲染 search-recommendations；预测请求 `/search/suggest?...&section_id=predictive-search`，提取 `#shopify-section-predictive-search`。本地没有目标 section，见问题档案。
-- popup-cart.js 监听 `.header .icon-cart`，管理加购、cart API 与购物车 HTML 刷新；popup-cart section 复用运费进度、商品编辑和折扣 snippets。
+- popup-cart.js 监听 `.header .icon-cart`，管理加购、cart API 与购物车 HTML 刷新；popup-cart section 复用商品编辑和折扣 snippets，抽屉顶部改用 xmas-cart-progress（运费进度仍保留在主购物车页）。
 
 ## 外部消费者
 

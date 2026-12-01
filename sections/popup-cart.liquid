@@ -31,16 +31,6 @@
                     </svg>
                 </button>
             </div>
-            {% render 'free-shipping-progress',
-                enable: settings.enable_calculator_free_shipping,
-                threshold: settings.total_price,
-                text_color: settings.text_color,
-                background_color: settings.background_color,
-                bg_30: settings.bg_30,
-                bg_60: settings.bg_60,
-                bg_100: settings.bg_100,
-                enable_animation_progress_bar: settings.enable_animation_progress_bar
-            %}
         </div>
         {% if section.settings.promotion_text != blank %}
             <div class="cart-promotion" {% if cart.item_count == 0 %} style="display:none" {% endif %}>
@@ -51,7 +41,11 @@
         {% endif %}
 
         <div class="cart-content-scroll">
-            
+            {% render 'xmas-cart-progress',
+                button_label: section.settings.cart_progress_button_text,
+                button_url: section.settings.cart_progress_button_link
+            %}
+
             <div class="cart-body" {% if cart.item_count == 0 %} style="display:none" {% endif %}>
 
 
@@ -574,6 +568,22 @@
             "type": "text",
             "id": "promotion_text",
             "label": "Promotion Text"
+        },
+        {
+            "type": "header",
+            "content": "Cart progress button"
+        },
+        {
+            "type": "text",
+            "id": "cart_progress_button_text",
+            "label": "Cart progress button text",
+            "default": "Shop eligible items"
+        },
+        {
+            "type": "url",
+            "id": "cart_progress_button_link",
+            "label": "Cart progress button link",
+            "info": "Leave blank to link to /collections/campaign."
         },
         {
             "type": "text",
