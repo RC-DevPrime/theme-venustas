@@ -1437,7 +1437,10 @@ $(function () {
     const handle = ($btn.attr('data-popup-handle') || '').trim();
     if (!handle) return;
 
-    setBtnLoading($btn, true);
+    // Product cards only open the edit popup. Opening is fast (and cached after
+    // the first click), so don't flash the button loading state there.
+    const isProductCard = $btn.closest('.product-item').length > 0;
+    if (!isProductCard) setBtnLoading($btn, true);
 
     loadPopupFromProductPage(handle)
       .then(function ($popup) {
@@ -1449,10 +1452,10 @@ $(function () {
       })
       .then(function () {
         // hide loading once popup is shown (or on error)
-        setBtnLoading($btn, false);
+        if (!isProductCard) setBtnLoading($btn, false);
       }, function () {
         // hide loading once popup is shown (or on error)
-        setBtnLoading($btn, false);
+        if (!isProductCard) setBtnLoading($btn, false);
       });
   });
 

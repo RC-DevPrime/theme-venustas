@@ -1,5 +1,7 @@
 # Collection 技术档案
 
+2026-12-01：[product-item Quick add 打开弹窗不再闪现 loading](../../logs/collection/2026-12-01-product-card-quick-add-popup-loading.md)：多变体 quick add 只打开商品弹窗，`main.js` 对 `.product-item` 跳过 `setBtnLoading`；单变体真实加购与 YML 弹窗保留 loading。
+
 2026-12-01：[主集合换新卡片核对 + 移除 custom-label／Proviews](../../logs/collection/2026-12-01-main-collection-product-item-cleanup.md)：主集合 L769 已渲染 `product-item`，`image_sizes` 改为 `'(max-width: 1279px) 50vw, 33vw'`；旧卡内的 custom-label 与 Proviews 徽章已删除，campaign row／column 卡片未动。
 
 2026-12-01：[搜索页卡片统一到 product-item](../../logs/2026-12-01-search-product-item-to-product-item.md)：搜索页首屏、Load More、筛选 `view=ajax` 三处改用 `product-item`；`product-item` 的空色板包装层不再输出。

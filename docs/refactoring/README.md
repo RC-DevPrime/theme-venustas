@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-12-01：[product-item Quick add 打开弹窗不再闪现 loading](logs/collection/2026-12-01-product-card-quick-add-popup-loading.md)：多变体 quick add 只打开商品弹窗，`main.js` 对 `.product-item` 跳过按钮 loading；单变体真实加购与 YML 弹窗保留。
+
 2026-12-01：[空购物车抽屉进度卡滚动条修复](logs/2026-12-01-cart-drawer-empty-scrollbar.md)：空购物车时抽屉滚动区收缩导致进度卡被裁切并出现滚动条；改为进度卡完整展示、仅空状态内容滚动。
 
 2026-12-01：[购物车页面 /cart 同步 $300 三态模块](logs/2026-12-01-cart-page-xmas-progress-sync.md)：主购物车页复用抽屉同款模块；空/未满/满三态改为 Liquid 首屏直出，JS 不再读页面快照；按钮在 Main Cart 与 Popup Cart 分别配置。
