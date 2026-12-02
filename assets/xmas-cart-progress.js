@@ -72,8 +72,6 @@ if (!customElements.get('xmas-cart-progress')) {
 
       const remaining = this.querySelector('[data-remaining]');
       if (remaining) remaining.textContent = money(result.remaining);
-      const percent = this.querySelector('[data-percent]');
-      if (percent) percent.textContent = String(Math.min(99, Math.floor(result.percent)));
       const fill = this.querySelector('[data-fill]');
       if (fill) fill.style.width = `${result.percent}%`;
 
