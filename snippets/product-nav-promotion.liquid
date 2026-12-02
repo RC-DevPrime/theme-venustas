@@ -37,7 +37,7 @@
       assign promotion_discount_value = promotion_extra_text | remove_first: '$' | strip | split: ' ' | first | plus: 0 | times: 100 | round
       assign promotion_discount_type = 'amount'
     endif
-  elsif promotion_text != blank and promotion_free_prefix == 'Free'
+  elsif promotion_text != blank and promotion_free_prefix == 'Free' or promotion_free_prefix == 'Get'
     assign promotion_color = '#1E7A46'
   endif
   if promotion_base_price != blank and promotion_discount_type == 'percent' and promotion_discount_value > 0 and promotion_discount_value < 100

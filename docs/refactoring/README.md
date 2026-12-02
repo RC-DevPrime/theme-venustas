@@ -1,5 +1,9 @@
 # Shopify Theme 重构知识库
 
+2026-12-02：[Header 购物车图标只打开抽屉、不跳转 /cart](logs/header/2026-12-02-header-cart-open-drawer-only.md)：删除 `header-new.js` 中 `[data-header-cart]` 的 `/cart` 兜底；加载中点击短轮询等待 `window.openCart`（约 2s）后开抽屉，超时或抽屉不可用时 no-op。
+
+2026-12-02：[购物车 $300 进度卡紧凑改版](logs/2026-12-02-cart-progress-compact-redesign.md)：最终版顶部只保留桃色进度卡（单行文案 + 全宽进度），下方独立 Buy More 区含 “View Eligible Items”、`Buy 1 · $20 OFF`／`Buy 2 · $50 OFF` 两枚 pill 与说明文案；标题恢复 `(n)`，金色角标移除，三态逻辑与动态金额不变。
+
 2026-12-01：[product-item Quick add 打开弹窗不再闪现 loading](logs/collection/2026-12-01-product-card-quick-add-popup-loading.md)：多变体 quick add 只打开商品弹窗，`main.js` 对 `.product-item` 跳过按钮 loading；单变体真实加购与 YML 弹窗保留。
 
 2026-12-01：[空购物车抽屉进度卡滚动条修复](logs/2026-12-01-cart-drawer-empty-scrollbar.md)：空购物车时抽屉滚动区收缩导致进度卡被裁切并出现滚动条；改为进度卡完整展示、仅空状态内容滚动。

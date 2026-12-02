@@ -1059,6 +1059,16 @@
     overflow-y: auto;
     overflow-x: hidden;
 }
+/* Empty cart: keep the progress card fully visible and let the empty body scroll instead. */
+#popup-cart.is-empty .cart-content-scroll {
+    flex: 0 0 auto;
+    overflow: visible;
+}
+#popup-cart.is-empty .empty-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
 #popup-cart .ymal-variant {
     font-size: 14px;
     width: 100%;

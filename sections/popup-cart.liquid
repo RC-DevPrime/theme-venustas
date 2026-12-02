@@ -5,7 +5,7 @@
 {% assign membership_points_text = section.settings.membership_points_text | default: 'and earn [points] points on this order now!' %}
 {% assign membership_points_rendered = membership_points_text | replace: '[points]', membership_points %}
 
-<div id="popup-cart" data-section-id="{{ section.id }}">
+<div id="popup-cart"{% if cart.item_count == 0 %} class="is-empty"{% endif %} data-section-id="{{ section.id }}">
     <script type="application/json" data-cart-snapshot>{{ cart | json | replace: '</', '<\/' }}</script>
 
     <div class="overlay"></div>
@@ -19,10 +19,10 @@
         <div class="cart-header">
             <div class="cart-header-con">
                 <p class="cart-header-title pretitle pp-bold f-black d-lg-block d-md-block d-sm-none">
-                    Shopping Cart {% if cart.item_count > 0 %}({{ cart.item_count }}){% endif %}
+                    Your cart{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}
                 </p>
                 <p class="cart-header-title pretitle pp-semibold f-black d-lg-none d-md-none d-sm-block">
-                    Shopping Cart {% if cart.item_count > 0 %}({{ cart.item_count }}){% endif %}
+                    Your cart{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}
                 </p>
                 <button class="cart-close">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24.771" height="24.771" viewBox="0 0 24.771 24.771">
@@ -31,16 +31,6 @@
                     </svg>
                 </button>
             </div>
-            {% render 'free-shipping-progress',
-                enable: settings.enable_calculator_free_shipping,
-                threshold: settings.total_price,
-                text_color: settings.text_color,
-                background_color: settings.background_color,
-                bg_30: settings.bg_30,
-                bg_60: settings.bg_60,
-                bg_100: settings.bg_100,
-                enable_animation_progress_bar: settings.enable_animation_progress_bar
-            %}
         </div>
         {% if section.settings.promotion_text != blank %}
             <div class="cart-promotion" {% if cart.item_count == 0 %} style="display:none" {% endif %}>
@@ -51,7 +41,11 @@
         {% endif %}
 
         <div class="cart-content-scroll">
-            
+            {% render 'xmas-cart-progress',
+                button_label: section.settings.cart_progress_button_text,
+                button_url: section.settings.cart_progress_button_link
+            %}
+
             <div class="cart-body" {% if cart.item_count == 0 %} style="display:none" {% endif %}>
 
 
@@ -574,6 +568,22 @@
             "type": "text",
             "id": "promotion_text",
             "label": "Promotion Text"
+        },
+        {
+            "type": "header",
+            "content": "Cart progress button"
+        },
+        {
+            "type": "text",
+            "id": "cart_progress_button_text",
+            "label": "Cart progress button text",
+            "default": "View Eligible Items"
+        },
+        {
+            "type": "url",
+            "id": "cart_progress_button_link",
+            "label": "Cart progress button link",
+            "info": "Leave blank to link to /collections/campaign."
         },
         {
             "type": "text",

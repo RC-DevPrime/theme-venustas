@@ -465,8 +465,32 @@
       } else if (target.matches('[data-header-cart]')) {
         event.preventDefault();
         this.close();
-        if (typeof window.openCart === 'function' && document.getElementById('popup-cart')) window.openCart();
-        else window.location.assign(target.getAttribute('href') || this.root.dataset.cartUrl || '/cart');
+        const openCartWhenReady = () => {
+          if (typeof window.openCart === 'function' && document.getElementById('popup-cart')) {
+            window.openCart();
+            return true;
+          }
+          return false;
+        };
+        if (openCartWhenReady() || this.cartOpenPending) return;
+        // header-new.js initializes before the deferred popup-cart.js. A click in
+        // that window waits briefly for openCart instead of navigating to /cart.
+        this.cartOpenPending = true;
+        let attempts = 0;
+        const retry = () => {
+          if (openCartWhenReady()) {
+            this.cartOpenPending = false;
+            this.cartOpenTimer = null;
+            return;
+          }
+          if (++attempts > 40) {
+            this.cartOpenPending = false;
+            this.cartOpenTimer = null;
+            return;
+          }
+          this.cartOpenTimer = window.setTimeout(retry, 50);
+        };
+        this.cartOpenTimer = window.setTimeout(retry, 0);
       } else if (target.matches('[data-header-wishlist]')) {
         event.preventDefault();
         this.openWishlist();
@@ -587,6 +611,9 @@
       this.close();
       if (this.wishlistTimer) clearTimeout(this.wishlistTimer);
       this.wishlistTimer = null;
+      if (this.cartOpenTimer) clearTimeout(this.cartOpenTimer);
+      this.cartOpenTimer = null;
+      this.cartOpenPending = false;
       this.abort.abort();
       this.observer.disconnect();
       delete this.root.headerNewController;

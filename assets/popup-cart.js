@@ -773,6 +773,7 @@ function refreshCart() {
             $('.cart-update-error').remove();
             $popup.find('.cart-checkout, .cart-promotion, .cart-body, .yml-container, .cart-footer').toggle(hasProducts);
             $popup.find('.empty-body').toggle(!hasProducts);
+            $popup.toggleClass('is-empty', !hasProducts);
             $popup.find('.cart-checkout a').toggleClass('disabled', !hasProducts);
             updateCartUI(cart);
             initQtyStates();
