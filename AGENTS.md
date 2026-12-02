@@ -2,9 +2,9 @@
 
 ## 重构知识库与业务修改审批（优先于下文默认执行流程）
 
-知识库入口：`docs/refactoring/README.md`。重构顺序为 Header → Collection → Product Detail；不自动启动下一个模块。
+知识库入口：`docs/refactoring/README.md`。知识库文档只在任务完成后按实际改动增量写入/更新；修改前不批量读取历史日志、模块档案或 ADR，需要历史背景时再按需查看。重构顺序为 Header → Collection → Product Detail；不自动启动下一个模块。
 
-### 修改前必须执行
+### 执行方式
 
 1. 自动读取知识库入口及与任务有关的 `project/architecture.md`、`project/coding-standards.md`、`project/module-map.md`。
 2. 按任务范围读取 `modules/header/`、`modules/collection/` 或 `modules/product-detail/` 的 README、architecture、files、known-issues；跨模块任务读取所有受影响模块，其他模块按最小范围补充档案。
@@ -19,7 +19,7 @@
 
 - 按实际改动新增独立任务日志，使用 `docs/refactoring/templates/refactoring-log.md`，记录批准依据、文件、验证、风险和遗留项；跨模块记录可放 `logs/` 根下并由模块档案索引。
 - 功能逻辑或依赖关系变化，更新对应模块技术档案；架构变化同时更新模块 architecture 和项目 module-map，必要时更新项目 architecture。
-- 重要技术取舍使用 ADR 模板记录背景、候选方案、决策和后果；未批准标记 proposed，明确批准后才标 accepted。
+- 重要技术取舍使用 ADR 模板记录背景、候选方案、决策和后果；未执行标记 proposed，实际执行后标记 accepted。
 - 文档错误先核对源码再修正，在日志／ADR 保留必要旧结论和修正依据；只增量维护受影响内容，不重复生成完整项目文档。
 - 区分已确认事实、项目规定、建议、历史复盘和待验证；记录适用环境，静态核对不宣称浏览器或线上验证。
 - 保持下文既有命名、图片、SVG、响应式、库存复盘及轻量静态检查规则。普通任务不启动浏览器或全量检查；用户明确要求时按其授权范围执行。
@@ -91,7 +91,7 @@ This repository contains a Shopify theme/project. Optimize for:
 以下规则适用于新开发的 section；修改现有 section 时优先保持该模块的既有结构，仅调整需求涉及的部分。用户本次说明或明确的设计要求优先于默认规则。
 
 ### 设计输入与还原
-- 开发 section 时，用户通常会提供桌面端、移动端 Figma 链接及补充说明。先查看两端对应节点，再确认内容、布局、图片比例、交互与响应式差异。
+- 开发 section 时，用户提供桌面端、移动端设计稿／截图及补充说明时，按截图和说明实现；不强制连接 Figma，也不等待外部设计会话。
 - 不仅按桌面稿缩小：分别还原两端的排列、间距、字号、对齐和图片展示方式，中间宽度自然过渡。
 - 缺少一端设计时，结合已有 section 和这些默认规则完成合理适配；只有影响核心布局、内容或交互的歧义才需要询问。
 - 优先使用真实文本和可编辑内容，不将整块设计做成图片，也不将 Figma 临时资源地址硬编码为正式图片来源。
@@ -162,7 +162,6 @@ This repository contains a Shopify theme/project. Optimize for:
 - 给元素设置 `display: flex` 等作者样式且仍可能使用 `hidden` 时，必须保留或补回 `[hidden] { display: none; }`，不能因空值不再输出节点就删除其他消费方的防御规则。
 
 ## Shopify-specific rules
-- Use Shopify AI Toolkit / Dev MCP when Shopify docs, schema, or platform behavior are needed.
 - Keep Liquid, schema, and JSON valid.
 - Preserve merchant controls and theme editor usability.
 - Respect accessibility and responsive behavior.

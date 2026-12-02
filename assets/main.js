@@ -171,13 +171,23 @@ $('.back-to-top').click(function () {
 
 // PRODUCT ITEM CARD JS
 
-$(document).on('click', '.product-item .variant-option-block .variant-colors li', function () {
+$(document).on('click', '.product-item .variant-option-block .variant-colors .variant-color-item, .variant-colors-dropdown.is-portaled .variant-color-item', function () {
 
     let $clicked = $(this);
     let $productItem = $clicked.closest('.product-item');
-    let $variantBlock = $productItem.find('.variant-option-block');
 
-    $variantBlock.find('.variant-color-item').removeClass('on');
+    // The dropdown can be portaled to <body>; resolve the owner card from it.
+    if (!$productItem.length) {
+        const dropdown = $clicked.closest('.variant-colors-dropdown')[0];
+        if (dropdown && dropdown.__product) {
+            $productItem = $(dropdown.__product);
+        }
+    }
+
+    if (!$productItem.length) return;
+
+    $productItem.find('.variant-color-item').removeClass('on');
+    $clicked.closest('.variant-colors-dropdown').find('.variant-color-item').removeClass('on');
     $clicked.addClass('on');
 
     let colorId = $clicked.data('color');
@@ -192,9 +202,16 @@ $(document).on('click', '.product-item .variant-option-block .variant-colors li'
 
 });
 
+// Quick add must not bubble into the image click / product link.
+$(document).on('click', '.product-item .product-card__quick-add', function (e) {
+    e.stopPropagation();
+});
 
 
-$(document).on('click', '.product-item .product-image', function () {
+
+$(document).on('click', '.product-item .product-image', function (e) {
+    if ($(e.target).closest('button, a, form, .product-card__quick-add').length) return;
+
     let link = $(this).data('link');
     if (link) {
         window.location.href = link;
@@ -204,6 +221,7 @@ $(document).on('click', '.product-item .product-image', function () {
 document.addEventListener("DOMContentLoaded", function () {
   const isDesktopHover = window.matchMedia("(hover: hover) and (pointer: fine)");
   const CLOSE_DELAY = 200; // adjust 150-300
+  let activeDropdown = null;
 
   function getClosest(el, selector) {
     // If it's a text node, use parent element
@@ -220,18 +238,103 @@ document.addEventListener("DOMContentLoaded", function () {
     icon.classList.toggle("fa-chevron-up", isOpen);
   }
 
+  function positionDropdown(btn, dropdown) {
+    if (!dropdown.classList.contains("is-portaled")) return;
+
+    const product = dropdown.__product || btn.closest(".product-item");
+    const row = product
+      ? product.querySelector(".block-variant-options .variant-colors:not(.variant-colors-dropdown)")
+      : null;
+    const block = row || product || btn.closest(".variant-option-block");
+    if (!block) return;
+
+    const blockRect = block.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const gutter = 8;
+    const width = Math.min(blockRect.width + gutter, window.innerWidth - 16);
+    const left = Math.max(0, Math.min(blockRect.left - gutter, window.innerWidth - width - 8));
+
+    dropdown.style.width = width + "px";
+    dropdown.style.left = left + "px";
+
+    if (row) {
+      const firstBox = row.querySelector(".variant-color-box");
+      if (firstBox) {
+        dropdown.style.setProperty("--card-color-size", getComputedStyle(firstBox).width);
+      }
+      const rowStyles = getComputedStyle(row);
+      const rowGap = rowStyles.columnGap || rowStyles.gap;
+      if (rowGap && rowGap !== "normal") {
+        dropdown.style.setProperty("--card-color-gap", rowGap);
+      }
+    }
+
+    const height = dropdown.offsetHeight;
+    let top = btnRect.bottom + 4;
+    if (top + height > window.innerHeight - 8) {
+      top = Math.max(8, window.innerHeight - height - 8);
+    }
+    dropdown.style.top = top + "px";
+  }
+
   function openDropdown(btn, dropdown) {
     if (!btn || !dropdown) return;
+
+    const product = btn.closest(".product-item");
+    const shouldPortal = product && product.classList.contains("product-item--new");
+
+    if (product) {
+      dropdown.__product = product;
+      product.__cardDropdown = dropdown;
+    }
+
+    if (shouldPortal) {
+      if (dropdown.parentNode !== document.body) {
+        dropdown.__parent = dropdown.parentNode;
+        dropdown.__next = dropdown.nextSibling;
+        document.body.appendChild(dropdown);
+      }
+      dropdown.classList.add("is-portaled");
+      dropdown.style.position = "fixed";
+    }
+
     dropdown.style.display = "flex";
     btn.classList.add("open");
     setIcon(btn, true);
+    positionDropdown(btn, dropdown);
+    activeDropdown = { btn: btn, dropdown: dropdown };
   }
 
   function closeDropdown(btn, dropdown) {
     if (!btn || !dropdown) return;
+
     dropdown.style.display = "none";
+
+    if (dropdown.classList.contains("is-portaled")) {
+      dropdown.classList.remove("is-portaled");
+      dropdown.style.position = "";
+      dropdown.style.top = "";
+      dropdown.style.left = "";
+      dropdown.style.width = "";
+
+      if (dropdown.__parent) {
+        dropdown.__parent.insertBefore(dropdown, dropdown.__next || null);
+        dropdown.__parent = null;
+        dropdown.__next = null;
+      }
+    }
+
     btn.classList.remove("open");
     setIcon(btn, false);
+
+    if (activeDropdown && activeDropdown.dropdown === dropdown) {
+      activeDropdown = null;
+    }
+  }
+
+  function closeActiveDropdown() {
+    if (!activeDropdown) return;
+    closeDropdown(activeDropdown.btn, activeDropdown.dropdown);
   }
 
   function toggleDropdown(btn, dropdown) {
@@ -248,6 +351,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const btn = product.querySelector(".view-all-options-btn");
     const dropdown = product.querySelector(".variant-colors-dropdown");
     if (!btn || !dropdown) return;
+
+    product.__cardDropdown = dropdown;
+    dropdown.__product = product;
 
     // Default closed
     closeDropdown(btn, dropdown);
@@ -331,36 +437,32 @@ document.addEventListener("DOMContentLoaded", function () {
     const product = getClosest(btn, ".product-item") || getClosest(e.target, ".product-item");
     if (!product) return;
 
-    const dropdown = product.querySelector(".variant-colors-dropdown");
+    const dropdown = product.__cardDropdown || product.querySelector(".variant-colors-dropdown");
     if (!dropdown) return;
 
     e.preventDefault();
     e.stopPropagation();
 
-    // Close others (optional)
-    document.querySelectorAll(".product-item").forEach(function (p) {
-      if (p === product) return;
-      const b = p.querySelector(".view-all-options-btn");
-      const d = p.querySelector(".variant-colors-dropdown");
-      if (b && d) closeDropdown(b, d);
-    });
+    // Close any other open dropdown, including one portaled to body.
+    if (activeDropdown && activeDropdown.dropdown !== dropdown) {
+      closeDropdown(activeDropdown.btn, activeDropdown.dropdown);
+    }
 
     toggleDropdown(btn, dropdown);
   });
 
-  // ✅ Mobile: close when clicking outside any product
+  // ✅ Close when clicking outside any product (also closes portaled panels)
   document.addEventListener("click", function (e) {
-    if (isDesktopHover.matches) return;
+    if (getClosest(e.target, ".variant-colors-dropdown.is-portaled")) return;
 
     const product = getClosest(e.target, ".product-item");
     if (product) return;
 
-    document.querySelectorAll(".product-item").forEach(function (p) {
-      const b = p.querySelector(".view-all-options-btn");
-      const d = p.querySelector(".variant-colors-dropdown");
-      if (b && d) closeDropdown(b, d);
-    });
+    closeActiveDropdown();
   });
+
+  window.addEventListener("scroll", closeActiveDropdown, true);
+  window.addEventListener("resize", closeActiveDropdown);
 });
 
 
@@ -1335,7 +1437,10 @@ $(function () {
     const handle = ($btn.attr('data-popup-handle') || '').trim();
     if (!handle) return;
 
-    setBtnLoading($btn, true);
+    // Product cards only open the edit popup. Opening is fast (and cached after
+    // the first click), so don't flash the button loading state there.
+    const isProductCard = $btn.closest('.product-item').length > 0;
+    if (!isProductCard) setBtnLoading($btn, true);
 
     loadPopupFromProductPage(handle)
       .then(function ($popup) {
@@ -1347,10 +1452,10 @@ $(function () {
       })
       .then(function () {
         // hide loading once popup is shown (or on error)
-        setBtnLoading($btn, false);
+        if (!isProductCard) setBtnLoading($btn, false);
       }, function () {
         // hide loading once popup is shown (or on error)
-        setBtnLoading($btn, false);
+        if (!isProductCard) setBtnLoading($btn, false);
       });
   });
 

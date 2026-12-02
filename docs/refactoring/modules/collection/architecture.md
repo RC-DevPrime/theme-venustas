@@ -10,7 +10,7 @@
 
 main-collection 读取 collection.filters、sort options 与 collection.products，以每页 9 项 paginate；穿插 promotion_image/video/sale blocks，读取集合自定义促销标题 metafields。商品由 product-collection 渲染，继续依赖 product-badge、product-variant-colors、okendo 评分；其隐藏加购／弹窗表单连接共享 JS。
 
-推荐 section 使用 product-item，和主网格不是同一个 snippet。collection-list/v2、banner、vertical-slider 和 FAQ 各自输出配置内容；具体布局／交互以文件为准。
+推荐 section 使用 product-item，和主网格不是同一个 snippet。2026-11-30 起 product-item 拆为 `product-card-media`（主图、hover、折扣/New 标签、quick add）与内容区；quick add 单变体走 `.atc-form`（真实加购，保留按钮 loading），多变体走 `.form-btn.popup-atc`（只打开商品编辑弹窗；2026-12-01 起 product-item 内不再显示按钮 loading，购物车抽屉 YML 等其它 popup-atc 保留），底部 Add 已移除。collection-list/v2、banner、vertical-slider 和 FAQ 各自输出配置内容；具体布局／交互以文件为准。
 
 ## 客户端流程与 DOM 契约
 

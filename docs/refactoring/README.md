@@ -1,6 +1,30 @@
 # Shopify Theme 重构知识库
 
-2026-11-30：[两个编辑弹窗 Add To Cart 点击与加载反馈](logs/2026-11-30-popup-atc-adding-state.md)：新增 `setAtcButtonBusy()`，点击后保持红底、文案变 `Adding…` 并加白色小 spinner；去掉弹窗按钮的 hover 变黑；修正 `popup-cart.css` 中 `.is-loading` 把文案设成透明导致看不到 `Adding…` 的旧规则。
+2026-12-01：[product-item Quick add 打开弹窗不再闪现 loading](logs/collection/2026-12-01-product-card-quick-add-popup-loading.md)：多变体 quick add 只打开商品弹窗，`main.js` 对 `.product-item` 跳过按钮 loading；单变体真实加购与 YML 弹窗保留。
+
+2026-12-01：[空购物车抽屉进度卡滚动条修复](logs/2026-12-01-cart-drawer-empty-scrollbar.md)：空购物车时抽屉滚动区收缩导致进度卡被裁切并出现滚动条；改为进度卡完整展示、仅空状态内容滚动。
+
+2026-12-01：[购物车页面 /cart 同步 $300 三态模块](logs/2026-12-01-cart-page-xmas-progress-sync.md)：主购物车页复用抽屉同款模块；空/未满/满三态改为 Liquid 首屏直出，JS 不再读页面快照；按钮在 Main Cart 与 Popup Cart 分别配置。
+
+2026-12-01：[购物车抽屉 $300 进度条三态改造](logs/2026-12-01-cart-drawer-xmas-progress.md)：抽屉顶部由运费进度改为圣诞三态模块；empty/partial/unlocked 按①/②折后金额与 $300 比较，③$30 加回；按钮文案/链接可在 Popup Cart 配置，其余写死。
+
+2026-12-01：[主集合换新卡片核对 + 移除 custom-label／Proviews](logs/collection/2026-12-01-main-collection-product-item-cleanup.md)：`main-collection` 已用 `product-item`，本轮修正 `image_sizes`（900–1279px 实为 2 列）并从 `product-collection`／`search-product-item` 删除 custom-label 与 Proviews 徽章。
+
+2026-12-01：[搜索页卡片统一到 product-item](logs/2026-12-01-search-product-item-to-product-item.md)：`main-search` 首屏、Load More（`SearchData` HTML）、筛选后 `view=ajax`（`templates/search.ajax.liquid`）三处改渲染 `product-item`；`product-item` 色板包装层改为有内容才输出。
+
+2026-12-01：[product-item 桌面断点对齐 900px](logs/collection/2026-12-01-product-item-desktop-breakpoint-900.md)：`res-product-item.css` 的 `.product-item--new` 桌面块由 `min-width: 768px` 改为 `900px`，收藏按钮与字号在 768–899px 不再按桌面渲染；跨所有 render `product-item` 的 section。
+
+2026-11-30：[product-item 商品卡改造](logs/collection/2026-11-30-product-item-card-redesign.md)：主图抽成 `product-card-media`，hover 第二张图、quick add 取代底部 Add（移动圆形／桌面 hover），缺货 #808080，New 标签桌面右上／移动左下；`product-collection` 未改。
+
+2026-11-30：[商品弹窗特性行抽成 snippet](logs/2026-11-30-product-item-popup-features.md)：temperature · custom_tag 统一到 `product-item-popup-features`，两个弹窗复用；字号 12px、Montserrat 400、颜色 ` #515151)`。
+
+2026-11-30：[新增首页 Find you Heated Fit 分类网格](logs/2026-11-30-index-heated-fit.md)：新增 `index-heated-fit`，3 个可编辑 tab 各 6 张卡片，网格 6 列（合计最大 1720）／移动 2 列正方形；卡片文案 22px 大写白字，hover 变主题色且图片 `scale(1.04)`；模板插在 Tab Product List 之后。
+
+2026-11-30：[首页产品标签页按新 Figma 改造](logs/2026-11-30-index-product-tabs-redesign.md)：tab 改 36 高／6px 圆角／1px 边框的品牌色实底样式，桌面箭头移到 tab 行右侧（40px 圆、`rgba(185,50,5,.12)` 底、16px chevron）；箭头改为整段一组并按激活 panel 控制，删除按商品图居中的定位逻辑。
+
+2026-11-30：[商品弹窗特性行抽成 snippet](logs/2026-11-30-product-item-popup-features.md)：temperature · custom_tag 统一到 `product-item-popup-features`，两个弹窗复用；字号 12px、Montserrat 400、颜色 `var(--Venustas-5, #515151)`。
+
+2026-11-30：[圣诞页 Hero CTA 接入 heatingP-button](logs/2026-11-30-xmas-hero-heatingP-button.md)：Shop the Sale 改由 heatingP-button 渲染，父级 `.xmas-hero__bottom` 传入黄底、hover 黄与白字变量；保留 200×48 尺寸与移动端满宽。
 
 2026-11-30：[编辑弹窗价格与选项不一致、切换不刷新](logs/2026-11-30-cart-edit-popup-variant-price.md)：`edit-product-variant` 改用调用方传入的 `selected_variant` 决定高亮项；两个弹窗价格统一为变体单价并在选项点击时同步（`syncPopupItemPrice`），商品页弹窗打开时按页面当前变体对齐；去掉 `From` 前缀。
 

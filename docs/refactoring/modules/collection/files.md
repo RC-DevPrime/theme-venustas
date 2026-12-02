@@ -1,5 +1,27 @@
 # Collection 实际文件清单
 
+## 2026-12-01 主集合换新卡片核对 + 移除 custom-label／Proviews
+
+- [sections/main-collection.liquid](../../../../sections/main-collection.liquid) L769：已是 `{% render 'product-item' %}`；本轮把 `image_sizes` 改为 `'(max-width: 1279px) 50vw, 33vw'`（900–1279px 的 `.products-row` 是 2 列）。
+- [snippets/product-collection.liquid](../../../../snippets/product-collection.liquid)：删除 Proviews 徽章（`prorw_preview_badge_setup`）与 `custom-label` 块及其 `product_label` 赋值；该 snippet 换卡后已无引用。
+- [snippets/search-product-item.liquid](../../../../snippets/search-product-item.liquid)：同上；原 Proviews 与收藏按钮共用 `if` 包裹，删除后收藏按钮保留为独立块。该 snippet 亦无引用。
+- 未改 campaign 的 row／column 卡片与 PDP 的同类区块；详见 [任务日志](../../logs/collection/2026-12-01-main-collection-product-item-cleanup.md)。
+
+## 2026-12-01 搜索页卡片统一到 product-item
+
+- [sections/main-search.liquid](../../../../sections/main-search.liquid)：L780 首屏、L907 `SearchData` 的 `product_html` 捕获、[templates/search.ajax.liquid](../../../../templates/search.ajax.liquid) L13 筛选接口，三处 render 由 `search-product-item` 改为 `product-item`，并传 `image_sizes`。
+- [snippets/product-item.liquid](../../../../snippets/product-item.liquid) L63–67：`.block-variant-options` 改为 `capture + strip + if`，无色板时不输出空包装层（该容器在 `res-product-item.css` 内有 30px 上下留白）。
+- `snippets/search-product-item.liquid` 保留但已无引用；`assets/search.css` L157–193 的 `.search-product-item` 规则为死代码。筛选／排序／分页逻辑未改；详见 [任务日志](../../logs/2026-12-01-search-product-item-to-product-item.md)。
+
+## 2026-11-30 product-item 商品卡改造
+
+- 新增 [snippets/product-card-media.liquid](../../../../snippets/product-card-media.liquid)：主图、hover 图、`sale-badge`、`product-badge`、quick add；单变体走 `.atc-form`，多变体走 `.form-btn.popup-atc`。
+- [snippets/product-item.liquid](../../../../snippets/product-item.liquid)：根类增加 `product-item--new`；顺序为副标题 → 标题 + Swym 收藏 → 价格 → 原 Okendo 星级 → 促销行 → 原 `product-variant-colors` 色板（最后）；删除底部 Add、custom-label、in-cart-badge。
+- [assets/res-product-item.css](../../../../assets/res-product-item.css)：卡片布局与 quick add 样式；星级/色板使用原主题样式；新增 `.variant-colors-dropdown.is-portaled` 样式，使下拉开在卡片外仍可见；色板容器与浮窗底部留 20px 给 `New` 标签。
+- `snippets/product-variant-colors.liquid` 保留原色板逻辑，仅有 `NEW`→`New` 文案变更；`assets/style.css`、`assets/product.css` 的 New 黑色标签样式属于已有改动，本次未动。
+- [assets/main.js](../../../../assets/main.js)：`.product-item--new` 色板下拉打开时 portal 到 `<body>` 并用 fixed 定位；面板宽度/左边界取主色块行（含下拉箭头），色块尺寸与间距读取主行 computed style，保证上下对齐；quick add 点击停止冒泡，图片点击忽略按钮/表单，修复移动端点购物车跳详情页。
+- 未改 `product-collection`、`search-product-item`、schema；详见 [任务日志](../../logs/collection/2026-11-30-product-item-card-redesign.md)。
+
 ## 2026-11-28 促销 Box 移动端背景图
 
 - sections/main-collection.liquid：promotion_image、promotion_sale 两个块各新增 `background_image_mobile`（image_picker，留空回退桌面图）；渲染 @L612–645／@L660–693 输出 `--desktop`／`--mobile` 两张 `.bg-image`。
