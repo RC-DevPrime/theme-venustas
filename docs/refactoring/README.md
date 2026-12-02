@@ -1,6 +1,6 @@
 # Shopify Theme 重构知识库
 
-2026-12-02：[购物车 $300 进度卡紧凑改版](logs/2026-12-02-cart-progress-compact-redesign.md)：按单状态设计改为紧凑卡（约 170px）；三态逻辑不变，进度/金额仍动态；抽屉标题改为 Your cart，按钮默认 View Eligible Items，金色 best-value 章使用用户提供 SVG。
+2026-12-02：[购物车 $300 进度卡紧凑改版](logs/2026-12-02-cart-progress-compact-redesign.md)：按单状态设计改为紧凑卡（约 170px）；三态逻辑不变，进度/金额仍动态；抽屉标题改为 Your cart，按钮默认 View Eligible Items，右上角金色角标使用用户提供 SVG（14×21）。
 
 2026-12-01：[product-item Quick add 打开弹窗不再闪现 loading](logs/collection/2026-12-01-product-card-quick-add-popup-loading.md)：多变体 quick add 只打开商品弹窗，`main.js` 对 `.product-item` 跳过按钮 loading；单变体真实加购与 YML 弹窗保留。
 
