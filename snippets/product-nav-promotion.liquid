@@ -1,9 +1,12 @@
 {%- comment -%}
   Usage: {% render 'product-nav-promotion', product: product %}
   Shows the product promotion metafield. Empty metafield outputs nothing.
-  Extra... -> promotion tag icon, #FF5F00, discounted price from the selected variant.
-  Free...  -> gift icon, #1E7A46.
-  Other    -> gift icon, black text.
+  The opening word of the text chooses one of two styles:
+    'extra' -> promotion tag icon, #FF5F00, discounted price parsed from the text.
+    'gift'  -> gift icon, #1E7A46, no discounted price.
+  Unmatched text keeps the gift icon with black text.
+  The word -> style mapping is the first `case` block: move a word to the other
+  `when` line to give it the other style, no other edit needed.
   Optional price overrides the price basis (product cards pass the price they display).
   Optional uid makes the icon's SVG clipPath id unique when rendered more than once.
 {%- endcomment -%}
@@ -19,27 +22,35 @@
   endif
   assign promotion_mf = product.metafields.promo.cart_discount_text
   assign promotion_text = promotion_mf.value | default: promotion_mf | strip_html | strip
-  assign promotion_extra_prefix = promotion_text | slice: 0, 5
-  assign promotion_free_prefix = promotion_text | slice: 0, 4
+  assign promotion_keyword = promotion_text | split: ' ' | first | strip
+  assign promotion_style = 'plain'
+  case promotion_keyword
+    when 'Extra','1'
+      assign promotion_style = 'extra'
+    when 'Free', 'Get'
+      assign promotion_style = 'gift'
+  endcase
+
   assign promotion_icon = 'gift'
   assign promotion_color = '#1a1a1a'
   assign promotion_discount_type = blank
   assign promotion_discount_value = 0
   assign promotion_discount_price = blank
-  if promotion_text != blank and promotion_extra_prefix == 'Extra'
-    assign promotion_icon = 'promotion-tag'
-    assign promotion_color = '#FF5F00'
-    assign promotion_extra_text = promotion_text | remove_first: 'Extra' | strip
-    if promotion_extra_text contains '%'
-      assign promotion_discount_value = promotion_extra_text | split: '%' | first | strip | plus: 0
-      assign promotion_discount_type = 'percent'
-    elsif promotion_extra_text contains '$'
-      assign promotion_discount_value = promotion_extra_text | remove_first: '$' | strip | split: ' ' | first | plus: 0 | times: 100 | round
-      assign promotion_discount_type = 'amount'
-    endif
-  elsif promotion_text != blank and promotion_free_prefix == 'Free' or promotion_free_prefix == 'Get'
-    assign promotion_color = '#1E7A46'
-  endif
+  case promotion_style
+    when 'extra'
+      assign promotion_icon = 'promotion-tag'
+      assign promotion_color = '#FF5F00'
+      assign promotion_body = promotion_text | remove_first: promotion_keyword | strip
+      if promotion_body contains '%'
+        assign promotion_discount_value = promotion_body | split: '%' | first | strip | plus: 0
+        assign promotion_discount_type = 'percent'
+      elsif promotion_body contains '$'
+        assign promotion_discount_value = promotion_body | remove_first: '$' | strip | split: ' ' | first | plus: 0 | times: 100 | round
+        assign promotion_discount_type = 'amount'
+      endif
+    when 'gift'
+      assign promotion_color = '#1E7A46'
+  endcase
   if promotion_base_price != blank and promotion_discount_type == 'percent' and promotion_discount_value > 0 and promotion_discount_value < 100
     assign promotion_discount_multiplier = 100 | minus: promotion_discount_value
     assign promotion_discounted_price_cents = promotion_base_price | times: promotion_discount_multiplier | divided_by: 100

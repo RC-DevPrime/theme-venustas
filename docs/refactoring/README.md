@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-12-02：[促销行开头词→样式统一映射](logs/collection/2026-12-02-product-promotion-prefix-style-map.md)：`product-nav-promotion` 改为“首个单词 → 两种样式”的一张 `case` 表（Extra=橙+折后价，Free/Get/Item=绿+礼物图标），删掉写成 `elseif` 的非法分支；新增开头词只需移动 `when` 中的词。
+
 2026-12-02：[Header 购物车图标只打开抽屉、不跳转 /cart](logs/header/2026-12-02-header-cart-open-drawer-only.md)：删除 `header-new.js` 中 `[data-header-cart]` 的 `/cart` 兜底；加载中点击短轮询等待 `window.openCart`（约 2s）后开抽屉，超时或抽屉不可用时 no-op。
 
 2026-12-02：[购物车 $300 进度卡紧凑改版](logs/2026-12-02-cart-progress-compact-redesign.md)：最终版顶部只保留桃色进度卡（单行文案 + 全宽进度），下方独立 Buy More 区含 “View Eligible Items”、`Buy 1 · $20 OFF`／`Buy 2 · $50 OFF` 两枚 pill 与说明文案；标题恢复 `(n)`，金色角标移除，三态逻辑与动态金额不变。
