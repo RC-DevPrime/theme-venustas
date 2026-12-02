@@ -32,7 +32,7 @@
 {%- if progress_percent > 100 -%}{%- assign progress_percent = 100 -%}{%- endif -%}
 
 {% style %}
-  :is(#popup-cart, .main-cart) .xmas-cart-progress { display: block; margin: 0 0 16px; font-family: var(--font-primary, 'Montserrat', sans-serif); }
+  :is(#popup-cart, .main-cart) .xmas-cart-progress { display: block; margin: 12px 30px 16px; font-family: var(--font-primary, 'Montserrat', sans-serif); }
   .main-cart .xmas-cart-progress { max-width: 580px; }
   :is(#popup-cart, .main-cart) .xmas-cart-progress [hidden] { display: none; }
   :is(#popup-cart, .main-cart) .xmas-cart-progress__card { box-sizing: border-box; width: 100%; padding: 14px 16px; border: 1px solid #f0d9cf; border-radius: 8px; background: #fdf2ea; }
@@ -67,7 +67,7 @@
   }
 
   @media (max-width: 767px) {
-    :is(#popup-cart, .main-cart) .xmas-cart-progress { margin-bottom: 12px; }
+    :is(#popup-cart, .main-cart) .xmas-cart-progress { margin:12px 20px; }
     :is(#popup-cart, .main-cart) .xmas-cart-progress__card { padding: 12px; }
     :is(#popup-cart, .main-cart) .xmas-cart-progress__head { gap: 10px; }
     :is(#popup-cart, .main-cart) .xmas-cart-progress__lead { font-size: 13px; }
