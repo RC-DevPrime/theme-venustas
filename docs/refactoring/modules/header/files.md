@@ -122,7 +122,7 @@
 
 - sections/header-new.liquid → header-icons、header-new-localization；group设置初始化旧Logo/功能链接。
 - header-icons → 旧图标路径、icon_currency旗帜与用户Help SVG，无新SVG文件。
-- assets/header-new.js → window.openCart、cart:updated、SwymCallbacks、既有.predictive-search；国家菜单使用旧原生站点链接。
+- assets/header-new.js → window.openCart、cart:updated、SwymCallbacks、既有.predictive-search；`[data-header-cart]` 只打开抽屉，加载中点击会短轮询等待 `window.openCart`（约 2s），2026-12-02 起不再回退 `/cart`；国家菜单使用旧原生站点链接。
 - header-new.css、_header-nav-image-menu/_header-nav-promo及header-new-product-card的sizes统一1199px断点。
 - 未修改旧 header.liquid、main.js/global.js/popup-cart.js 或搜索section。见 [日志](../../logs/header/2026-11-24-header-utilities.md)。
 

@@ -28,7 +28,7 @@
 
 ## 2026-11-24 功能入口接入
 
-新 Header 已接入旧 Logo、搜索、账户、Wishlist、购物车、US/CA与Help链接，详情见 [日志](../../logs/header/2026-11-24-header-utilities.md)。图标集中header-icons，Help使用用户SVG且不实现下拉。购物车调用现有openCart与cart:updated，不使用旧icon-cart绑定；Wishlist通过SwymCallbacks；地区切换保留旧域名跳转，不使用icon-local双重初始化。搜索打开既有section并管理关闭／键盘与滚动，H-001旧缺口未扩展修复。
+新 Header 已接入旧 Logo、搜索、账户、Wishlist、购物车、US/CA与Help链接，详情见 [日志](../../logs/header/2026-11-24-header-utilities.md)。图标集中header-icons，Help使用用户SVG且不实现下拉。购物车调用现有openCart与cart:updated，不使用旧icon-cart绑定；2026-12-02 起加载中点击会短暂等待 popup-cart.js 的 `window.openCart` 就绪后再开抽屉，超时或抽屉不可用时 no-op，不再回退 `/cart`；Wishlist通过SwymCallbacks；地区切换保留旧域名跳转，不使用icon-local双重初始化。搜索打开既有section并管理关闭／键盘与滚动，H-001旧缺口未扩展修复。
 
 两端共用原导航数据。为完整Logo/八导航/搜索/图标布局，CSS/JS统一1199px移动断点，桌面67px、移动56px，继续输出旧高度变量／事件。移动抽屉增加遮罩和登录态账户区，进入导航面板时隐藏底部工具区；图片sizes同步断点和最大390px抽屉。所有旧业务组件文件保留。
 
