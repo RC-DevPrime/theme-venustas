@@ -92,6 +92,365 @@
     ]
   },
   {
+    "name": "Product Marketing Styles",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Rules apply to product promotion text across the store. The first enabled matching rule wins. These rules change appearance only; discounted prices are calculated only for the Extra prefix. The 1 prefix uses the orange tag appearance only."
+      },
+      {
+        "type": "header",
+        "content": "Rule 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "promotion_rule_1_enabled",
+        "label": "Enable rule",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "promotion_rule_1_prefixes",
+        "label": "Matching prefixes",
+        "info": "Enter first words separated by commas or new lines. Matching ignores case. For example: Save, Special."
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_1_style",
+        "label": "Marketing style",
+        "options": [
+          {
+            "value": "extra",
+            "label": "Orange tag"
+          },
+          {
+            "value": "gift",
+            "label": "Green gift"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "default": "extra"
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_1_icon",
+        "label": "Custom icon",
+        "info": "Used only for the Custom style.",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "promotion-tag",
+            "label": "Promotion tag"
+          },
+          {
+            "value": "upload",
+            "label": "Uploaded image"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "image_picker",
+        "id": "promotion_rule_1_image",
+        "label": "Custom icon image",
+        "info": "Used for Custom style with Uploaded image selected. Keeps the image colors. If empty, the gift icon is used."
+      },
+      {
+        "type": "color",
+        "id": "promotion_rule_1_color",
+        "label": "Custom color",
+        "info": "Used only for the Custom style. Applies to text and built-in icons, not uploaded images.",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "header",
+        "content": "Rule 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "promotion_rule_2_enabled",
+        "label": "Enable rule",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "promotion_rule_2_prefixes",
+        "label": "Matching prefixes",
+        "info": "Enter first words separated by commas or new lines. Matching ignores case. For example: Save, Special."
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_2_style",
+        "label": "Marketing style",
+        "options": [
+          {
+            "value": "extra",
+            "label": "Orange tag"
+          },
+          {
+            "value": "gift",
+            "label": "Green gift"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "default": "extra"
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_2_icon",
+        "label": "Custom icon",
+        "info": "Used only for the Custom style.",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "promotion-tag",
+            "label": "Promotion tag"
+          },
+          {
+            "value": "upload",
+            "label": "Uploaded image"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "image_picker",
+        "id": "promotion_rule_2_image",
+        "label": "Custom icon image",
+        "info": "Used for Custom style with Uploaded image selected. Keeps the image colors. If empty, the gift icon is used."
+      },
+      {
+        "type": "color",
+        "id": "promotion_rule_2_color",
+        "label": "Custom color",
+        "info": "Used only for the Custom style. Applies to text and built-in icons, not uploaded images.",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "header",
+        "content": "Rule 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "promotion_rule_3_enabled",
+        "label": "Enable rule",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "promotion_rule_3_prefixes",
+        "label": "Matching prefixes",
+        "info": "Enter first words separated by commas or new lines. Matching ignores case. For example: Save, Special."
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_3_style",
+        "label": "Marketing style",
+        "options": [
+          {
+            "value": "extra",
+            "label": "Orange tag"
+          },
+          {
+            "value": "gift",
+            "label": "Green gift"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "default": "extra"
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_3_icon",
+        "label": "Custom icon",
+        "info": "Used only for the Custom style.",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "promotion-tag",
+            "label": "Promotion tag"
+          },
+          {
+            "value": "upload",
+            "label": "Uploaded image"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "image_picker",
+        "id": "promotion_rule_3_image",
+        "label": "Custom icon image",
+        "info": "Used for Custom style with Uploaded image selected. Keeps the image colors. If empty, the gift icon is used."
+      },
+      {
+        "type": "color",
+        "id": "promotion_rule_3_color",
+        "label": "Custom color",
+        "info": "Used only for the Custom style. Applies to text and built-in icons, not uploaded images.",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "header",
+        "content": "Rule 4"
+      },
+      {
+        "type": "checkbox",
+        "id": "promotion_rule_4_enabled",
+        "label": "Enable rule",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "promotion_rule_4_prefixes",
+        "label": "Matching prefixes",
+        "info": "Enter first words separated by commas or new lines. Matching ignores case. For example: Save, Special."
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_4_style",
+        "label": "Marketing style",
+        "options": [
+          {
+            "value": "extra",
+            "label": "Orange tag"
+          },
+          {
+            "value": "gift",
+            "label": "Green gift"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "default": "extra"
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_4_icon",
+        "label": "Custom icon",
+        "info": "Used only for the Custom style.",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "promotion-tag",
+            "label": "Promotion tag"
+          },
+          {
+            "value": "upload",
+            "label": "Uploaded image"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "image_picker",
+        "id": "promotion_rule_4_image",
+        "label": "Custom icon image",
+        "info": "Used for Custom style with Uploaded image selected. Keeps the image colors. If empty, the gift icon is used."
+      },
+      {
+        "type": "color",
+        "id": "promotion_rule_4_color",
+        "label": "Custom color",
+        "info": "Used only for the Custom style. Applies to text and built-in icons, not uploaded images.",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "header",
+        "content": "Rule 5"
+      },
+      {
+        "type": "checkbox",
+        "id": "promotion_rule_5_enabled",
+        "label": "Enable rule",
+        "default": false
+      },
+      {
+        "type": "textarea",
+        "id": "promotion_rule_5_prefixes",
+        "label": "Matching prefixes",
+        "info": "Enter first words separated by commas or new lines. Matching ignores case. For example: Save, Special."
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_5_style",
+        "label": "Marketing style",
+        "options": [
+          {
+            "value": "extra",
+            "label": "Orange tag"
+          },
+          {
+            "value": "gift",
+            "label": "Green gift"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "default": "extra"
+      },
+      {
+        "type": "select",
+        "id": "promotion_rule_5_icon",
+        "label": "Custom icon",
+        "info": "Used only for the Custom style.",
+        "options": [
+          {
+            "value": "gift",
+            "label": "Gift"
+          },
+          {
+            "value": "promotion-tag",
+            "label": "Promotion tag"
+          },
+          {
+            "value": "upload",
+            "label": "Uploaded image"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "image_picker",
+        "id": "promotion_rule_5_image",
+        "label": "Custom icon image",
+        "info": "Used for Custom style with Uploaded image selected. Keeps the image colors. If empty, the gift icon is used."
+      },
+      {
+        "type": "color",
+        "id": "promotion_rule_5_color",
+        "label": "Custom color",
+        "info": "Used only for the Custom style. Applies to text and built-in icons, not uploaded images.",
+        "default": "#1a1a1a"
+      }
+    ]
+  },
+  {
     "name": "Product Promotion Banner",
     "settings": [
       {

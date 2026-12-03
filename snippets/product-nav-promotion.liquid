@@ -1,12 +1,10 @@
 {%- comment -%}
   Usage: {% render 'product-nav-promotion', product: product %}
   Shows the product promotion metafield. Empty metafield outputs nothing.
-  The opening word of the text chooses one of two styles:
-    'extra' -> promotion tag icon, #FF5F00, discounted price parsed from the text.
-    'gift'  -> gift icon, #1E7A46, no discounted price.
-  Unmatched text keeps the gift icon with black text.
-  The word -> style mapping is the first `case` block: move a word to the other
-  `when` line to give it the other style, no other edit needed.
+  Global Product Marketing Styles rules match the first word, ignoring case.
+  The first enabled matching rule overrides visuals only; unmatched text keeps
+  the existing Extra/1, Free/Get, or black gift styling.
+  Only Extra parses discounted prices, independently of visual overrides.
   Optional price overrides the price basis (product cards pass the price they display).
   Optional uid makes the icon's SVG clipPath id unique when rendered more than once.
 {%- endcomment -%}
@@ -23,11 +21,12 @@
   assign promotion_mf = product.metafields.promo.cart_discount_text
   assign promotion_text = promotion_mf.value | default: promotion_mf | strip_html | strip
   assign promotion_keyword = promotion_text | split: ' ' | first | strip
+  assign promotion_keyword_normalized = promotion_keyword | downcase
   assign promotion_style = 'plain'
-  case promotion_keyword
-    when 'Extra','1'
+  case promotion_keyword_normalized
+    when 'extra', '1'
       assign promotion_style = 'extra'
-    when 'Free', 'Get'
+    when 'free', 'get'
       assign promotion_style = 'gift'
   endcase
 
@@ -40,6 +39,10 @@
     when 'extra'
       assign promotion_icon = 'promotion-tag'
       assign promotion_color = '#FF5F00'
+    when 'gift'
+      assign promotion_color = '#1E7A46'
+  endcase
+  if promotion_keyword_normalized == 'extra'
       assign promotion_body = promotion_text | remove_first: promotion_keyword | strip
       if promotion_body contains '%'
         assign promotion_discount_value = promotion_body | split: '%' | first | strip | plus: 0
@@ -48,9 +51,81 @@
         assign promotion_discount_value = promotion_body | remove_first: '$' | strip | split: ' ' | first | plus: 0 | times: 100 | round
         assign promotion_discount_type = 'amount'
       endif
-    when 'gift'
-      assign promotion_color = '#1E7A46'
-  endcase
+  endif
+
+  assign promotion_image = blank
+  if promotion_text != blank
+    for rule_index in (1..5)
+      case rule_index
+        when 1
+          assign rule_enabled = settings.promotion_rule_1_enabled
+          assign rule_prefixes = settings.promotion_rule_1_prefixes
+          assign rule_style = settings.promotion_rule_1_style
+          assign rule_icon = settings.promotion_rule_1_icon
+          assign rule_image = settings.promotion_rule_1_image
+          assign rule_color = settings.promotion_rule_1_color
+        when 2
+          assign rule_enabled = settings.promotion_rule_2_enabled
+          assign rule_prefixes = settings.promotion_rule_2_prefixes
+          assign rule_style = settings.promotion_rule_2_style
+          assign rule_icon = settings.promotion_rule_2_icon
+          assign rule_image = settings.promotion_rule_2_image
+          assign rule_color = settings.promotion_rule_2_color
+        when 3
+          assign rule_enabled = settings.promotion_rule_3_enabled
+          assign rule_prefixes = settings.promotion_rule_3_prefixes
+          assign rule_style = settings.promotion_rule_3_style
+          assign rule_icon = settings.promotion_rule_3_icon
+          assign rule_image = settings.promotion_rule_3_image
+          assign rule_color = settings.promotion_rule_3_color
+        when 4
+          assign rule_enabled = settings.promotion_rule_4_enabled
+          assign rule_prefixes = settings.promotion_rule_4_prefixes
+          assign rule_style = settings.promotion_rule_4_style
+          assign rule_icon = settings.promotion_rule_4_icon
+          assign rule_image = settings.promotion_rule_4_image
+          assign rule_color = settings.promotion_rule_4_color
+        when 5
+          assign rule_enabled = settings.promotion_rule_5_enabled
+          assign rule_prefixes = settings.promotion_rule_5_prefixes
+          assign rule_style = settings.promotion_rule_5_style
+          assign rule_icon = settings.promotion_rule_5_icon
+          assign rule_image = settings.promotion_rule_5_image
+          assign rule_color = settings.promotion_rule_5_color
+      endcase
+      if rule_enabled and rule_prefixes != blank
+        assign rule_prefixes = rule_prefixes | newline_to_br | replace: '<br />', ',' | downcase | split: ','
+        assign rule_matches = false
+        for rule_prefix in rule_prefixes
+          assign rule_prefix = rule_prefix | strip
+          if rule_prefix != blank and rule_prefix == promotion_keyword_normalized
+            assign rule_matches = true
+            break
+          endif
+        endfor
+        if rule_matches
+          case rule_style
+            when 'gift'
+              assign promotion_icon = 'gift'
+              assign promotion_color = '#1E7A46'
+            when 'custom'
+              assign promotion_color = rule_color | default: '#1a1a1a'
+              assign promotion_icon = 'gift'
+              case rule_icon
+                when 'promotion-tag'
+                  assign promotion_icon = 'promotion-tag'
+                when 'upload'
+                  assign promotion_image = rule_image
+              endcase
+            else
+              assign promotion_icon = 'promotion-tag'
+              assign promotion_color = '#FF5F00'
+          endcase
+          break
+        endif
+      endif
+    endfor
+  endif
   if promotion_base_price != blank and promotion_discount_type == 'percent' and promotion_discount_value > 0 and promotion_discount_value < 100
     assign promotion_discount_multiplier = 100 | minus: promotion_discount_value
     assign promotion_discounted_price_cents = promotion_base_price | times: promotion_discount_multiplier | divided_by: 100
@@ -66,7 +141,13 @@
 {%- if promotion_text != blank -%}
 <div class="product-nav-new__panel-promotion" data-nav-promotion style="color: {{ promotion_color }}"{% if promotion_discount_price != blank %} data-promotion-type="{{ promotion_discount_type }}" data-promotion-value="{{ promotion_discount_value }}"{% endif %}>
   <span class="product-nav-new__panel-promotion-label">
-    <span class="product-nav-new__panel-promotion-icon" style="color: inherit" aria-hidden="true">{% render 'heating-icons', icon: promotion_icon, uid: uid %}</span>
+    <span class="product-nav-new__panel-promotion-icon" style="color: inherit" aria-hidden="true">
+      {%- if promotion_image != blank -%}
+        {{- promotion_image | image_url: width: 48 | image_tag: widths: '16, 28, 32, 42, 48', sizes: '16px', alt: '', loading: 'lazy', style: 'display: block; width: 100%; height: 100%; object-fit: contain;' -}}
+      {%- else -%}
+        {%- render 'heating-icons', icon: promotion_icon, uid: uid -%}
+      {%- endif -%}
+    </span>
     <span data-nav-promotion-text style="color: inherit">{{ promotion_text | escape }}</span>
   </span>
   {%- if promotion_discount_price != blank -%}
