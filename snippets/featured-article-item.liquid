@@ -13,7 +13,7 @@
                     {{ article.title }}
                 </span>
             </div>
-            <div class="article-description pp-regular l-h-normal pb-1">
+            <div class="article-description pp-regular f-white-gray l-h-normal pb-1">
                 <div class="">
                     <span class="body-xl excerpt-2">
                         {% if article.excerpt_or_content != blank %}
@@ -22,7 +22,7 @@
                     </span>
                 </div>
             </div>
-            <div class="article-date-time pp-regular l-h-normal">
+            <div class="article-date-time pp-regular f-white-gray l-h-normal">
                 <span class="body-xl">
                     {{ article.created_at | date: '%b %d, %Y' }}
                 </span>
