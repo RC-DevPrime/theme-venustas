@@ -16,16 +16,24 @@
       "blocks": {
         "announcement_countdown_HKFBW4": {
           "type": "announcement_countdown",
+          "disabled": true,
           "settings": {
-            "announcement_content": "<p>Black Friday Mega Sale</p>",
-            "date_time": "Nov 29, 2026 16:00:00"
+            "announcement_content": "<p>Cyber Monday Sale</p>",
+            "date_time": "Dec 2, 2026 16:00:00"
           }
         },
         "announcement_1": {
           "type": "announcement_bar",
           "settings": {
-            "announcement_content": "<p><a href=\"/collections/battery-charger\" title=\"Battery & Charger\">Tiered Promotion</a>: <em><strong>$20 Off </strong></em>$100+ | <em><strong>$50 Off </strong></em><a href=\"/collections\" title=\"All collections\">$200+</a></p>",
+            "announcement_content": "<p>Select Styles: <strong>$20 OFF </strong>1 Item | <strong>$50 OFF</strong> 2 Items</p>",
             "link": "shopify://collections/campaign"
+          }
+        },
+        "announcement_bar_tCpWkG": {
+          "type": "announcement_bar",
+          "settings": {
+            "announcement_content": "<p><strong>Extra $30 Off</strong> Orders $300+</p>",
+            "link": "shopify://pages/christmas-sale"
           }
         },
         "announcement_2": {
@@ -34,24 +42,17 @@
             "announcement_content": "<p><a href=\"/pages/return-and-exchange-policy\" target=\"_blank\" title=\"Return and Exchange\"><em><strong>Holiday Returns Extended </strong></em></a>- Until Jan 15th, 2027</p>",
             "link": ""
           }
-        },
-        "announcement_3": {
-          "type": "announcement_bar",
-          "settings": {
-            "announcement_content": "<p><em><strong>Apex™ / Volcano™ Founder Pass </strong></em>holder? Your <em><strong>$50 code </strong></em>is in your inbox.</p>",
-            "link": "shopify://collections/apex-riding-system"
-          }
         }
       },
       "block_order": [
         "announcement_countdown_HKFBW4",
         "announcement_1",
-        "announcement_2",
-        "announcement_3"
+        "announcement_bar_tCpWkG",
+        "announcement_2"
       ],
       "settings": {
         "autoplay_enabled": true,
-        "autoplay": 4,
+        "autoplay": 5,
         "background_color": "#000000",
         "text_color": "#ffffff",
         "underline_text_color": "#ffffff"
@@ -870,7 +871,7 @@
                 "preset_image": "apex",
                 "eyebrow": "FINGERTIP WARMTH",
                 "title": "Unisex Heated Gloves",
-                "description": "35% GENUINE LEATHER SHEL",
+                "description": "35% Genuine Leather Shell",
                 "url": "shopify://products/unisex-waterproof-heated-gloves-7-4v",
                 "mobile_visible": true
               },
@@ -1165,7 +1166,7 @@
             "category_1": {
               "type": "_header-nav-category",
               "settings": {
-                "title": "Black Friday",
+                "title": "Holiday Sale",
                 "short_description": "",
                 "content_title": "",
                 "description": "",
@@ -1217,13 +1218,28 @@
                 "button_label": "Shop All Outlet"
               },
               "blocks": {}
+            },
+            "header_nav_category_KcQMAY": {
+              "type": "_header-nav-category",
+              "settings": {
+                "title": "New Customer",
+                "short_description": "",
+                "content_title": "",
+                "description": "",
+                "collection": "new-customer",
+                "image_ratio": "portrait",
+                "product_limit": 4,
+                "button_label": "Shop All"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "category_1",
             "category_2",
             "category_4",
-            "category_6"
+            "category_6",
+            "header_nav_category_KcQMAY"
           ]
         }
       },

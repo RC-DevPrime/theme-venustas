@@ -12,9 +12,9 @@
     "collection-featured-banner": {
       "type": "collection-featured-banner",
       "settings": {
-        "image": "shopify://shop_images/collection-kids-banner.jpg",
+        "image": "{{ collection.image }}",
         "heading": "Kid's",
-        "description": "<p>Discover Venustas® Kids Heated Apparel collection, perfect for keeping your little ones warm. Featuring safe, adjustable heating and durable materials, our heated clothing is ideal for outdoor play and winter activities. Shop kids heated jackets, vests, and more to ensure your child stays comfortable and cozy.</p>"
+        "description": "{{ collection.description }}"
       }
     },
     "collection-list": {
