@@ -1,0 +1,139 @@
+{%- comment -%}Product policy copy: metafields first, block rich text as fallback.{%- endcomment -%}
+{%- capture policy_items -%}
+  {%- for index in (1..4) -%}
+    {%- liquid
+      case index
+        when 1
+          assign heading = product.metafields.custom.support_icon_list_heading_1
+          assign fallback_heading = block.settings.heading_1
+          assign icon = 'free-shipping'
+        when 2
+          assign heading = product.metafields.custom.support_icon_list_heading_2
+          assign fallback_heading = block.settings.heading_2
+          assign icon = 'returns'
+        when 3
+          assign heading = product.metafields.custom.support_icon_list_heading_3
+          assign fallback_heading = block.settings.heading_3
+          assign icon = 'warranty'
+        when 4
+          assign heading = product.metafields.custom.support_icon_list_heading_4
+          assign fallback_heading = block.settings.heading_4
+          assign icon = 'battery-charging'
+      endcase
+    -%}
+    {%- if heading != blank or fallback_heading != blank -%}
+      <div class="product-new-support__item">
+        <span class="product-new-support__icon{% if index == 4 %} product-new-support__icon--battery{% endif %}">
+          {% render 'heating-icons', icon: icon %}
+        </span>
+        <div class="product-new-support__text">
+          {%- if heading != blank -%}
+            {{ heading | metafield_tag }}
+          {%- else -%}
+            {{ fallback_heading }}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if policy_items != blank -%}
+  {% style %}
+    #shopify-section-{{ section.id }} .product-new-support {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 40px;
+      margin-top: 15px;
+      padding-left: 6px;
+      font-family: var(--font-primary);
+    }
+
+    #shopify-section-{{ section.id }} .product-new-support__item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    #shopify-section-{{ section.id }} .product-new-support__icon {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      color: #141414;
+    }
+
+    #shopify-section-{{ section.id }} .product-new-support__icon--battery {
+      flex-basis: 26px;
+      width: 26px;
+      height: 26px;
+    }
+
+    #shopify-section-{{ section.id }} .product-new-support__icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .product-new-support__text {
+      min-width: 0;
+      color: #3d3d3d;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: normal;
+      overflow-wrap: anywhere;
+    }
+
+    #shopify-section-{{ section.id }} .product-new-support__text p {
+      margin: 0;
+    }
+
+    #shopify-section-{{ section.id }} .product-new-support__text strong,
+    #shopify-section-{{ section.id }} .product-new-support__text p:first-child:not(:last-child) {
+      color: #141414;
+      font-weight: 700;
+    }
+
+    @media (max-width: 767px) {
+      #shopify-section-{{ section.id }} .product-new-support {
+        gap: 16px;
+        padding-left: 0;
+      }
+
+      #shopify-section-{{ section.id }} .product-new-support__item {
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      #shopify-section-{{ section.id }} .product-new-support__icon--battery {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+      }
+
+      #shopify-section-{{ section.id }} .product-new-support__text {
+        color: #515151;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+      }
+
+      #shopify-section-{{ section.id }} .product-new-support__text p + p {
+        margin-top: 3px;
+      }
+
+      #shopify-section-{{ section.id }} .product-new-support__text strong,
+      #shopify-section-{{ section.id }} .product-new-support__text p:first-child:not(:last-child) {
+        color: #1a1a1a;
+        font-weight: 600;
+        line-height: normal;
+      }
+    }
+  {% endstyle %}
+
+  <div class="product-details" {{ block.shopify_attributes }}>
+    <div class="product-new-support">
+      {{ policy_items }}
+    </div>
+  </div>
+{%- endif -%}
