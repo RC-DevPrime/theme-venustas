@@ -245,7 +245,7 @@ $(document).ready(function () {
                         <span class="body-xl d-lg-none d-md-none d-sm-block">${item.title || ''}</span>
                     </a>
 
-                    <div class="article-description pp-regular f-white-gray l-h-normal pb-2">
+                    <div class="article-description pp-regular l-h-normal pb-2">
                         <div class="d-lg-block d-md-block d-sm-none">
                             <span class="body excerpt-3">${item.excerpt || ''}</span>
                         </div>

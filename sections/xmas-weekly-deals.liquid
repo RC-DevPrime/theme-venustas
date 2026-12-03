@@ -127,6 +127,7 @@
 {% endstyle %}
 
 {% assign deals_collection = section.settings.collection %}
+{% assign product_limit = section.settings.product_limit | default: 4 | at_least: 1 | at_most: 24 %}
 {%- assign anchor_id = section.settings.anchor_id | strip | remove_first: '#' -%}
 {%- if anchor_id != blank -%}<span class="xmas-anchor" id="{{ anchor_id | escape }}" aria-hidden="true"></span>{%- endif -%}
 <xmas-weekly-deals id="xmas-weekly-{{ section.id }}" class="xmas-weekly-deals" data-end="{{ section.settings.end_time | escape }}" aria-label="{{ section.settings.title | default: deals_collection.title | escape }}">
@@ -160,7 +161,7 @@
       <div class="xmas-weekly-deals__carousel">
         <div class="swiper" data-viewport>
           <div class="swiper-wrapper">
-            {% for product in deals_collection.products limit: 4 %}
+            {% for product in deals_collection.products limit: product_limit %}
               <div class="xmas-weekly-deals__slide swiper-slide" data-original>
                 {% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 52px) / 2), 25vw' %}
               </div>
@@ -170,9 +171,9 @@
         <button class="xmas-weekly-deals__arrow xmas-weekly-deals__arrow--prev" type="button" aria-label="{{ section.settings.previous_label | escape }}" data-prev hidden>{% render 'heating-icons', icon: 'chevron-right-16' %}</button>
         <button class="xmas-weekly-deals__arrow xmas-weekly-deals__arrow--next" type="button" aria-label="{{ section.settings.next_label | escape }}" data-next hidden>{% render 'heating-icons', icon: 'chevron-right-16' %}</button>
       </div>
-      {% if deals_collection.products_count > 1 %}
+      {% assign dot_count = deals_collection.products.size | at_most: product_limit %}
+      {% if dot_count > 1 %}
         <div class="xmas-weekly-deals__dots" aria-label="{{ section.settings.pagination_label | escape }}">
-          {% assign dot_count = deals_collection.products_count | at_most: 4 %}
           {% for page in (1..dot_count) %}
             <button class="xmas-weekly-deals__dot" type="button" aria-label="{{ section.settings.page_label | escape }} {{ page }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" data-page="{{ forloop.index0 }}"></button>
           {% endfor %}
@@ -202,7 +203,8 @@
     { "type": "text", "id": "countdown_title", "label": "Countdown title", "default": "Time left on this week's picks" },
     { "type": "text", "id": "subtitle", "label": "Countdown subtitle", "default": "Next week's picks drop Monday." },
     { "type": "text", "id": "end_time", "label": "Countdown end time", "info": "Include the timezone: YYYY-MM-DDTHH:MM:SS-08:00 or YYYY-MM-DDTHH:MM:SS+08:00. Empty or invalid dates hide the clock; expired dates show zero." },
-    { "type": "collection", "id": "collection", "label": "Collection (first 4 products)" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_limit", "label": "Products to show", "min": 1, "max": 24, "step": 1, "default": 4 },
     { "type": "textarea", "id": "note", "label": "Bottom note", "default": "Weekly Deals don't combine with ①, but they count toward ③ Extra $30 off $300+." },
     { "type": "header", "content": "Accessibility labels" },
     { "type": "text", "id": "previous_label", "label": "Previous button", "default": "Previous products" },
