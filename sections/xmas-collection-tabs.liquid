@@ -157,13 +157,14 @@
     {% for block in section.blocks %}
       {% liquid
         assign selected_collection = block.settings.collection
-        assign product_count = selected_collection.products_count | default: 0 | at_most: 8
+        assign product_limit = block.settings.product_limit | default: 8 | at_least: 5 | at_most: 12
+        assign product_count = selected_collection.products_count | default: 0 | at_most: product_limit
         assign page_count = product_count | plus: 1 | divided_by: 2
       %}
       <div class="xmas-collection-tabs__panel" id="xmas-panel-{{ section.id }}-{{ block.id }}" role="tabpanel" aria-labelledby="xmas-tab-{{ section.id }}-{{ block.id }}" tabindex="0" {% unless forloop.first %}hidden{% endunless %}>
         <div class="xmas-collection-tabs__viewport swiper" data-viewport>
           <div class="xmas-collection-tabs__track swiper-wrapper">
-            {% for product in selected_collection.products limit: 8 %}
+            {% for product in selected_collection.products limit: product_limit %}
               <div class="xmas-collection-tabs__slide swiper-slide">
                 {% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 52px) / 2), (max-width: 1199px) 50vw, 25vw' %}
               </div>
@@ -209,7 +210,8 @@
       "name": "Collection tab",
       "settings": [
         { "type": "text", "id": "label", "label": "Tab name", "default": "Collection" },
-        { "type": "collection", "id": "collection", "label": "Collection" }
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "range", "id": "product_limit", "label": "Products to show", "min": 5, "max": 12, "step": 1, "default": 8 }
       ]
     }
   ],
