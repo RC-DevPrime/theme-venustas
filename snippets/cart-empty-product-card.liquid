@@ -1,0 +1,55 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign price_variant = current_variant
+  if product.price_varies
+    assign price_variant = product.variants | sort: 'price' | first
+  endif
+  assign display_price = price_variant.price
+  assign fallback_description = product.description | strip_html | strip | truncate: 65
+  assign form_id = 'CartEmptyProduct-' | append: section_id | append: '-' | append: product.id
+  assign image_alt = product.featured_image.alt | default: product.title
+-%}
+<article class="cart-empty-products__card">
+  <a class="cart-empty-products__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {%- if product.featured_image != blank -%}
+      {{ product.featured_image | image_url: width: 444 | image_tag: widths: '148, 296, 444', sizes: '(max-width: 767px) 42vw, 148px', loading: 'lazy', class: 'cart-empty-products__image', alt: image_alt }}
+    {%- endif -%}
+  </a>
+  <div class="cart-empty-products__info">
+    <a class="cart-empty-products__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+    {%- capture card_features -%}{%- render 'product-item-popup-features', product: product -%}{%- endcapture -%}
+    {%- assign card_features = card_features | strip -%}
+    {%- if card_features != blank -%}
+      <div class="cart-empty-products__subtitle">{{ card_features }}</div>
+    {%- elsif fallback_description != blank -%}
+      <p class="cart-empty-products__subtitle">{{ fallback_description | escape }}</p>
+    {%- endif -%}
+    <div class="cart-empty-products__price">
+      <span>{% if product.price_varies %}From {% endif %}{{ display_price | money | prepend: currency_prefix }}</span>
+      {%- if price_variant.compare_at_price > display_price -%}
+        <s>{{ price_variant.compare_at_price | money | prepend: currency_prefix }}</s>
+      {%- endif -%}
+    </div>
+    <div class="cart-empty-products__actions">
+      {%- if product.available == false -%}
+        <button type="button" class="cart-empty-products__button" disabled>Sold out</button>
+      {%- elsif product.requires_selling_plan -%}
+        <a class="cart-empty-products__button" href="{{ product.url }}">Options</a>
+      {%- elsif product.variants.size == 1 -%}
+        {% form 'product', product, id: form_id, class: 'cart-empty-products__form', data-cart-bestseller-form: '', novalidate: 'novalidate' %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" name="add" class="cart-empty-products__button">Add to Cart</button>
+          <p class="cart-empty-products__error" role="alert" hidden></p>
+        {% endform %}
+      {%- else -%}
+        <div class="form-btn popup-atc">
+          <button type="button" class="cart-empty-products__button btn-atc" data-popup-handle="{{ product.handle | escape }}">
+            <span>Add to Cart</span>
+            <div class="atc-overlay"><div class="atc-spinner"></div></div>
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

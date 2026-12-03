@@ -170,6 +170,7 @@ This repository contains a Shopify theme/project. Optimize for:
 
 ### 交付检查
 - 仅对本次改动做轻量静态检查：Liquid / HTML / CSS / JavaScript 语法、schema JSON、设置引用及明显的代码质量问题。
+- Liquid 配对正确不代表 HTML 层级正确。修改 HTML 结构或抽取／替换 snippet 后，必须检查受影响区域标签闭合、嵌套顺序及父子／同级关系，并核对相关条件分支和 snippet 输出；不能只统计标签数量。涉及显示／隐藏切换时，确认应独立显示的内容未被包进会隐藏的祖先容器。
 - 通过阅读代码检查响应式规则、图片回退、空值处理和 section 作用域，不启动浏览器、不截图、不做视觉或交互测试。
 - 未经用户明确要求，不运行完整构建、全量测试、性能审计或反复验证，不新增测试工具链。
 - 交付时简要说明修改文件和检查结果；未经用户要求，不发布到线上主题。
@@ -177,6 +178,7 @@ This repository contains a Shopify theme/project. Optimize for:
 ### Shopify schema 与 section 文件规则（2026-11-27 复盘）
 - `url` 类型设置的 `default` 只接受 `/collections`、`/collections/all`（Shopify 平台限制）。需要自定义默认地址时不要写 `default`，改为在 Liquid 中按空值回退，并在设置 `info` 标注留空后的地址；否则整个 section schema 会报 `default must be a string or datasource access path`。
 - 修改 schema 后必须提取 `{% schema %}` 做 `JSON.parse`，并检查重复 `id`、合法 `type`、`url` 的 `default` 是否在白名单内；不能只凭编辑器/上传成功与否判断。
+- 删除或修改 section 的 block 类型时，必须同步检查引用该 section 的模板和 section group JSON，清理失效的 `blocks` 与 `block_order` 引用；确认保留的 block 类型均在当前 schema 中定义，且 `block_order` 中的 ID 均对应有效 block。
 - 设置字段可能为空或未被商家保存，Liquid 必须为空值提供正确回退，不能假设 schema `default` 一定生效。
 - 优先显式读取 `section.settings.<id>`；动态 `section.settings[变量]` 可能取不到值，必须用 `case` 白名单映射并保留回退，禁止在取不到值时静默使用过期或错误地址。
 - section 文件 schema 校验失败时 Shopify 会拒绝该文件；模板或 section group 引用它会报 `Section type 'x' does not refer to an existing section file`。修复 schema 后必须重新上传该 section 文件（只上传 JSON 不算修复），并确认文件存在、`type` 与文件名一致。
