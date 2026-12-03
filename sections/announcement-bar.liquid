@@ -57,7 +57,11 @@
                           assign announcement_whole_link = true
                         endif
                       -%}
-                      <div class="swiper-slide">
+                      <div
+                        class="swiper-slide"
+                        data-swiper-autoplay="{{ block.settings.display_duration | default: 0 | times: 1000 }}"
+                        {{ block.shopify_attributes }}
+                      >
                         <div class="header-announcement__content" style="color:{{ section.settings.text_color }};">
                           {% if announcement_whole_link %}
                             <a href="{{ block.settings.link }}" class="header-announcement__link">
@@ -97,8 +101,10 @@
                     {% if block.settings.date_time != blank and countdown_timestamp > current_timestamp %}
                       <div
                         class="swiper-slide header-announcement__slide--countdown"
+                        data-swiper-autoplay="{{ block.settings.display_duration | default: 0 | times: 1000 }}"
                         data-header-announcement-countdown
                         data-date="{{ block.settings.date_time }}"
+                        {{ block.shopify_attributes }}
                       >
                         <div class="header-announcement__content" style="color:{{ section.settings.text_color }};">
                           <span class="header-announcement__marquee-viewport">
@@ -169,7 +175,7 @@
       "type": "range",
       "id": "autoplay",
       "label": "Autoplay (in seconds)",
-      "info": "Controls both desktop and mobile announcement autoplay.",
+      "info": "Default duration for desktop and mobile. Individual announcements can override this.",
       "min": 2,
       "max": 10,
       "step": 1,
@@ -206,6 +212,16 @@
           "info": "Make the text bold to emphasize text"
         },
         {
+          "type": "range",
+          "id": "display_duration",
+          "label": "Display duration (seconds)",
+          "info": "Set to 0 to use the section autoplay duration. Applies when autoplay is enabled.",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 0
+        },
+        {
           "type": "url",
           "id": "link",
           "label": "Link"
@@ -222,6 +238,16 @@
           "id": "announcement_content",
           "label": "Announcement Bar Content",
           "info": "Make the text bold to emphasize text"
+        },
+        {
+          "type": "range",
+          "id": "display_duration",
+          "label": "Display duration (seconds)",
+          "info": "Set to 0 to use the section autoplay duration. Applies when autoplay is enabled.",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 0
         },
         {
           "type": "text",
