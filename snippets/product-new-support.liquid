@@ -6,19 +6,19 @@
         when 1
           assign heading = product.metafields.custom.support_icon_list_heading_1
           assign fallback_heading = block.settings.heading_1
-          assign icon = 'free-shipping'
+          assign icon = 'warranty'
         when 2
           assign heading = product.metafields.custom.support_icon_list_heading_2
           assign fallback_heading = block.settings.heading_2
-          assign icon = 'returns'
+          assign icon = 'battery-charging'
         when 3
           assign heading = product.metafields.custom.support_icon_list_heading_3
           assign fallback_heading = block.settings.heading_3
-          assign icon = 'warranty'
+          assign icon = 'free-shipping'
         when 4
           assign heading = product.metafields.custom.support_icon_list_heading_4
           assign fallback_heading = block.settings.heading_4
-          assign icon = 'battery-charging'
+          assign icon = 'returns'
       endcase
     -%}
     {%- if heading != blank or fallback_heading != blank -%}
