@@ -1,7 +1,7 @@
 {% include 'global-vars' %}
 
 {% assign membership_points_rate = section.settings.membership_points_rate | default: 1 %}
-{% assign membership_points = cart.items_subtotal_price | times: membership_points_rate | divided_by: 100 %}
+{% assign membership_points = cart.total_price | times: membership_points_rate | divided_by: 100 %}
 {% assign membership_points_text = section.settings.membership_points_text | default: 'and earn [points] points on this order now!' %}
 {% assign membership_points_rendered = membership_points_text | replace: '[points]', membership_points %}
 
@@ -418,7 +418,7 @@
         {
             "type": "number",
             "id": "membership_points_rate",
-            "label": "Points per $1 of subtotal",
+            "label": "Points per $1 of total",
             "default": 1
         },
         {

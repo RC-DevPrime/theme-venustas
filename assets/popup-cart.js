@@ -603,10 +603,10 @@ function updateMembershipPoints(cart) {
     const $message = $('[data-membership-points-message]').first();
     if (!$message.length) return;
 
-    const subtotal = cart && typeof cart.items_subtotal_price === 'number' ? cart.items_subtotal_price : 0;
+    const total = cart && typeof cart.total_price === 'number' ? cart.total_price : 0;
     const rate = Number($message.data('points-rate')) || 1;
     const template = String($message.data('points-template') || 'and earn [points] points on this order now!');
-    const points = Math.floor((subtotal / 100) * rate);
+    const points = Math.floor((total / 100) * rate);
     const nextText = template.replace(/\[points\]/g, points);
 
     $message.find('[data-membership-points-copy]').text(nextText);
