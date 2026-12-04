@@ -1,4 +1,5 @@
 $(document).ready(function () {
+    initCartDeliveryProtection();
     let urlParams = new URLSearchParams(window.location.search);
     const shouldOpenCartOnLoad = urlParams.get('cart') === 'open';
 
@@ -6,28 +7,19 @@ $(document).ready(function () {
         openCart();
     }
 
-    if ($('.cart-ymal .cart-ymal-swiper').length) {
+});
 
-        const swiper = new Swiper('.cart-ymal .cart-ymal-swiper', {
-            slidesPerView: 1.2,
-            speed: 800,
-            spaceBetween: 10,
-        });
-
-        $('.cart-ymal .slide-prev').on('click', function () {
-            swiper.slidePrev();
-        });
-
-        $('.cart-ymal .slide-next').on('click', function () {
-            swiper.slideNext();
-        });
-    }
-
+$(document).on('click', '[data-cart-products-prev], [data-cart-products-next]', function () {
+    const track = $(this).closest('.cart-products-carousel').find('[data-cart-products-track]')[0];
+    if (!track) return;
+    const direction = $(this).is('[data-cart-products-prev]') ? -1 : 1;
+    track.scrollBy({ left: direction * Math.max(track.clientWidth * 0.72, 160), behavior: 'smooth' });
 });
 
 
 function openCart(shouldRefresh = true) {
     const $popup = $('#popup-cart');
+    syncCartDeliveryProtection();
     if (!$popup.is(':visible')) $popup.css('display', 'flex').hide().fadeIn();
     $('body').css('overflow-y', 'hidden');
     if (shouldRefresh) {
@@ -37,6 +29,85 @@ function openCart(shouldRefresh = true) {
     if ($('.popup-order').length && $('.popup-order').css('display') == 'flex')
         $('.popup-order').fadeOut();
 }
+
+// Read the app's quote for display only; Seel remains responsible for cart charges.
+function syncCartDeliveryProtection() {
+    const popup = document.getElementById('popup-cart');
+    if (!popup) return;
+    const mount = popup.querySelector('.cart-delivery-protection');
+    const row = popup.querySelector('.cart-protection-summary');
+    if (!mount || !row) return;
+    const widgets = Array.from(popup.querySelectorAll('.seal-widget[data-seel-wfp-insurance-code="wfp"]'));
+    // Prefer a freshly injected instance when the app replaces its original mount.
+    const widget = widgets.find(candidate => !mount.contains(candidate)) || widgets[0];
+
+    if (widget && widget.parentElement !== mount) mount.replaceChildren(widget);
+    const checkbox = widget && widget.querySelector('[data-seel-wfp-input]');
+    const priceNode = widget && widget.querySelector('[data-seel-wfp-price]');
+    const nameNode = widget && widget.querySelector('[data-seel-wfp-name]');
+    const price = priceNode ? priceNode.textContent.trim().replace(/^for\s+/i, '') : '';
+    const name = nameNode ? nameNode.textContent.trim() : '';
+    const selected = Boolean(widget && checkbox && checkbox.checked &&
+        widget.getAttribute('data-seel-wfp-quote-status') === 'accepted' && price && name);
+    row.hidden = !selected;
+    if (!selected) return;
+    const nameOutput = row.querySelector('[data-cart-protection-name]');
+    const priceOutput = row.querySelector('[data-cart-protection-price]');
+    if (nameOutput.textContent !== name) nameOutput.textContent = name;
+    if (priceOutput.textContent !== price) priceOutput.textContent = price;
+}
+
+function initCartDeliveryProtection() {
+    const popup = document.getElementById('popup-cart');
+    if (!popup || popup.cartProtectionCleanup) return;
+    let pendingFrame = null;
+    const scheduleSync = () => {
+        if (pendingFrame !== null) return;
+        pendingFrame = requestAnimationFrame(() => {
+            pendingFrame = null;
+            syncCartDeliveryProtection();
+        });
+    };
+    const onChange = event => {
+        if (event.target.matches('[data-seel-wfp-input]')) scheduleSync();
+    };
+    const observer = new MutationObserver(scheduleSync);
+    observer.observe(popup, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ['checked', 'data-seel-wfp-quote-status']
+    });
+    popup.addEventListener('change', onChange);
+    document.addEventListener('cart:updated', scheduleSync);
+    const onUnload = event => {
+        if (!event.target.contains(popup)) return;
+        observer.disconnect();
+        if (pendingFrame !== null) cancelAnimationFrame(pendingFrame);
+        popup.removeEventListener('change', onChange);
+        document.removeEventListener('cart:updated', scheduleSync);
+        document.removeEventListener('shopify:section:unload', onUnload);
+        delete popup.cartProtectionCleanup;
+    };
+    popup.cartProtectionCleanup = onUnload;
+    document.addEventListener('shopify:section:unload', onUnload);
+    syncCartDeliveryProtection();
+}
+
+$(document).on('shopify:section:load', initCartDeliveryProtection);
+
+function setCartDiscountExpanded(expanded) {
+    const $popup = $('#popup-cart');
+    $popup.find('.cart-discount-toggle').attr('aria-expanded', String(expanded));
+    $popup.find('.cart-discount-content').prop('hidden', !expanded);
+}
+
+$(document).on('click', '#popup-cart .cart-discount-toggle', function () {
+    const expanded = $(this).attr('aria-expanded') !== 'true';
+    $('#popup-cart').data('discount-expanded', expanded);
+    setCartDiscountExpanded(expanded);
+});
 
 // close cart
 $(document).on('click', '#popup-cart .cart-close', function (e) {
@@ -455,6 +526,26 @@ $('.accessory-form').on('submit', function (event) {
 
 
 // ymal add to cart
+$(document).on('submit', '#popup-cart [data-cart-bestseller-form]', async function (event) {
+    event.preventDefault();
+    if (cartMutationPending || cartNeedsRefresh || cartRefreshRequest) return;
+    const $form = $(this);
+    const $button = $form.find('button[type="submit"]');
+    const $error = $form.find('.cart-empty-products__error');
+    const variantId = $form.find('[name="id"]').val();
+    if (!variantId || $button.prop('disabled')) return;
+    const label = $button.text();
+    $error.prop('hidden', true).text('');
+    $button.prop('disabled', true).attr('aria-busy', 'true').text('Adding…');
+    try {
+        await changeCart('add.js', { items: [{ id: variantId, quantity: 1 }] });
+    } catch (error) {
+        $error.text('Unable to add this item. Please try again.').prop('hidden', false);
+    } finally {
+        $button.prop('disabled', false).removeAttr('aria-busy').text(label);
+    }
+});
+
 $('.ymal-form').on('submit', function (event) {
     event.preventDefault();
 
@@ -511,10 +602,10 @@ function updateMembershipPoints(cart) {
     const $message = $('[data-membership-points-message]').first();
     if (!$message.length) return;
 
-    const subtotal = cart && typeof cart.items_subtotal_price === 'number' ? cart.items_subtotal_price : 0;
+    const total = cart && typeof cart.total_price === 'number' ? cart.total_price : 0;
     const rate = Number($message.data('points-rate')) || 1;
     const template = String($message.data('points-template') || 'and earn [points] points on this order now!');
-    const points = Math.floor((subtotal / 100) * rate);
+    const points = Math.floor((total / 100) * rate);
     const nextText = template.replace(/\[points\]/g, points);
 
     $message.find('[data-membership-points-copy]').text(nextText);
@@ -607,10 +698,10 @@ function cartUrl(path) {
 
 function setCartBusy(busy) {
     $('#popup-cart, .main-cart').attr('aria-busy', String(busy));
-    $('#popup-cart .cart-body, #popup-cart .discount-wrapper, #popup-cart .yml-container, .main-cart .main-cart-data').prop('inert', busy);
+    $('#popup-cart .cart-body, #popup-cart .discount-wrapper, #popup-cart .yml-container, #popup-cart .cart-products-carousel, .main-cart .main-cart-data').prop('inert', busy);
     const checkoutBlocked = busy || cartNeedsRefresh;
     $('#popup-cart .cart-checkout, .main-cart .cart-checkout').prop('inert', checkoutBlocked);
-    $('#popup-cart .cart-checkout a, .main-cart .cart-checkout a').attr('aria-disabled', String(checkoutBlocked));
+    $('#popup-cart .cart-checkout > a, .main-cart .cart-checkout a').attr('aria-disabled', String(checkoutBlocked));
 }
 
 function showCartError(error) {
@@ -746,11 +837,15 @@ function refreshCart() {
             if (main.length && JSON.stringify(cart) !== JSON.stringify(JSON.parse(main.find('[data-cart-snapshot]').text()))) {
                 throw new Error('Cart changed while sections were rendering');
             }
-            const selectors = ['.cart-header-title', '.cart-footer'];
+            const selectors = ['.cart-header-title', '.cart-footer', '.cart-checkout-totals'];
             if (!popup.find('.cart-body').length || selectors.some(selector => !popup.find(selector).length) || (main.length && !main.find('.main-cart-data').length)) {
                 throw new Error('Cart section content is incomplete');
             }
             const $popup = $('#popup-cart');
+            // Preserve a widget injected into an area about to be refreshed.
+            syncCartDeliveryProtection();
+            const discountDraft = $popup.find('.discount-form input').val();
+            const discountInputFocused = $popup.find('.discount-form input').is(':focus');
             const hasProducts = cart.item_count > 0;
             updateCartItems($popup.find('.cart-body'), popup.find('.cart-body'), '.product-cart');
             selectors.forEach(selector => {
@@ -759,6 +854,10 @@ function refreshCart() {
                     if ($(this).html() !== html) $(this).html(html);
                 });
             });
+            const discountExpanded = $popup.data('discount-expanded');
+            if (typeof discountExpanded === 'boolean') setCartDiscountExpanded(discountExpanded);
+            $popup.find('.discount-form input').val(discountDraft);
+            if (discountInputFocused) $popup.find('.discount-form input').trigger('focus');
             if (main.length) {
                 const $main = $('.main-cart');
                 if (Boolean($main.find('.main-cart-item').length) !== hasProducts) {
@@ -772,9 +871,11 @@ function refreshCart() {
             $('#popup-cart, .main-cart').find('.discount-message').hide();
             $('.cart-update-error').remove();
             $popup.find('.cart-checkout, .cart-promotion, .cart-body, .yml-container, .cart-footer').toggle(hasProducts);
+            $popup.find('.cart-empty-products').toggle(!hasProducts);
             $popup.find('.empty-body').toggle(!hasProducts);
             $popup.toggleClass('is-empty', !hasProducts);
-            $popup.find('.cart-checkout a').toggleClass('disabled', !hasProducts);
+            $popup.find('.cart-checkout > a').toggleClass('disabled', !hasProducts);
+            syncCartDeliveryProtection();
             updateCartUI(cart);
             initQtyStates();
             document.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
@@ -810,7 +911,7 @@ function getDiscountCodes(cart) {
     return [...new Set(cart.discount_codes.map(discount => discount.code.trim().toUpperCase()))];
 }
 
-async function updateDiscountCodes(code, remove) {
+async function updateDiscountCodes(code, remove, scopeSelector = '#popup-cart') {
     if (cartMutationPending) return;
     if (cartNeedsRefresh) return refreshCart().catch(() => {});
     cartMutationPending = true;
@@ -825,7 +926,11 @@ async function updateDiscountCodes(code, remove) {
         const refreshed = await refreshCart().then(() => true, () => false);
         if (!refreshed) return;
         if (!remove && !(cart.discount_codes || []).some(discount => discount.code.toUpperCase() === code.toUpperCase() && discount.applicable === true)) {
-            $('.discount-message').show();
+            if (scopeSelector === '#popup-cart') {
+                $('#popup-cart').data('discount-expanded', true);
+                setCartDiscountExpanded(true);
+            }
+            $(scopeSelector).find('.discount-message').show();
         }
     } catch (error) {
         await refreshCart().catch(() => {});
@@ -838,7 +943,7 @@ async function updateDiscountCodes(code, remove) {
 
 function applyDiscountCode(scopeSelector) {
     const code = $(scopeSelector).find('.discount-form input').val().trim();
-    if (code) return updateDiscountCodes(code, false);
+    if (code) return updateDiscountCodes(code, false, scopeSelector);
 }
 
 $(document).on('click', '#popup-cart .discount-form button, .main-cart .discount-form button', function(event) {
@@ -875,7 +980,7 @@ $(document).on('click', '.main-cart .remove-discount', function() {
     removeDiscount($(this).data('code'));
 });
 
-$(document).on('click', '#popup-cart .cart-checkout a, .main-cart .cart-checkout a', function(event) {
+$(document).on('click', '#popup-cart .cart-checkout > a, .main-cart .cart-checkout a', function(event) {
     if (cartMutationPending || cartRefreshRequest || cartNeedsRefresh) { event.preventDefault(); return; }
     if ($(this).closest('#popup-cart').length) return;
     event.preventDefault();
