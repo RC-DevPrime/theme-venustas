@@ -949,33 +949,21 @@ class VariantSelects extends HTMLElement {
                   }
                 });
               
-                // Save price (e.g. "Save $5.00")
-                const savePriceDestination = document.querySelector('[data-save-price]');
-                const savePriceSource = html.querySelector('[data-save-price]');
-                if (savePriceDestination && savePriceSource) {
-                    savePriceDestination.innerHTML = savePriceSource.innerHTML;
-                    savePriceDestination.classList.remove('hidden');
-                } else if (savePriceDestination && !savePriceSource) {
-                    savePriceDestination.remove();
-                }
-
                 // Update cart promotion price and member points for the selected variant
-                const promotionDestination = document.querySelector('.product-price .promotion');
-                const promotionSource = html.querySelector('.product-price .promotion');
+                const productSection = this.closest('.shopify-section');
+                const sourceSection = productSection ? html.getElementById(productSection.id) || html : html;
+                const promotionDestination = productSection ? productSection.querySelector('.product-main-promotion') : null;
+                const promotionSource = sourceSection.querySelector('.product-main-promotion');
                 if (promotionDestination && promotionSource) {
                     promotionDestination.outerHTML = promotionSource.outerHTML;
                 } else if (promotionDestination && !promotionSource) {
                     promotionDestination.remove();
                 }
 
-                const memberPointsDestination = document.querySelector('.member-points-banner');
-                const memberPointsSource = html.querySelector('.member-points-banner');
-                if (memberPointsDestination && memberPointsSource) {
-                    memberPointsDestination.outerHTML = memberPointsSource.outerHTML;
-                } else if (memberPointsDestination && !memberPointsSource) {
-                    memberPointsDestination.remove();
+                if (productSection) {
+                    productSection.dispatchEvent(new CustomEvent('product:promotion-updated'));
                 }
-              
+
                 if (comparePriceDestination && comparePriceSource) comparePriceDestination.innerHTML = comparePriceSource.innerHTML
 
                 const price = document.getElementById(`price`);

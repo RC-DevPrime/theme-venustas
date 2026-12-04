@@ -2,12 +2,17 @@
   Usage: {% render 'product-card-promotion', product: product %}
   Renders the product promotion line at the bottom of a product card.
   The discounted price uses the same price the card displays.
+  Optional price, show_from, and uid support selected-variant detail pages.
   Outputs nothing when the promotion metafield is empty.
 {%- endcomment -%}
 {%- liquid
-  assign card_price = product.selected_or_first_available_variant.price
-  if product.price_varies
-    assign card_price = product.price_min
+  assign card_price = price
+  if card_price == blank
+    assign card_price = product.selected_or_first_available_variant.price
+    if product.price_varies
+      assign card_price = product.price_min
+    endif
   endif
+  assign promotion_uid = uid | default: product.id
 -%}
-{%- render 'product-nav-promotion', product: product, price: card_price, uid: product.id -%}
+{%- render 'product-nav-promotion', product: product, price: card_price, uid: promotion_uid, show_from: show_from -%}
