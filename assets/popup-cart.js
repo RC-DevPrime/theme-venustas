@@ -126,6 +126,7 @@ function preventScroll(event) {
 
 // Show confirmed additions immediately, without waiting for section rendering.
 function showAddedCartItems(data) {
+    syncCartDeliveryProtection();
     const $popup = $('#popup-cart');
     const $body = $popup.find('.cart-body');
     const items = Array.isArray(data.items) ? data.items : [data];
