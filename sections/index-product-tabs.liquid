@@ -318,18 +318,15 @@
 
       const tabsNav = root.querySelector('.index-product-tabs__tabs');
       const tabs = [...root.querySelectorAll('.index-product-tabs__tab')];
-      const scrollTabIntoView = (tab, index) => {
+      const scrollTabIntoView = tab => {
         if (window.innerWidth >= 768 || !tabsNav || tabsNav.scrollWidth <= tabsNav.clientWidth + 1) return;
-        const gap = parseFloat(getComputedStyle(tabsNav).gap) || 0;
-        const step = tabs[0].getBoundingClientRect().width + gap;
-        const target = index === 0
-          ? Math.max(0, tabsNav.scrollLeft - step)
-          : Math.max(0, tab.offsetLeft - (tabsNav.clientWidth - tab.offsetWidth) / 2);
+        const offset = tab.getBoundingClientRect().left - tabsNav.getBoundingClientRect().left + tabsNav.scrollLeft;
+        const target = Math.max(0, offset - (tabsNav.clientWidth - tab.offsetWidth) / 2);
         tabsNav.scrollTo({ left: target, behavior: 'smooth' });
       };
       const activateTab = tab => {
         const index = tab.dataset.tabIndex;
-        scrollTabIntoView(tab, Number(index));
+        scrollTabIntoView(tab);
         root.querySelectorAll('.index-product-tabs__tab').forEach(item => {
           const active = item === tab;
           item.classList.toggle('is-active', active);

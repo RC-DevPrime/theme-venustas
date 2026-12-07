@@ -139,7 +139,7 @@
     box-sizing: border-box;
     z-index: 1;
     color: #fff;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1.2;
     text-align: center;
@@ -184,7 +184,7 @@
       aspect-ratio: 1 / 1;
     }
     .index-heated-fit__label {
-      font-size: 16px;
+      font-size: 14px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -279,10 +279,18 @@
     const root = document.querySelector('.index-heated-fit');
     if (!root || root.dataset.initialized === 'true') return;
     root.dataset.initialized = 'true';
+    const tabsNav = root.querySelector('.index-heated-fit__tabs');
     const tabs = root.querySelectorAll('.index-heated-fit__tab');
     if (!tabs.length) return;
+    const scrollTabIntoView = tab => {
+      if (window.innerWidth >= 768 || !tabsNav || tabsNav.scrollWidth <= tabsNav.clientWidth + 1) return;
+      const offset = tab.getBoundingClientRect().left - tabsNav.getBoundingClientRect().left + tabsNav.scrollLeft;
+      const target = Math.max(0, offset - (tabsNav.clientWidth - tab.offsetWidth) / 2);
+      tabsNav.scrollTo({ left: target, behavior: 'smooth' });
+    };
     tabs.forEach(tab => tab.addEventListener('click', () => {
       const index = tab.dataset.tabIndex;
+      scrollTabIntoView(tab);
       tabs.forEach(item => {
         const active = item === tab;
         item.classList.toggle('is-active', active);
