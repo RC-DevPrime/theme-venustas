@@ -2,36 +2,146 @@
   assign section_id = 'index-product-tabs-' | append: section.id
 -%}
 
+{% style %}
+  #{{ section_id }} {
+    --index-tabs-gap: 20px;
+    --index-tabs-side-space: 100px;
+    --index-tabs-max-width: 1720px;
+    position: relative;
+    padding: 80px 0 48px;
+    overflow: hidden;
+  }
+  #{{ section_id }} .index-product-tabs__inner {
+    width: 100%;
+    max-width: calc(var(--index-tabs-max-width) + var(--index-tabs-side-space) * 2);
+    margin: 0 auto;
+  }
+  #{{ section_id }} .index-product-tabs__heading {
+    margin: 0 auto 24px;
+    padding: 0 var(--index-tabs-side-space);
+    text-align: center;
+  }
+  #{{ section_id }} .index-product-tabs__tabs {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin: 0 var(--index-tabs-side-space) 28px;
+    padding: 0;
+    border-bottom: 1px solid #e6e6e6;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #{{ section_id }} .index-product-tabs__tabs::-webkit-scrollbar { display: none; }
+  #{{ section_id }} .index-product-tabs__tab {
+    flex: 0 0 auto;
+    padding: 0 0 14px;
+    border: 0;
+    background: none;
+    color: #1a1a1a;
+    cursor: pointer;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: color .2s ease, box-shadow .2s ease;
+  }
+  #{{ section_id }} .index-product-tabs__tab.is-active {
+    color: #b93205;
+    box-shadow: inset 0 -3px 0 #b93205;
+  }
+  #{{ section_id }} .index-product-tabs__tab:hover { color: #b93205; }
+  #{{ section_id }} .index-product-tabs__tab:focus-visible {
+    outline: 2px solid #b93205;
+    outline-offset: 4px;
+  }
+  #{{ section_id }} .index-product-tabs__panel { position: relative; container-type: inline-size; }
+  #{{ section_id }} .index-product-tabs__viewport {
+    margin: 0 var(--index-tabs-side-space);
+    overflow: hidden;
+    overscroll-behavior-x: contain;
+  }
+  #{{ section_id }} .index-product-tabs__track { display: flex; align-items: stretch; }
+  #{{ section_id }} .index-product-tabs__viewport:not(.swiper-initialized) .index-product-tabs__track {
+    gap: var(--index-tabs-gap);
+  }
+  #{{ section_id }} .index-product-tabs__slide {
+    display: flex;
+    flex: 0 0 auto;
+    height: auto;
+    width: calc((100% - (4 * var(--index-tabs-gap))) / 5);
+    min-width: 0;
+  }
+  #{{ section_id }} .index-product-tabs__slide .product-item { flex: 1; min-width: 0; }
+  #{{ section_id }} .index-product-tabs__slide .product-details .bottom { margin-top: auto; }
+  #{{ section_id }} .index-product-tabs__slide .product-image {
+    aspect-ratio: 10 / 13;
+    contain: layout paint;
+  }
+  #{{ section_id }} .index-product-tabs__slide .product-image img { display: block; height: 100%; object-fit: cover; }
+  #{{ section_id }} .index-product-tabs__arrow {
+    position: absolute;
+    z-index: 2;
+    top: calc((100cqw - 2 * var(--index-tabs-side-space) - 4 * var(--index-tabs-gap)) * 13 / 100);
+    display: grid;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: #f1eadd;
+    color: #b93205;
+    cursor: pointer;
+    place-items: center;
+    transform: translateY(-50%);
+  }
+  #{{ section_id }} .index-product-tabs__arrow:disabled { opacity: .35; cursor: default; }
+  #{{ section_id }} .index-product-tabs__arrow--prev { left: calc(var(--index-tabs-side-space) + 2px); }
+  #{{ section_id }} .index-product-tabs__arrow--next { right: calc(var(--index-tabs-side-space) + 2px); }
+  #{{ section_id }} .index-product-tabs__dots { display: none; justify-content: center; gap: 8px; margin-top: 24px; }
+  #{{ section_id }} .index-product-tabs__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #d7d7d7; cursor: pointer; }
+  #{{ section_id }} .index-product-tabs__dot.is-active { background: #b93205; }
+  #{{ section_id }} .index-product-tabs__empty { padding: 32px 0; }
+
+  @media (max-width: 1339px) {
+    #{{ section_id }} { --index-tabs-side-space: 50px; }
+    #{{ section_id }} .index-product-tabs__slide { width: calc((100% - (3 * var(--index-tabs-gap))) / 4); }
+    #{{ section_id }} .index-product-tabs__arrow { top: calc((100cqw - 2 * var(--index-tabs-side-space) - 3 * var(--index-tabs-gap)) * 13 / 80); }
+  }
+  @media (max-width: 1199px) {
+    #{{ section_id }} .index-product-tabs__slide { width: calc((100% - (2 * var(--index-tabs-gap))) / 3); }
+    #{{ section_id }} .index-product-tabs__arrow { top: calc((100cqw - 2 * var(--index-tabs-side-space) - 2 * var(--index-tabs-gap)) * 13 / 60); }
+  }
+  @media (max-width: 767px) {
+    #{{ section_id }} { --index-tabs-side-space: 20px; padding-top: 24px; }
+    #{{ section_id }} .index-product-tabs__tabs { gap: 24px; margin-bottom: 22px; }
+    #{{ section_id }} .index-product-tabs__tab { padding-bottom: 12px; font-size: 16px; }
+    #{{ section_id }} .index-product-tabs__dots { display: flex; }
+    #{{ section_id }} .index-product-tabs__heading { margin-bottom: 18px; }
+    #{{ section_id }} .index-product-tabs__slide { width: calc((100% - var(--index-tabs-gap)) / 2); }
+    #{{ section_id }} .index-product-tabs__arrow { display: none; }
+  }
+{% endstyle %}
+
 <section id="{{ section_id }}" class="index-product-tabs" aria-label="{{ section.settings.heading | escape }}">
+<div class="index-product-tabs__inner">
   {%- if section.settings.heading != blank -%}
     <h2 class="index-product-tabs__heading">{{ section.settings.heading }}</h2>
   {%- endif -%}
 
-  <div class="index-product-tabs__header">
-    <div class="index-product-tabs__tabs" role="tablist" aria-label="Product collections">
-      {%- for block in section.blocks -%}
-        <button
-          id="{{ section_id }}-tab-{{ forloop.index }}"
-          class="index-product-tabs__tab{% if forloop.first %} is-active{% endif %}"
-          type="button"
-          role="tab"
-          aria-controls="{{ section_id }}-panel-{{ forloop.index }}"
-          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
-          data-tab-index="{{ forloop.index0 }}"
-          {{ block.shopify_attributes }}
-        >{{ block.settings.tab_label | escape }}</button>
-      {%- endfor -%}
-    </div>
-
-    <div class="index-product-tabs__nav">
-      <button class="index-product-tabs__arrow" type="button" aria-label="Previous products" data-direction="-1" disabled>
-        {%- render 'heating-icons', icon: 'chevron-left-16' -%}
-      </button>
-      <button class="index-product-tabs__arrow" type="button" aria-label="Next products" data-direction="1" disabled>
-        {%- render 'heating-icons', icon: 'chevron-right-16' -%}
-      </button>
-    </div>
+  <div class="index-product-tabs__tabs" role="tablist" aria-label="Product collections">
+    {%- for block in section.blocks -%}
+      <button
+        id="{{ section_id }}-tab-{{ forloop.index }}"
+        class="index-product-tabs__tab{% if forloop.first %} is-active{% endif %}"
+        type="button"
+        role="tab"
+        aria-controls="{{ section_id }}-panel-{{ forloop.index }}"
+        aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+        tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+        data-tab-index="{{ forloop.index0 }}"
+        {{ block.shopify_attributes }}
+      >{{ block.settings.tab_label | escape }}</button>
+    {%- endfor -%}
   </div>
 
   <div class="index-product-tabs__panels">
@@ -66,7 +176,7 @@
                   section: section,
                   image_loading: image_loading,
                   image_fetchpriority: image_fetchpriority,
-                  image_sizes: '(max-width: 699px) 50vw, (max-width: 1199px) 33.333vw, 25vw'
+                  image_sizes: '(max-width: 767px) 50vw, (max-width: 1199px) 33.333vw, (max-width: 1339px) 25vw, 18vw'
                 %}
               </div>
             {%- else -%}
@@ -74,6 +184,13 @@
             {%- endfor -%}
           </div>
         </div>
+
+        <button class="index-product-tabs__arrow index-product-tabs__arrow--prev" type="button" aria-label="Previous products" data-direction="-1">
+          <span aria-hidden="true">&#10094;</span>
+        </button>
+        <button class="index-product-tabs__arrow index-product-tabs__arrow--next" type="button" aria-label="Next products" data-direction="1">
+          <span aria-hidden="true">&#10095;</span>
+        </button>
 
         {%- if dot_count > 0 -%}
           <div class="index-product-tabs__dots" role="tablist" aria-label="Product pages">
@@ -91,150 +208,207 @@
       </div>
     {%- endfor -%}
   </div>
+</div>
 </section>
 
 {% javascript %}
   (() => {
-    const root = document.querySelector('.index-product-tabs');
-    if (!root || root.dataset.initialized === 'true') return;
-    root.dataset.initialized = 'true';
-    const swipers = new Map();
-    const arrows = root.querySelectorAll('.index-product-tabs__arrow');
-    const activePanel = () => root.querySelector('.index-product-tabs__panel.is-active');
-    const updateArrows = panel => {
-      const loop = swipers.get(panel)?.loop === true;
-      arrows.forEach(arrow => { arrow.disabled = !loop; });
-    };
-    const updateDots = (panel, swiper) => {
-      const dots = panel.querySelectorAll('.index-product-tabs__dot');
-      const productCount = Number(panel.dataset.productCount);
-      if (!productCount) return;
-      const activeIndex = Math.floor((swiper.realIndex % productCount) / 2);
-      dots.forEach((dot, index) => {
-        const active = index === activeIndex;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-    };
-    const visibleCount = () => window.innerWidth >= 1200 ? 4 : window.innerWidth >= 700 ? 3 : 2;
-    const initPanel = panel => {
-      if (!panel) return;
-      if (swipers.has(panel)) return swipers.get(panel).swiper;
-      if (!window.Swiper) {
-        window.addEventListener('load', () => initPanel(panel), { once: true });
-        return;
-      }
-      const track = panel.querySelector('.index-product-tabs__track');
-      const originals = [...track.querySelectorAll('.index-product-tabs__slide')];
-      const productCount = originals.length;
-      panel.dataset.productCount = productCount;
-      const group = visibleCount();
-      const shouldLoop = productCount > group;
+    const init = () => {
+      const root = document.querySelector('.index-product-tabs');
+      if (!root || root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+      const swipers = new Map();
+      const CARD_WIDTH = 328;
+      const GAP = 20;
+      const updateArrowPosition = panel => {
+        const image = panel.querySelector('.product-image');
+        if (!image || panel.hidden) return;
+        const panelRect = panel.getBoundingClientRect();
+        const imageRect = image.getBoundingClientRect();
+        const imageCenter = imageRect.top - panelRect.top + imageRect.height / 2;
+        panel.querySelectorAll('.index-product-tabs__arrow').forEach(arrow => {
+          arrow.style.top = `${imageCenter}px`;
+        });
+      };
+      const updateDots = (panel, swiper) => {
+        const dots = panel.querySelectorAll('.index-product-tabs__dot');
+        const productCount = Number(panel.dataset.productCount);
+        if (!productCount) return;
+        const activeIndex = Math.floor((swiper.realIndex % productCount) / 2);
+        dots.forEach((dot, index) => {
+          const active = index === activeIndex;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      };
+      const sideSpace = () => {
+        if (window.innerWidth >= 1340) return 100;
+        return window.innerWidth >= 768 ? 50 : 20;
+      };
+      // 1920 宽时内容区 1720px 排 5 张卡片；更窄时按「最接近 328px 的整数张」取值，
+      // 卡片宽度随屏宽等比缩放、间距固定为 GAP，避免露出半张卡片。
+      const visibleCount = () => {
+        const width = window.innerWidth;
+        if (width < 768) return 2;
+        const content = Math.min(width, 1920) - sideSpace() * 2;
+        const count = Math.round((content + GAP) / (CARD_WIDTH + GAP));
+        return Math.max(2, Math.min(5, count));
+      };
+      const initPanel = panel => {
+        if (swipers.has(panel)) return swipers.get(panel).swiper;
+        if (!window.Swiper) {
+          window.addEventListener('load', () => initPanel(panel), { once: true });
+          return;
+        }
+        const track = panel.querySelector('.index-product-tabs__track');
+        const originals = [...track.querySelectorAll('.index-product-tabs__slide')];
+        const productCount = originals.length;
+        panel.dataset.productCount = productCount;
+        const group = visibleCount();
+        const shouldLoop = productCount > group;
 
-      // Swiper needs at least two complete groups. Repeat only the cards needed
-      // for this breakpoint so the last group flows into the first without gaps.
-      if (shouldLoop) {
-        const total = Math.max(group * 2, Math.ceil(productCount / group) * group);
-        for (let index = productCount; index < total; index++) {
-          const copy = originals[index % productCount].cloneNode(true);
-          copy.dataset.carouselCopy = 'true';
-          const ids = new Map();
-          copy.querySelectorAll('[id]').forEach(element => {
-            const uniqueId = `${element.id}-carousel-${panel.dataset.panelIndex}-${index}`;
-            ids.set(element.id, uniqueId);
-            element.id = uniqueId;
-          });
-          copy.querySelectorAll('[for], [form], [aria-labelledby], [aria-describedby]').forEach(element => {
-            for (const attribute of ['for', 'form', 'aria-labelledby', 'aria-describedby']) {
-              const value = element.getAttribute(attribute);
-              if (value) element.setAttribute(attribute, value.split(' ').map(id => ids.get(id) || id).join(' '));
+        // Swiper needs at least two complete groups. Repeat only the cards needed
+        // for this breakpoint so the last group flows into the first without gaps.
+        if (shouldLoop) {
+          const total = Math.max(group * 2, Math.ceil(productCount / group) * group);
+          for (let index = productCount; index < total; index++) {
+            const copy = originals[index % productCount].cloneNode(true);
+            copy.dataset.carouselCopy = 'true';
+            const ids = new Map();
+            copy.querySelectorAll('[id]').forEach(element => {
+              const uniqueId = `${element.id}-carousel-${panel.dataset.panelIndex}-${index}`;
+              ids.set(element.id, uniqueId);
+              element.id = uniqueId;
+            });
+            copy.querySelectorAll('[for], [form], [aria-labelledby], [aria-describedby]').forEach(element => {
+              for (const attribute of ['for', 'form', 'aria-labelledby', 'aria-describedby']) {
+                const value = element.getAttribute(attribute);
+                if (value) element.setAttribute(attribute, value.split(' ').map(id => ids.get(id) || id).join(' '));
+              }
+            });
+            copy.querySelectorAll('img').forEach(image => {
+              image.loading = 'lazy';
+              image.fetchPriority = 'auto';
+            });
+            track.append(copy);
+          }
+        }
+        let swiper;
+        try {
+          swiper = new Swiper(panel.querySelector('[data-viewport]'), {
+            slidesPerView: group,
+            slidesPerGroup: group,
+            spaceBetween: GAP,
+            loop: shouldLoop,
+            watchOverflow: true,
+            on: {
+              init() { updateDots(panel, this); updateArrowPosition(panel); },
+              slideChange() { updateDots(panel, this); },
+              resize() { updateArrowPosition(panel); }
             }
           });
-          copy.querySelectorAll('img').forEach(image => {
-            image.loading = 'lazy';
-            image.fetchPriority = 'auto';
-          });
-          track.append(copy);
+        } catch (error) {
+          panel.querySelectorAll('.index-product-tabs__arrow').forEach(button => { button.disabled = true; });
+          return;
         }
-      }
-      const swiper = new Swiper(panel.querySelector('[data-viewport]'), {
-        slidesPerView: group,
-        slidesPerGroup: group,
-        spaceBetween: 20,
-        loop: shouldLoop,
-        watchOverflow: true,
-        on: {
-          init() { updateDots(panel, this); },
-          slideChange() { updateDots(panel, this); }
-        }
-      });
-      swipers.set(panel, { swiper, group, loop: shouldLoop });
-      if (panel === activePanel()) updateArrows(panel);
-      return swiper;
-    };
+        panel.querySelectorAll('.index-product-tabs__arrow').forEach(button => { button.disabled = !shouldLoop; });
+        swipers.set(panel, { swiper, group });
+        return swiper;
+      };
 
-    root.addEventListener('click', event => {
-      const arrow = event.target.closest('.index-product-tabs__arrow');
-      if (arrow) {
-        const panel = activePanel();
-        const swiper = panel && swipers.get(panel)?.swiper;
+      const tabsNav = root.querySelector('.index-product-tabs__tabs');
+      const tabs = [...root.querySelectorAll('.index-product-tabs__tab')];
+      const scrollTabIntoView = (tab, index) => {
+        if (window.innerWidth >= 768 || !tabsNav || tabsNav.scrollWidth <= tabsNav.clientWidth + 1) return;
+        const gap = parseFloat(getComputedStyle(tabsNav).gap) || 0;
+        const step = tabs[0].getBoundingClientRect().width + gap;
+        const target = index === 0
+          ? Math.max(0, tabsNav.scrollLeft - step)
+          : Math.max(0, tab.offsetLeft - (tabsNav.clientWidth - tab.offsetWidth) / 2);
+        tabsNav.scrollTo({ left: target, behavior: 'smooth' });
+      };
+      const activateTab = tab => {
+        const index = tab.dataset.tabIndex;
+        scrollTabIntoView(tab, Number(index));
+        root.querySelectorAll('.index-product-tabs__tab').forEach(item => {
+          const active = item === tab;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-selected', active ? 'true' : 'false');
+          item.tabIndex = active ? 0 : -1;
+        });
+        root.querySelectorAll('.index-product-tabs__panel').forEach(panel => {
+          const active = panel.dataset.panelIndex === index;
+          panel.hidden = !active;
+          panel.classList.toggle('is-active', active);
+          if (active) initPanel(panel);
+        });
+      };
+
+      root.addEventListener('click', event => {
+        const tab = event.target.closest('.index-product-tabs__tab');
+        if (tab) {
+          activateTab(tab);
+          return;
+        }
+        const arrow = event.target.closest('.index-product-tabs__arrow');
+        const dot = event.target.closest('.index-product-tabs__dot');
+        const control = arrow || dot;
+        if (!control) return;
+        const panel = control.closest('.index-product-tabs__panel');
+        const swiper = swipers.get(panel)?.swiper;
         if (!swiper) return;
-        if (Number(arrow.dataset.direction) > 0) swiper.slideNext();
-        else swiper.slidePrev();
-        return;
-      }
-      const dot = event.target.closest('.index-product-tabs__dot');
-      if (!dot) return;
-      const panel = dot.closest('.index-product-tabs__panel');
-      const swiper = swipers.get(panel)?.swiper;
-      if (!swiper) return;
-      const target = Math.min(Number(dot.dataset.dotIndex) * 2, Number(panel.dataset.productCount) - 1);
-      swiper.slideToLoop(target);
-    });
-
-    const tabsNav = root.querySelector('.index-product-tabs__tabs');
-    const tabs = root.querySelectorAll('.index-product-tabs__tab');
-    const scrollTabIntoView = (tab, index) => {
-      if (window.innerWidth >= 700 || !tabsNav || tabsNav.scrollWidth <= tabsNav.clientWidth + 1) return;
-      const gap = parseFloat(getComputedStyle(tabsNav).gap) || 0;
-      const step = tabs[0].getBoundingClientRect().width + gap;
-      const target = index === 0
-        ? Math.max(0, tabsNav.scrollLeft - step)
-        : Math.max(0, tab.offsetLeft - (tabsNav.clientWidth - tab.offsetWidth) / 2);
-      tabsNav.scrollTo({ left: target, behavior: 'smooth' });
-    };
-
-    tabs.forEach(tab => tab.addEventListener('click', () => {
-      const index = tab.dataset.tabIndex;
-      scrollTabIntoView(tab, Number(index));
-      root.querySelectorAll('.index-product-tabs__tab').forEach(item => {
-        const active = item === tab;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-selected', active ? 'true' : 'false');
-        item.tabIndex = active ? 0 : -1;
-      });
-      root.querySelectorAll('.index-product-tabs__panel').forEach(panel => {
-        const active = panel.dataset.panelIndex === index;
-        panel.hidden = !active;
-        panel.classList.toggle('is-active', active);
-        if (active) {
-          initPanel(panel);
-          updateArrows(panel);
+        if (arrow) {
+          if (Number(arrow.dataset.direction) > 0) swiper.slideNext();
+          else swiper.slidePrev();
+        } else {
+          const target = Math.min(Number(dot.dataset.dotIndex) * 2, Number(panel.dataset.productCount) - 1);
+          swiper.slideToLoop(target);
         }
       });
-    }));
 
-    initPanel(root.querySelector('.index-product-tabs__panel.is-active'));
-
-    window.addEventListener('resize', () => {
-      [...swipers].forEach(([panel, { swiper, group }]) => {
-        if (group === visibleCount()) return;
-        swiper.destroy(true, true);
-        panel.querySelectorAll('[data-carousel-copy]').forEach(copy => copy.remove());
-        swipers.delete(panel);
-        if (!panel.hidden) initPanel(panel);
+      tabsNav?.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        const current = tabs.findIndex(tab => tab.classList.contains('is-active'));
+        if (current < 0) return;
+        event.preventDefault();
+        const next = (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].focus();
+        activateTab(tabs[next]);
       });
-    }, { passive: true });
+
+      initPanel(root.querySelector('.index-product-tabs__panel.is-active'));
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          [...swipers].forEach(([panel, { swiper, group }]) => {
+            if (group === visibleCount()) return;
+            swiper.destroy(true, true);
+            panel.querySelectorAll('[data-carousel-copy]').forEach(copy => copy.remove());
+            swipers.delete(panel);
+            if (!panel.hidden) initPanel(panel);
+          });
+        }, 150);
+      }, { passive: true });
+
+      if ('ResizeObserver' in window) {
+        const resizeObserver = new ResizeObserver(() => {
+          const activePanel = root.querySelector('.index-product-tabs__panel.is-active');
+          if (activePanel) updateArrowPosition(activePanel);
+        });
+        root.querySelectorAll('.index-product-tabs__panel').forEach(panel => {
+          const image = panel.querySelector('.product-image');
+          if (image) resizeObserver.observe(image);
+        });
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+      init();
+    }
   })();
 {% endjavascript %}
 
