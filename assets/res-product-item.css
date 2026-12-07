@@ -17,23 +17,7 @@
         gap: 4px;
     }
 }
-@media only screen and (min-width: 375px) {
-    .product-item .product-image{
-        border-radius: 6px;
-    }
-    .variant-option-block .variant-colors{
-        gap:10px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 18px;
-        height: 18px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction: row;
-        align-items: flex-end;
-        gap: 4px;
-    }
-}
+
 @media only screen and (min-width: 390px) {
     .product-item .product-image{
         border-radius: 6px;
@@ -51,57 +35,9 @@
         gap: 4px;
     }
 }
-@media only screen and (min-width: 414px) {
-    .product-item .product-image{
-        border-radius: 6px;
-    }
-    .variant-option-block .variant-colors{
-        gap:8px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 18px;
-        height: 18px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction: row;
-        align-items: flex-end;
-        gap: 4px;
-    }
-}
-@media only screen and (min-width: 428px) {
-    .product-item .product-image{
-        border-radius: 6px;
-    }
-    .variant-option-block .variant-colors{
-        gap:8px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 18px;
-        height: 18px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction: row;
-        align-items: flex-end;
-        gap: 4px;
-    }
-}
-@media only screen and (min-width: 480px) {
-    .product-item .product-image{
-        border-radius: 6px;
-    }
-    .variant-option-block .variant-colors{
-        gap:8px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 20px;
-        height: 20px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction: row;
-        align-items: flex-end;
-        gap: 4px;
-    }
-}
+
+
+
 
 /* TABLETS ----------------------------------------------------------------------------------- */
 
@@ -124,21 +60,7 @@
 
 /* LAPTOPS --------------------------------------------------------------------------------- */
 
-@media only screen and (min-width: 1280px) {
-    .product-item .product-image{
-        border-radius: 8px;
-    }
-    .variant-option-block .variant-colors{
-        gap:6px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 20px;
-        height: 20px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction:row;
-    }
-}
+
 @media only screen and (min-width: 1366px) {
     .product-item .product-image{
         border-radius: 8px;
@@ -154,51 +76,7 @@
         flex-direction:row;
     }
 }
-@media only screen and (min-width: 1440px) {
-    .product-item .product-image{
-        border-radius: 8px;
-    }
-    .variant-option-block .variant-colors{
-        gap:8px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 22px;
-        height: 22px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction:row;
-    }
-}
-@media only screen and (min-width: 1536px) {
-    .product-item .product-image{
-        border-radius: 8px;
-    }
-    .variant-option-block .variant-colors{
-        gap:10px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 23px;
-        height: 23px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction:row;
-    }
-}
-@media only screen and (min-width: 1600px) {
-    .product-item .product-image{
-        border-radius: 8px;
-    }
-    .variant-option-block .variant-colors{
-        gap:10px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 23px;
-        height: 23px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction:row;
-    }
-}
+
 
 /* COMPUTERS --------------------------------------------------------------------------------- */
 @media only screen and (min-width: 1920px) {
@@ -216,21 +94,7 @@
         flex-direction:row;
     }
 }
-@media only screen and (min-width: 2560px) {
-    .product-item .product-image{
-        border-radius: 8px;
-    }
-    .variant-option-block .variant-colors{
-        gap:12px;
-    }
-    .variant-option-block .variant-color-box{
-        width: 25px;
-        height: 25px;
-    }
-    .product-item .footer-details .price-container{
-        flex-direction:row;
-    }
-}
+
 
 /* FOR MOBILE PHONE */
 @media only screen and (max-width: 768px) {
@@ -391,11 +255,14 @@
     gap: 0;
     border: 0;
     border-radius: 50%;
-    background: #B93205;
-    color: #fff;
+    background: #ffffff;
+    color: #1a1a1a;
     font-family: inherit;
     box-shadow: 0 1px 6px rgba(0, 0, 0, .18);
     cursor: pointer;
+}
+.product-item--new .product-card__quick-add:hover{
+    color:#B93205;
 }
 
 .product-item--new .product-card__quick-add-label {
