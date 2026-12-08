@@ -1,0 +1,75 @@
+{%- comment -%}
+  One collection filter group. Groups without any visible value are not rendered.
+  The group body keeps the historical `filter-container-{label}` class so the
+  existing color and size styling keeps working.
+
+  @param {filter} filter - Shopify collection filter.
+  @param {number} filter_index - Index of the filter inside collection.filters.
+{%- endcomment -%}
+{%- assign group_visible = false -%}
+
+{%- if filter.type == 'price_range' -%}
+  {%- assign price_range_max = filter.range_max | money_without_currency | replace: ',', '' | plus: 0 -%}
+  {%- if price_range_max > 0 -%}
+    {%- assign group_visible = true -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign visible_value_count = 0 -%}
+  {%- for filter_value in filter.values -%}
+    {%- if filter_value.count > 0 -%}
+      {%- assign visible_value_count = visible_value_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if visible_value_count > 0 -%}
+    {%- assign group_visible = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if group_visible -%}
+  {%- assign group_open = false -%}
+  {%- if filter.type == 'price_range' -%}
+    {%- assign group_open = true -%}
+  {%- endif -%}
+  {%- assign group_heading_id = 'CollectionFilterHeading-' | append: filter_index -%}
+  {%- assign group_body_id = 'CollectionFilterGroup-' | append: filter_index -%}
+
+  <div class="accordion filter-container collection-filter-group" data-filter-group>
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="{{ group_heading_id }}">
+        <button
+          class="body-lg mt-medium f-black mb-2 accordion-button{% unless group_open %} collapsed{% endunless %}"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#{{ group_body_id }}"
+          aria-expanded="{{ group_open }}"
+          aria-controls="{{ group_body_id }}"
+        >
+          <span>{{ filter.label }}</span>
+        </button>
+      </h2>
+      <div
+        id="{{ group_body_id }}"
+        class="accordion-collapse collapse{% if group_open %} show{% endif %}"
+        aria-labelledby="{{ group_heading_id }}"
+      >
+        <div class="accordion-body filter-container-{{ filter.label | handleize }}">
+          {%- assign filter_label_key = filter.label | downcase | strip -%}
+          {%- case filter.type -%}
+            {%- when 'price_range' -%}
+              {%- render 'collection-filter-price', filter: filter -%}
+            {%- when 'boolean' or 'list' -%}
+              {%- if filter_label_key == 'size' -%}
+                {%- render 'collection-filter-size', filter: filter -%}
+              {%- else -%}
+                {%- for filter_value in filter.values -%}
+                  {%- if filter_value.count > 0 -%}
+                    {%- render 'collection-filter-value', filter: filter, filter_value: filter_value, value_index: forloop.index -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+          {%- endcase -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

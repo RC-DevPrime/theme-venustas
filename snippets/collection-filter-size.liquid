@@ -1,0 +1,72 @@
+{%- comment -%}
+  Size filter values grouped into Regular and Tall, in filter order. Sizes with
+  0 products are skipped and a group heading is only rendered when that group
+  has at least one visible size. Tall detection uses the theme Tall Sizes
+  setting first, then the trailing "T" of size labels as a fallback.
+
+  @param {filter} filter - Shopify Size list filter.
+{%- endcomment -%}
+{%- assign tall_sizes_list = settings.tall_sizes | newline_to_br | split: '<br />' -%}
+{%- assign tall_size_keys = '|' -%}
+{%- assign regular_visible_count = 0 -%}
+{%- assign tall_visible_count = 0 -%}
+
+{%- for filter_value in filter.values -%}
+  {%- if filter_value.count > 0 -%}
+    {%- assign size_key = filter_value.label | strip | upcase -%}
+    {%- assign is_tall = false -%}
+    {%- for tall_size in tall_sizes_list -%}
+      {%- assign tall_key = tall_size | strip | upcase -%}
+      {%- if tall_key != blank and tall_key == size_key -%}
+        {%- assign is_tall = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- unless is_tall -%}
+      {%- assign size_last_char = size_key | slice: -1, 1 -%}
+      {%- if size_last_char == 'T' -%}
+        {%- assign is_tall = true -%}
+      {%- endif -%}
+    {%- endunless -%}
+
+    {%- if is_tall -%}
+      {%- assign tall_size_keys = tall_size_keys | append: size_key | append: '|' -%}
+      {%- assign tall_visible_count = tall_visible_count | plus: 1 -%}
+    {%- else -%}
+      {%- assign regular_visible_count = regular_visible_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if regular_visible_count > 0 -%}
+  <div class="collection-size-group">
+    <p class="collection-size-group__title">Regular</p>
+    <div class="collection-size-group__grid">
+      {%- for filter_value in filter.values -%}
+        {%- if filter_value.count > 0 -%}
+          {%- assign size_key = filter_value.label | strip | upcase -%}
+          {%- assign wrapped_size_key = '|' | append: size_key | append: '|' -%}
+          {%- unless tall_size_keys contains wrapped_size_key -%}
+            {%- render 'collection-filter-value', filter: filter, filter_value: filter_value, value_index: forloop.index -%}
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if tall_visible_count > 0 -%}
+  <div class="collection-size-group">
+    <p class="collection-size-group__title">Tall</p>
+    <div class="collection-size-group__grid">
+      {%- for filter_value in filter.values -%}
+        {%- if filter_value.count > 0 -%}
+          {%- assign size_key = filter_value.label | strip | upcase -%}
+          {%- assign wrapped_size_key = '|' | append: size_key | append: '|' -%}
+          {%- if tall_size_keys contains wrapped_size_key -%}
+            {%- render 'collection-filter-value', filter: filter, filter_value: filter_value, value_index: forloop.index -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

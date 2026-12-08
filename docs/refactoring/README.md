@@ -3,6 +3,7 @@
 2026-12-08：[商品页 Extra 促销行改为渐变胶囊](logs/product-detail/2026-12-08-product-promo-pill.md)：仅对有折扣价的促销行加 999px 圆角、`#531602→#EB410D` 渐变、13px/700 白字与 14×14 图标；Free／Get 保持原文本样式。
 
 2026-12-08：[商品页变体价格改为本地即时计算](logs/product-detail/2026-12-08-product-price-local-update.md)：删除 `renderProductInfo()` 的整页 fetch，改用 `product.variants` + `Intl` 本地更新主价格、划线价与吸顶导航价格，Extra 折扣价重算后由 `data-promotion-price-cents` 驱动会员积分。
+2026-12-08：[Collection 筛选/排序重构（右侧折叠面板 + 动态分类 Tab + 价格区间）](logs/2026-12-08.md)：新增 5 个 collection snippet 与 `collection-page.css/js`；Tab 来自 Product type 筛选值，价格区间单选写入 `filter.v.price.gte/lte`，颜色／尺码保持原样；`main-search` 与 61 个模板 JSON 未改。决策见 [ADR-0006](decisions/0006-collection-filter-architecture.md)。
 
 2026-12-03：[Weekly Deals 产品展示数量](logs/2026-12-03-xmas-weekly-deals-product-limit.md)：新增 1–24 件后台配置，默认／空值回退 4 件；商品与分页共用数量上限，JS 沿用实际卡片计数。
 

@@ -1,0 +1,113 @@
+{%- comment -%}
+  Collection toolbar: category tabs built from the Product type filter, plus the
+  filter toggle and sort select. Tab labels are derived from the filter values so
+  no category list is hardcoded.
+
+  @param {collection} collection - Current collection.
+  @param {section} section - Current section (settings + stable IDs).
+{%- endcomment -%}
+{%- assign product_type_filter = blank -%}
+{%- for filter in collection.filters -%}
+  {%- if filter.param_name == 'filter.p.product_type' -%}
+    {%- assign product_type_filter = filter -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign show_tabs = false -%}
+{%- if section.settings.show_category_tabs and product_type_filter != blank -%}
+  {%- assign show_tabs = true -%}
+{%- endif -%}
+
+{%- assign has_active_type = false -%}
+{%- if product_type_filter != blank -%}
+  {%- for filter_value in product_type_filter.values -%}
+    {%- if filter_value.active -%}
+      {%- assign has_active_type = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+
+<div class="collection-toolbar">
+  <div class="collection-toolbar__row">
+    {%- if show_tabs -%}
+      <nav class="collection-tabs" aria-label="Product categories" data-collection-tabs>
+        <a
+          class="collection-tab{% unless has_active_type %} is-active{% endunless %}"
+          href="{{ collection.url }}"
+          data-collection-tab
+          data-product-type=""
+        >
+          All
+        </a>
+        {%- for filter_value in product_type_filter.values -%}
+          {%- if filter_value.count > 0 or filter_value.active -%}
+            {%- assign tab_label = filter_value.label -%}
+            {%- if tab_label contains 'Heated ' -%}
+              {%- assign tab_label = tab_label | remove_first: 'Heated ' -%}
+            {%- endif -%}
+            {%- assign tab_last = tab_label | slice: -1, 1 -%}
+            {%- case tab_label -%}
+              {%- when 'Scarf' -%}
+                {%- assign tab_label = 'Scarves' -%}
+              {%- when 'Battery' -%}
+                {%- assign tab_label = 'Batteries' -%}
+              {%- when 'Accessory' -%}
+                {%- assign tab_label = 'Accessories' -%}
+              {%- else -%}
+                {%- unless tab_last == 's' -%}
+                  {%- assign tab_label = tab_label | append: 's' -%}
+                {%- endunless -%}
+            {%- endcase -%}
+            <a
+              class="collection-tab{% if filter_value.active %} is-active{% endif %}"
+              href="{{ filter_value.url_to_add }}"
+              data-collection-tab
+              data-product-type="{{ filter_value.value | escape }}"
+            >
+              {{- tab_label -}}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    <div class="collection-toolbar__controls">
+      {%- if collection.filters.size > 0 -%}
+        <button
+          type="button"
+          class="collection-toolbar__filter"
+          data-filter-toggle
+          aria-expanded="false"
+          aria-controls="CollectionFilters-{{ section.id }}"
+        >
+          <span class="collection-toolbar__filter-icon" aria-hidden="true">
+            <svg viewBox="0 0 14.39 13.978" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path fill="currentColor" stroke="currentColor" stroke-width=".5" d="M7.948 13.728a.456.456 0 0 1-.456-.456V5.479a.46.46 0 0 1 .11-.3l3.457-4.021H1.684l3.174 4.036a.46.46 0 0 1 .1.282v4.653l1.372 1.372a.456.456 0 0 1-.645.644L4.18 10.64a.45.45 0 0 1-.133-.322V5.634L.39.985A.455.455 0 0 1 .748.248h11.306a.456.456 0 0 1 .345.753L8.407 5.65v7.624a.456.456 0 0 1-.455.456Z"/>
+              <path fill="currentColor" stroke="currentColor" stroke-width=".5" d="M10.159 12.515a.456.456 0 0 1 0-.911h3.522a.456.456 0 0 1 0 .911h-3.525Zm0-2.852a.456.456 0 0 1 0-.911h3.522a.456.456 0 0 1 0 .911h-3.525Zm0-2.819a.456.456 0 0 1 0-.911h3.522a.456.456 0 0 1 0 .911h-3.525Z"/>
+            </svg>
+          </span>
+          <span class="collection-toolbar__filter-text">Filter</span>
+        </button>
+      {%- endif -%}
+
+      <label class="collection-toolbar__sort" for="CollectionSort-{{ section.id }}">
+        <span class="collection-toolbar__sort-label">Sort:</span>
+        <span class="collection-toolbar__sort-select-wrap">
+          <select id="CollectionSort-{{ section.id }}" data-sort-select>
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>
+                {{- option.name -}}
+              </option>
+            {%- endfor -%}
+          </select>
+          <span class="collection-toolbar__sort-chevron" aria-hidden="true">
+            {%- render 'header-icons', icon: 'chevron-down' -%}
+          </span>
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
