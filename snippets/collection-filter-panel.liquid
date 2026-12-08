@@ -8,28 +8,6 @@
 {%- assign filter_order = 'Size,Warmth,Color,Deals,Price,Style,Features' | split: ',' -%}
 {%- assign hidden_filter_labels = '|runtime|heating zone|heating zones|' -%}
 
-{%- assign has_active_filters = false -%}
-{%- for filter in collection.filters -%}
-  {%- assign filter_param_key = filter.param_name | downcase -%}
-  {%- assign filter_label_key = filter.label | downcase | strip -%}
-  {%- assign wrapped_filter_label = '|' | append: filter_label_key | append: '|' -%}
-  {%- assign filter_is_hidden = false -%}
-  {%- if filter_param_key contains 'custom.runtime' or filter_param_key contains 'custom.heating_zone' or hidden_filter_labels contains wrapped_filter_label -%}
-    {%- assign filter_is_hidden = true -%}
-  {%- endif -%}
-
-  {%- unless filter_is_hidden -%}
-    {%- if filter.active_values.size > 0 -%}
-      {%- assign has_active_filters = true -%}
-    {%- endif -%}
-    {%- if filter.type == 'price_range' -%}
-      {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
-        {%- assign has_active_filters = true -%}
-      {%- endif -%}
-    {%- endif -%}
-  {%- endunless -%}
-{%- endfor -%}
-
 <aside
   id="CollectionFilters-{{ section.id }}"
   class="collection-filter-panel"
@@ -39,103 +17,102 @@
   <button type="button" class="collection-filter-panel__overlay" data-filter-close aria-label="Close filters" tabindex="-1"></button>
   <div class="collection-filter-panel__inner">
     <div class="collection-filter-panel__head">
-      <p class="collection-filter-panel__count" data-collection-count>
-        {%- if has_active_filters -%}
-          {{- collection.products_count -}} Results
-        {%- else -%}
-          All
-        {%- endif -%}
-      </p>
       <button type="button" class="collection-filter-panel__close" data-filter-close aria-label="Close filters">
         {%- render 'header-icons', icon: 'close' -%}
       </button>
     </div>
 
-    <div class="collection-filter-chips" data-collection-chips>
-      {%- for filter in collection.filters -%}
-        {%- assign chip_param_key = filter.param_name | downcase -%}
-        {%- assign chip_label_key = filter.label | downcase | strip -%}
-        {%- assign wrapped_chip_label = '|' | append: chip_label_key | append: '|' -%}
-        {%- assign chip_is_hidden = false -%}
-        {%- if filter.param_name == 'filter.p.product_type' or chip_param_key contains 'custom.runtime' or chip_param_key contains 'custom.heating_zone' or hidden_filter_labels contains wrapped_chip_label -%}
-          {%- assign chip_is_hidden = true -%}
-        {%- endif -%}
+    <div class="collection-filter-panel__content">
+      <div class="collection-filter-chips" data-collection-chips>
+        {%- for filter in collection.filters -%}
+          {%- assign chip_param_key = filter.param_name | downcase -%}
+          {%- assign chip_label_key = filter.label | downcase | strip -%}
+          {%- assign wrapped_chip_label = '|' | append: chip_label_key | append: '|' -%}
+          {%- assign chip_is_hidden = false -%}
+          {%- if filter.param_name == 'filter.p.product_type' or chip_param_key contains 'custom.runtime' or chip_param_key contains 'custom.heating_zone' or hidden_filter_labels contains wrapped_chip_label -%}
+            {%- assign chip_is_hidden = true -%}
+          {%- endif -%}
 
-        {%- unless chip_is_hidden -%}
-          {%- if filter.type == 'price_range' -%}
-            {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
-              <button type="button" class="collection-filter-chip" data-price-chip>
-                <span class="collection-filter-chip__text">
-                  {%- if filter.min_value.value != blank -%}
-                    {{- filter.min_value.value | money_without_trailing_zeros -}}
-                  {%- endif -%}
-                  {%- if filter.min_value.value != blank and filter.max_value.value != blank %} - {% endif -%}
-                  {%- if filter.max_value.value != blank -%}
-                    {{- filter.max_value.value | money_without_trailing_zeros -}}
-                  {%- elsif filter.min_value.value != blank -%}
-                    +
-                  {%- endif -%}
-                </span>
-                <span class="collection-filter-chip__remove" aria-hidden="true">
-                  {%- render 'header-icons', icon: 'close' -%}
-                </span>
-              </button>
-            {%- endif -%}
-          {%- else -%}
-            {%- for filter_value in filter.values -%}
-              {%- if filter_value.active -%}
-                <a class="collection-filter-chip" href="{{ filter_value.url_to_remove }}" data-filter-chip>
-                  <span class="collection-filter-chip__text">{{ filter_value.label }}</span>
+          {%- unless chip_is_hidden -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
+                <button type="button" class="collection-filter-chip" data-price-chip>
+                  <span class="collection-filter-chip__text">
+                    {%- if filter.min_value.value != blank -%}
+                      {{- filter.min_value.value | money_without_trailing_zeros -}}
+                    {%- endif -%}
+                    {%- if filter.min_value.value != blank and filter.max_value.value != blank %} - {% endif -%}
+                    {%- if filter.max_value.value != blank -%}
+                      {{- filter.max_value.value | money_without_trailing_zeros -}}
+                    {%- elsif filter.min_value.value != blank -%}
+                      +
+                    {%- endif -%}
+                  </span>
                   <span class="collection-filter-chip__remove" aria-hidden="true">
                     {%- render 'header-icons', icon: 'close' -%}
                   </span>
-                </a>
+                </button>
               {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-        {%- endunless -%}
-      {%- endfor -%}
-    </div>
-
-    <a class="collection-filter-panel__clear" href="{{ collection.url }}" data-clear-filters>Clear all</a>
-
-    <form
-      class="collection-filter-form"
-      method="get"
-      action="{{ collection.url }}"
-      data-filter-form
-    >
-      {%- comment -%} Design order; labels are matched case-insensitively. {%- endcomment -%}
-      {%- for ordered_label in filter_order -%}
-        {%- assign ordered_key = ordered_label | downcase -%}
-        {%- for filter in collection.filters -%}
-          {%- assign filter_key = filter.label | downcase | strip -%}
-          {%- if filter_key == ordered_key and filter.param_name != 'filter.p.product_type' -%}
-            {%- render 'collection-filter-group', filter: filter, filter_index: forloop.index -%}
-          {%- endif -%}
+            {%- else -%}
+              {%- for filter_value in filter.values -%}
+                {%- if filter_value.active -%}
+                  <a class="collection-filter-chip" href="{{ filter_value.url_to_remove }}" data-filter-chip>
+                    <span class="collection-filter-chip__text">{{ filter_value.label }}</span>
+                    <span class="collection-filter-chip__remove" aria-hidden="true">
+                      {%- render 'header-icons', icon: 'close' -%}
+                    </span>
+                  </a>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endunless -%}
         {%- endfor -%}
-      {%- endfor -%}
+      </div>
 
-      {%- comment -%} Remaining filters keep their source order; removed filters are skipped. {%- endcomment -%}
-      {%- for filter in collection.filters -%}
-        {%- assign filter_key = filter.label | downcase | strip -%}
-        {%- assign filter_param_key = filter.param_name | downcase -%}
-        {%- assign wrapped_filter_label = '|' | append: filter_key | append: '|' -%}
-        {%- assign is_ordered = false -%}
+      <form
+        class="collection-filter-form"
+        method="get"
+        action="{{ collection.url }}"
+        data-filter-form
+      >
+        {%- comment -%} Design order; labels are matched case-insensitively. {%- endcomment -%}
         {%- for ordered_label in filter_order -%}
           {%- assign ordered_key = ordered_label | downcase -%}
-          {%- if filter_key == ordered_key -%}
-            {%- assign is_ordered = true -%}
-          {%- endif -%}
+          {%- for filter in collection.filters -%}
+            {%- assign filter_key = filter.label | downcase | strip -%}
+            {%- if filter_key == ordered_key and filter.param_name != 'filter.p.product_type' -%}
+              {%- render 'collection-filter-group', filter: filter, filter_index: forloop.index -%}
+            {%- endif -%}
+          {%- endfor -%}
         {%- endfor -%}
-        {%- assign is_hidden = false -%}
-        {%- if filter_param_key contains 'custom.runtime' or filter_param_key contains 'custom.heating_zone' or hidden_filter_labels contains wrapped_filter_label -%}
-          {%- assign is_hidden = true -%}
-        {%- endif -%}
-        {%- unless filter.param_name == 'filter.p.product_type' or is_ordered or is_hidden -%}
-          {%- render 'collection-filter-group', filter: filter, filter_index: forloop.index -%}
-        {%- endunless -%}
-      {%- endfor -%}
-    </form>
+
+        {%- comment -%} Remaining filters keep their source order; removed filters are skipped. {%- endcomment -%}
+        {%- for filter in collection.filters -%}
+          {%- assign filter_key = filter.label | downcase | strip -%}
+          {%- assign filter_param_key = filter.param_name | downcase -%}
+          {%- assign wrapped_filter_label = '|' | append: filter_key | append: '|' -%}
+          {%- assign is_ordered = false -%}
+          {%- for ordered_label in filter_order -%}
+            {%- assign ordered_key = ordered_label | downcase -%}
+            {%- if filter_key == ordered_key -%}
+              {%- assign is_ordered = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign is_hidden = false -%}
+          {%- if filter_param_key contains 'custom.runtime' or filter_param_key contains 'custom.heating_zone' or hidden_filter_labels contains wrapped_filter_label -%}
+            {%- assign is_hidden = true -%}
+          {%- endif -%}
+          {%- unless filter.param_name == 'filter.p.product_type' or is_ordered or is_hidden -%}
+            {%- render 'collection-filter-group', filter: filter, filter_index: forloop.index -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      </form>
+    </div>
+    <div class="collection-filter-panel__actions">
+      <a class="collection-filter-panel__clear" href="{{ collection.url }}" data-clear-filters>Clear all</a>
+      <button type="button" class="collection-filter-panel__results" data-filter-close>
+        Show {{ collection.products_count }} results
+      </button>
+    </div>
   </div>
 </aside>

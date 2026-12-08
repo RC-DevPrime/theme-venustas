@@ -1,7 +1,6 @@
 {%- comment -%}
-  One filter value. Color swatches and size chips keep their historical markup so
-  the existing collection.css rules keep driving their appearance. Only regular
-  list values use the new label/count spans.
+  One filter value. Color swatches keep their historical markup and appearance.
+  Size chips and regular list values are styled by collection-page.css.
 
   @param {filter} filter - Shopify collection filter.
   @param {filter_value} filter_value - One value of the filter.
@@ -9,7 +8,8 @@
 {%- endcomment -%}
 {%- capture input_id -%}Filter-{{ filter.param_name | handleize }}-{{ value_index }}{%- endcapture -%}
 
-{%- if filter.label == 'Color' -%}
+{%- assign filter_label_key = filter.label | downcase | strip -%}
+{%- if filter_label_key == 'color' -%}
   {%- assign color_value_raw = filter_value.label | downcase -%}
   {%- assign words = color_value_raw | split: ' ' -%}
   {%- assign base_color = words.last -%}
@@ -102,7 +102,7 @@
       <span class="color-text">{{ filter_value.label }}</span>
     </label>
   </div>
-{%- elsif filter.label == 'Size' -%}
+{%- elsif filter_label_key == 'size' -%}
   <div class="filter-group-display__list-item">
     <label for="{{ input_id }}">
       <input
@@ -113,7 +113,7 @@
         {% if filter_value.active %}checked{% endif %}
       >
       <span class="checkmark"></span>
-      {{ filter_value.label }}
+      {{ filter_value.label | escape }}
     </label>
   </div>
 {%- else -%}
@@ -127,7 +127,20 @@
         {% if filter_value.active %}checked{% endif %}
       >
       <span class="checkmark"></span>
-      <span class="filter-label">{{ filter_value.label }}</span>
+      <span class="filter-label">
+        {{- filter_value.label | escape -}}
+        {%- if filter_label_key == 'warmth' -%}
+          {%- assign warmth_label = filter_value.label | strip -%}
+          {%- case warmth_label -%}
+            {%- when 'Down to 14°F' -%}
+              <span class="filter-description">7.4V</span>
+            {%- when 'Down to -4°F' -%}
+              <span class="filter-description">Ultra Warm 12V</span>
+            {%- when 'Built for -40°F' -%}
+              <span class="filter-description">Extreme Cold</span>
+          {%- endcase -%}
+        {%- endif -%}
+      </span>
       <span class="filter-count">{{ filter_value.count }}</span>
     </label>
   </div>
