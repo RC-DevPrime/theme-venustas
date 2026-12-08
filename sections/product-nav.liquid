@@ -558,11 +558,9 @@
                                         {{ product.selected_or_first_available_variant.price | money | prepend: curSym }}
                                     </span>
                                 </span>
-                                {% if product.selected_or_first_available_variant.compare_at_price %}
-                                    <span class="body-sm pp-regular product-compare-price price-item--sale f-gray t-d-strike l-h-normal">
-                                        {{ product.selected_or_first_available_variant.compare_at_price | money | prepend: curSym }}
-                                    </span>
-                                {% endif %}
+                                <span class="body-sm pp-regular product-compare-price price-item--sale f-gray t-d-strike l-h-normal"{% unless product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %} hidden{% endunless %}>
+                                    {{ product.selected_or_first_available_variant.compare_at_price | money | prepend: curSym }}
+                                </span>
                             </div>
                         </div>
                     

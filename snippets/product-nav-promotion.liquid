@@ -139,7 +139,7 @@
   endif
 -%}
 {%- if promotion_text != blank -%}
-<div class="product-nav-new__panel-promotion" data-nav-promotion style="color: {{ promotion_color }}"{% if promotion_discount_price != blank %} data-promotion-type="{{ promotion_discount_type }}" data-promotion-value="{{ promotion_discount_value }}"{% endif %}>
+<div class="product-nav-new__panel-promotion" data-nav-promotion style="color: {{ promotion_color }}"{% if promotion_discount_price != blank %} data-promotion-type="{{ promotion_discount_type }}" data-promotion-value="{{ promotion_discount_value }}" data-promotion-price-cents="{{ promotion_discounted_price_cents }}"{% endif %}>
   <span class="product-nav-new__panel-promotion-label">
     <span class="product-nav-new__panel-promotion-icon" style="color: inherit" aria-hidden="true">
       {%- if promotion_image != blank -%}
@@ -151,7 +151,7 @@
     <span data-nav-promotion-text style="color: inherit">{{ promotion_text | escape }}</span>
   </span>
   {%- if promotion_discount_price != blank -%}
-    <span data-nav-promotion-discount-price style="color: inherit">· {% if product.price_varies %}From {% endif %}{{ promotion_discount_price }}</span>
+    <span data-nav-promotion-discount-price style="color: inherit">· {% if product.price_varies and show_from != false %}From {% endif %}{{ promotion_discount_price }}</span>
   {%- endif -%}
 </div>
 {%- endif -%}

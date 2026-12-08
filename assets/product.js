@@ -3466,3 +3466,32 @@ if(enabled_option_indicator){
     });
 }
 
+
+// Consume the promotion's calculated amount; do not parse or recalculate Extra offers.
+class ProductMemberPoints extends HTMLElement {
+    connectedCallback() {
+        this.section = this.closest('.shopify-section');
+        if (!this.section) return;
+        this.updatePoints = this.syncPoints.bind(this);
+        this.section.addEventListener('product:promotion-updated', this.updatePoints);
+        this.syncPoints();
+    }
+
+    disconnectedCallback() {
+        if (this.section) {
+            this.section.removeEventListener('product:promotion-updated', this.updatePoints);
+        }
+    }
+
+    syncPoints() {
+        const promotion = this.section.querySelector('.product-main-promotion [data-promotion-price-cents]');
+        const rawPrice = promotion ? promotion.dataset.promotionPriceCents : '';
+        const priceCents = Number(rawPrice);
+        const valid = /^\d+(?:\.\d+)?$/.test(rawPrice) && Number.isFinite(priceCents);
+        this.hidden = !valid;
+        const points = this.querySelector('[data-member-points]');
+        if (points) points.textContent = valid ? Math.floor(priceCents / 100) + ' points' : '';
+    }
+}
+
+customElements.define('product-member-points', ProductMemberPoints);

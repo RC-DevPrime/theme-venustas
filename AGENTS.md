@@ -155,7 +155,7 @@ This repository contains a Shopify theme/project. Optimize for:
 
 ### Shopify schema 与 section 文件规则（2026-11-27 复盘）
 - `url` 类型设置的 `default` 只接受 `/collections`、`/collections/all`（Shopify 平台限制）。需要自定义默认地址时不要写 `default`，改为在 Liquid 中按空值回退，并在设置 `info` 标注留空后的地址；否则整个 section schema 会报 `default must be a string or datasource access path`。
-- 修改 schema 后必须提取 `{% schema %}` 做 `JSON.parse`，并检查重复 `id`、合法 `type`、`url` 的 `default` 是否在白名单内；不能只凭编辑器/上传成功与否判断。
+- 修改 schema 后必须提取 `{% schema %}` 做 `JSON.parse`，并检查重复 `id`、合法 `type`、`url` 的 `default` 是否在白名单内；不能只凭编辑器/上传成功与否判断。 修改涉及的文件若存在 schema 尾逗号，直接修复并重新校验，无需询问。
 - 删除或修改 section 的 block 类型时，必须同步检查引用该 section 的模板和 section group JSON，清理失效的 `blocks` 与 `block_order` 引用；确认保留的 block 类型均在当前 schema 中定义，且 `block_order` 中的 ID 均对应有效 block。
 - 设置字段可能为空或未被商家保存，Liquid 必须为空值提供正确回退，不能假设 schema `default` 一定生效。
 - 优先显式读取 `section.settings.<id>`；动态 `section.settings[变量]` 可能取不到值，必须用 `case` 白名单映射并保留回退，禁止在取不到值时静默使用过期或错误地址。
