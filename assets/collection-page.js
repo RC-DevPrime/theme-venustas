@@ -272,6 +272,20 @@
     }
   }
 
+  function closeSortMenu(page, restoreFocus) {
+    if (!page) return;
+    const control = page.querySelector('[data-sort-control]');
+    if (!control) return;
+    const trigger = control.querySelector('[data-sort-trigger]');
+    const menu = control.querySelector('[data-sort-menu]');
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+  }
+
   /* ---------------------------------------------------------------------
    * Events (delegated so partial swaps keep working)
    * ------------------------------------------------------------------ */
@@ -318,6 +332,46 @@
     if (!target || typeof target.closest !== 'function') return;
     const page = target.closest(PAGE_SELECTOR);
     if (!page) return;
+
+    const sortTrigger = target.closest('[data-sort-trigger]');
+    if (sortTrigger) {
+      event.preventDefault();
+      const control = sortTrigger.closest('[data-sort-control]');
+      const menu = control ? control.querySelector('[data-sort-menu]') : null;
+      if (!menu) return;
+      if (menu.hidden) {
+        menu.hidden = false;
+        sortTrigger.setAttribute('aria-expanded', 'true');
+        const selected = menu.querySelector('[data-sort-option].is-selected')
+          || menu.querySelector('[data-sort-option]');
+        if (selected) selected.focus({ preventScroll: true });
+      } else {
+        closeSortMenu(page, true);
+      }
+      return;
+    }
+
+    const sortOption = target.closest('[data-sort-option]');
+    if (sortOption) {
+      event.preventDefault();
+      const control = sortOption.closest('[data-sort-control]');
+      const select = control ? control.querySelector('[data-sort-select]') : null;
+      if (!control || !select) return;
+      const value = sortOption.getAttribute('data-sort-option') || '';
+      select.value = value;
+      control.querySelectorAll('[data-sort-option]').forEach((option) => {
+        const isSelected = option === sortOption;
+        option.classList.toggle('is-selected', isSelected);
+        option.setAttribute('aria-selected', String(isSelected));
+      });
+      const valueEl = control.querySelector('[data-sort-value]');
+      if (valueEl) valueEl.textContent = (sortOption.textContent || '').trim();
+      closeSortMenu(page, false);
+      const trigger = control.querySelector('[data-sort-trigger]');
+      if (trigger) trigger.focus({ preventScroll: true });
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
 
     const toggle = target.closest('[data-filter-toggle]');
     if (toggle) {
@@ -383,10 +437,47 @@
     }
   });
 
+  document.addEventListener('click', (event) => {
+    const page = getPage();
+    if (!page) return;
+    const target = event.target;
+    if (target && typeof target.closest === 'function' && target.closest('[data-sort-control]')) return;
+    closeSortMenu(page, false);
+  });
+
   document.addEventListener('keydown', (event) => {
+    const target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    if (event.key === 'ArrowDown' && target.closest('[data-sort-trigger]')) {
+      event.preventDefault();
+      target.closest('[data-sort-trigger]').click();
+      return;
+    }
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      const option = target.closest('[data-sort-option]');
+      const menu = option ? option.closest('[data-sort-menu]') : null;
+      if (!menu) return;
+      const options = Array.from(menu.querySelectorAll('[data-sort-option]'));
+      const index = options.indexOf(option);
+      if (index === -1) return;
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : options.length - 1;
+      options[(index + step) % options.length].focus();
+      return;
+    }
+
     if (event.key !== 'Escape') return;
     const page = getPage();
-    if (page && page.classList.contains('is-drawer-open')) setDrawer(page, false, true);
+    if (!page) return;
+    const control = page.querySelector('[data-sort-control]');
+    const menu = control ? control.querySelector('[data-sort-menu]') : null;
+    if (menu && !menu.hidden) {
+      closeSortMenu(page, true);
+      return;
+    }
+    if (page.classList.contains('is-drawer-open')) setDrawer(page, false, true);
   });
 
   function onViewportChange() {

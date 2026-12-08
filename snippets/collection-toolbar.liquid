@@ -29,6 +29,13 @@
 {%- endif -%}
 
 {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+{%- assign active_sort_value = sort_by | default: collection.sort_options.first.value -%}
+{%- assign current_sort_name = collection.sort_options.first.name -%}
+{%- for option in collection.sort_options -%}
+  {%- if option.value == active_sort_value -%}
+    {%- assign current_sort_name = option.name -%}
+  {%- endif -%}
+{%- endfor -%}
 
 <div class="collection-toolbar">
   <div class="collection-toolbar__row">
@@ -90,21 +97,57 @@
         </button>
       {%- endif -%}
 
-      <label class="collection-toolbar__sort" for="CollectionSort-{{ section.id }}">
-        <span class="collection-toolbar__sort-label">Sort:</span>
-        <span class="collection-toolbar__sort-select-wrap">
-          <select id="CollectionSort-{{ section.id }}" data-sort-select>
-            {%- for option in collection.sort_options -%}
-              <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>
-                {{- option.name -}}
-              </option>
-            {%- endfor -%}
-          </select>
+      <div class="collection-toolbar__sort" data-sort-control>
+        <button
+          type="button"
+          class="collection-toolbar__sort-trigger"
+          data-sort-trigger
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="CollectionSortMenu-{{ section.id }}"
+        >
+          <span class="collection-toolbar__sort-label">Sort:</span>
+          <span class="collection-toolbar__sort-value" data-sort-value>{{ current_sort_name }}</span>
           <span class="collection-toolbar__sort-chevron" aria-hidden="true">
             {%- render 'header-icons', icon: 'chevron-down' -%}
           </span>
-        </span>
-      </label>
+        </button>
+
+        <select
+          id="CollectionSort-{{ section.id }}"
+          class="collection-toolbar__sort-native"
+          data-sort-select
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == active_sort_value %} selected{% endif %}>
+              {{- option.name -}}
+            </option>
+          {%- endfor -%}
+        </select>
+
+        <div
+          class="collection-toolbar__sort-menu"
+          id="CollectionSortMenu-{{ section.id }}"
+          role="listbox"
+          aria-label="Sort by"
+          data-sort-menu
+          hidden
+        >
+          {%- for option in collection.sort_options -%}
+            <button
+              type="button"
+              class="collection-toolbar__sort-option{% if option.value == active_sort_value %} is-selected{% endif %}"
+              role="option"
+              aria-selected="{% if option.value == active_sort_value %}true{% else %}false{% endif %}"
+              data-sort-option="{{ option.value }}"
+            >
+              {{- option.name -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
     </div>
   </div>
 </div>
