@@ -8,7 +8,7 @@
 
 main-product include global-vars 设置 CAD 的 curSym；读取 product、variant、promo/custom/proviews metafields 与 shop.metaobjects.size_chart。schema blocks 控制标题、价格、运行时选择、变体、库存、加购、推荐配件、支持信息和 app 区域；可见内容依赖 block 配置而非仅文件存在。
 
-核心静态分支：product-media、product-heating-features、product-promotion-banner、choose-runtime、product-variant、comp-product-item、product-badge、size-chart-modal、product-edit-option。choose-runtime 经 battery_comparison_group 读取 runtime 卡片。尺码和颜色依赖后台 metaobject／metafield，需保持空值与回退逻辑。
+核心静态分支：product-media、product-heating-features、product-promotion-banner、choose-runtime、product-variant、comp-product-item、product-badge、size-chart-component、product-edit-option。choose-runtime 经 battery_comparison_group 读取 runtime 卡片。尺码和颜色依赖后台 metaobject／metafield，需保持空值与回退逻辑。详情页尺码指南统一由 size-chart-component 渲染，入口按钮由 product.js 移入尺码选项 legend，旧的 size-chart-modal 已删除。
 
 ## 变体、加购和库存
 

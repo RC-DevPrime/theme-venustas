@@ -33,17 +33,16 @@
 
   function convertValueToCm(text) {
     const value = text.trim();
-    if (!value || Number.isNaN(parseFloat(value))) return value;
+    if (!value) return value;
 
-    if (value.includes('-')) {
-      return value
-        .split('-')
-        .map((item) => item.trim())
-        .map(inToCm)
-        .join(' - ');
-    }
+    // Only convert plain numbers and simple ranges. Labels such as "S/M",
+    // "30/32" or "5'6\"" must stay untouched instead of losing their suffix.
+    const range = value.match(/^(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)$/);
+    if (range) return inToCm(range[1]) + ' - ' + inToCm(range[2]);
 
-    return inToCm(value);
+    if (/^\d+(?:\.\d+)?$/.test(value)) return inToCm(value);
+
+    return value;
   }
 
   function initUnitToggle(component) {

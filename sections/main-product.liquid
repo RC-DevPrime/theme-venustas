@@ -684,7 +684,7 @@ assign current_variant = product.selected_or_first_available_variant
         </div>
     </div>
 </div>
-{% render 'size-chart-modal', product: product, matched_size_chart: matched_size_chart %}
+{% render 'size-chart-component', product: product, matched_size_chart: matched_size_chart, id: section.id %}
 </section>
 <div id="productEditPopupHTML" style="display:none!important;" data-size-option-indicator="{{product.metafields.custom.size_option_indicator.value }}">
     <div class="popup-container" >
