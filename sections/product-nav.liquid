@@ -1,3 +1,8 @@
+{%- liquid
+    assign selected_variant = product.selected_or_first_available_variant
+    assign nav_product_image = product.featured_image | default: product.images.first
+    assign product_form_id = 'header-nav-product-form'
+-%}
 {% style %}
     nav.header-new.header-hide{
       display:none;
@@ -141,6 +146,144 @@
         padding:10px 0px;
         border-top: 1px solid #3c3c3c;
     }
+
+    /* PRODUCT VARIANT POPUP CONTENT (same as product-nav-new panel) */
+    .product-page-nav-header-section .product-variant-selector.popup-modal .popup-content{
+        display:flex;
+        flex-direction:column;
+        max-height:90vh;
+        max-height:90dvh;
+        overflow:hidden;
+    }
+    .product-page-nav-header-section .product-variant-selector.popup-modal .popup-header{
+        flex:0 0 auto;
+        padding:20px 20px 0;
+    }
+    .product-page-nav-header-section .product-variant-selector.popup-modal .popup-container{
+        flex:1 1 auto;
+        min-height:0;
+        max-height:none;
+        overflow-y:auto;
+        overscroll-behavior-y:contain;
+        padding:0 20px 16px;
+    }
+    .product-page-nav-header-section .product-nav__popup-product{
+        display:flex;
+        gap:12px;
+        margin-bottom:16px;
+    }
+    .product-page-nav-header-section .product-nav__popup-image{
+        width:98px;
+        flex:0 0 98px;
+        align-self:flex-start;
+        aspect-ratio:616 / 800;
+    }
+    .product-page-nav-header-section .product-nav__popup-image img{
+        display:block;
+        width:100%;
+        height:100%;
+        object-fit:contain;
+    }
+    .product-page-nav-header-section .product-nav__popup-copy{
+        display:flex;
+        min-width:0;
+        flex:1;
+        flex-direction:column;
+        gap:4px;
+    }
+    .product-page-nav-header-section .product-nav__popup-title{
+        display:-webkit-box;
+        margin:0;
+        overflow:hidden;
+        color:#1a1a1a;
+        font-size:18px;
+        font-weight:600;
+        line-height:normal;
+        -webkit-box-orient:vertical;
+        -webkit-line-clamp:2;
+    }
+    .product-page-nav-header-section .product-nav__popup-price{
+        display:flex;
+        align-items:center;
+        gap:6px;
+        margin:0;
+        line-height:normal;
+    }
+    .product-page-nav-header-section .product-nav__popup-price-current{
+        color:#b93205;
+        font-size:20px;
+        font-weight:700;
+    }
+    .product-page-nav-header-section .product-nav__popup-price-compare{
+        color:#999;
+        font-size:12px;
+        font-weight:500;
+        text-decoration:line-through;
+    }
+    .product-page-nav-header-section .product-variant-selector .product-nav-new__panel-promotion{
+        display:flex;
+        align-items:center;
+        gap:6px;
+        margin:auto 0 0;
+        font-size:12px;
+        font-weight:600;
+        line-height:normal;
+    }
+    .product-page-nav-header-section .product-variant-selector .product-nav-new__panel-promotion-icon{
+        display:inline-flex;
+        width:14px;
+        height:14px;
+        flex:0 0 14px;
+    }
+    .product-page-nav-header-section .product-variant-selector .product-nav-new__panel-promotion-icon svg{
+        display:block;
+        width:14px;
+        height:14px;
+    }
+    .product-page-nav-header-section .product-nav__purchase-row{
+        display:flex;
+        flex:0 0 auto;
+        align-items:stretch;
+        gap:8px;
+        padding:12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+        border-top:1px solid #ececec;
+        background:#fff;
+    }
+    .product-page-nav-header-section .product-nav__purchase-row .quantity-container{
+        flex:0 0 100px;
+        min-width:0;
+    }
+    .product-page-nav-header-section .product-nav__purchase-row .quantity input{
+        width:auto;
+        min-width:0;
+        flex:1;
+    }
+    .product-page-nav-header-section .product-nav__purchase-row .quantity button{
+        padding:6px 10px;
+    }
+    .product-page-nav-header-section .product-nav__purchase-row .product-form{
+        flex:1;
+        min-width:0;
+        margin:0;
+    }
+    .product-page-nav-header-section .product-nav__purchase-row .main-product-error{
+        margin:0 0 8px;
+        padding:10px 12px;
+        border:1px solid #f3d7ad;
+        border-radius:6px;
+        background:#fff8ed;
+        color:#784b16;
+        font-size:12px;
+        line-height:1.5;
+        text-align:left;
+        overflow-wrap:anywhere;
+    }
+    .product-page-nav-header-section .product-nav__purchase-row .main-product-error p{
+        margin:0;
+        color:inherit;
+        font-size:inherit;
+        line-height:inherit;
+    }
   
     /* FOR MOBILE PHONE */
     @media only screen and (max-width: 768px) {
@@ -234,39 +377,16 @@
             top: unset;
         }
         .product-page-nav-header-section .product-variant-selector.popup-modal .popup-content{
-            margin-bottom: 0;
-            border-radius: 0;
             top: auto;
-            display: flex;
-            flex-direction: column;
-            max-height: 90vh;
-            max-height: 90dvh;
+            margin-bottom: 0;
+            border-radius: 12px 12px 0 0;
         }
         .product-page-nav-header-section .product-variant-selector.popup-modal .popup-header{
-            flex-shrink: 0;
+            padding: 16px 20px 0;
         }
-        .product-page-nav-header-section .product-variant-selector.popup-modal .popup-container{
-            padding-top:15px;
-            min-height: 0;
-            max-height: none;
-            overflow: hidden;
-        }
-        .product-page-nav-header-section .product-variant-selector .product-nav__popup-body{
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-        }
-        .product-page-nav-header-section .product-variant-selector .product-nav__popup-scroll{
-            min-height: 0;
-            overflow-y: auto;
-            overscroll-behavior-y: contain;
-        }
-        .product-page-nav-header-section .product-variant-selector .product-nav__purchase-row{
-            flex-shrink: 0;
-            padding-top: 12px;
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            border-top: 1px solid #ececec;
-            background: #fff;
+        .product-page-nav-header-section .product-nav__purchase-row .btn-atc{
+            min-height: 48px;
+            justify-content: center;
         }
         .product-page-nav-header-section .product-variant-selector.popup-modal .popup-close{
             background:unset;
@@ -627,137 +747,73 @@
 <div class="product-variant-selector popup-modal">
     <div class="popup-overlay">
     </div>
-    <div class="popup-content"> 
+    <div class="popup-content">
         <div class="popup-header">
-            <button class="popup-close" type="button">
+            <button class="popup-close" type="button" aria-label="Close">
                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="23" viewBox="0 0 21 23" fill="none">
                     <path d="M18.3666 2.78979L2.19995 20.0271M2.19995 2.78979L18.3666 20.0271" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
             </button>
         </div>
-        <div class="popup-container d-flex justify-content-center pb-3">
-            <div class="col-lg-11 col-md-11 col-sm-12 product-nav__popup-body">
-                <div class="product-nav__popup-scroll">
-                {% unless product.has_only_default_variant %}
-                    {% render 'nav-product-variant', product: product %}
-                {% endunless %}
-
-                <div class="product-details nav-product-details">
-                    <div class="nav-availability-section">
-                        <div class="heading-content">
-                            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.791 2.253l-.597 3.583A1 1 0 002.18 7h.893a1.5 1.5 0 001.342-.83L5 5l.585 1.17A1.5 1.5 0 006.927 7h1.146a1.5 1.5 0 001.342-.83L10 5l.585 1.17a1.5 1.5 0 001.342.83h1.146a1.5 1.5 0 001.342-.83L15 5l.585 1.17a1.5 1.5 0 001.342.83h.893a1 1 0 00.986-1.164l-.597-3.583A1.5 1.5 0 0016.729 1H3.271a1.5 1.5 0 00-1.48 1.253z" fill="#5C5F62"></path>
-                                <path d="M18 9H2v8.5A1.5 1.5 0 003.5 19H7v-7h6v7h3.5a1.5 1.5 0 001.5-1.5V9z" fill="#5C5F62"></path>
-                            </svg>
-                            <span class="body-lg pp-bold d-lg-block d-md-block d-sm-none">Availability</span>
-                            <span class="body pp-bold d-lg-none d-md-none d-sm-block">Availability</span>
-                        </div>
-                        <div class="nav-inventory-info-app"></div>
+        <div class="popup-container">
+            <div class="product-nav__popup-product">
+                {%- if nav_product_image != blank -%}
+                    <div class="product-nav__popup-image">
+                        {{ nav_product_image | image_url: width: 196 | image_tag: loading: 'lazy', alt: product.title }}
                     </div>
-                </div>
-                
-                </div>
-                <div class="product-nav__purchase-row d-flex gap-lg-3 gap-md-3 gap-sm-2 mt-lg-5 mt-md-5 mt-sm-3">
-                    <div class="quantity-container flex-1">
-                        <quantity-input class="quantity">
-                            <!-- Minus button with accessible label -->
-                            <button type="button" 
-                                    name="minus" 
-                                    class="less_qty" 
-                                    aria-label="Decrease quantity">
-                                -
-                            </button>
-
-                            <!-- Quantity input with label for accessibility -->
-                            <label for="nav-Quantity-nav-{{ product.id }}" class="sr-only">Quantity</label>
-                            <input class="qty quantity__input nav-quantity__input"
-                                type="number"
-                                name="quantity"
-                                id="nav-Quantity-nav-{{ product.id }}"
-                                min="1"
-                                value="1"
-                                readonly
-                                aria-live="polite"
-                            >
-
-                            <!-- Plus button with accessible label -->
-                            <button type="button" 
-                                    name="plus" 
-                                    class="add_qty" 
-                                    aria-label="Increase quantity">
-                                +
-                            </button>
-                        </quantity-input>
+                {%- endif -%}
+                <div class="product-nav__popup-copy">
+                    <h2 class="product-nav__popup-title">{{ product.title | escape }}</h2>
+                    <div class="product-nav__popup-price">
+                        <span class="product-nav__popup-price-current">{{ selected_variant.price | money | prepend: curSym }}</span>
+                        {%- if selected_variant.compare_at_price > selected_variant.price -%}
+                            <span class="product-nav__popup-price-compare">{{ selected_variant.compare_at_price | money | prepend: curSym }}</span>
+                        {%- endif -%}
                     </div>
- 
-                    <div class="product-form">
-                        {% form 'product', product, id: 'header-nav-product-form', class: 'product-atc-form form h-100', novalidate: 'novalidate', data-type: 'add-to-cart-form', action: 'javascript:void(0)' %}
-                            <input type="hidden" name="id" id="main-product-id-nav" value="{{ product.selected_or_first_available_variant.id }}">
-                            <div class="form-btn h-100">
-                                <button type='submit' name="add" class="btn-atc btn-hover btn-main h-100" {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>
-                                    <span class="body-lg pp-semibold f-white">
-                                            Add To Cart
-                                    </span>
-                                </button>
-                            </div>
-                        {% endform %}
-                    </div>
+                    {%- render 'product-nav-promotion', product: product -%}
                 </div>
             </div>
-
+            {% unless product.has_only_default_variant %}
+                {% render 'nav-product-variant', product: product, product_form_id: product_form_id %}
+            {% endunless %}
         </div>
-
+        <div class="product-nav__purchase-row">
+            <div class="quantity-container">
+                <quantity-input class="quantity">
+                    <button type="button" name="minus" class="less_qty" aria-label="Decrease quantity">-</button>
+                    <label for="nav-Quantity-nav-{{ product.id }}" class="sr-only">Quantity</label>
+                    <input class="qty quantity__input nav-quantity__input"
+                        type="number"
+                        name="quantity"
+                        id="nav-Quantity-nav-{{ product.id }}"
+                        min="1"
+                        value="1"
+                        aria-live="polite"
+                    >
+                    <button type="button" name="plus" class="add_qty" aria-label="Increase quantity">+</button>
+                </quantity-input>
+            </div>
+            <div class="product-form">
+                <div class="main-product-error" role="alert" style="display:none"><p></p></div>
+                {% form 'product', product, id: 'header-nav-product-form', class: 'product-atc-form form h-100', novalidate: 'novalidate', data-type: 'add-to-cart-form', action: 'javascript:void(0)' %}
+                    <input type="hidden" name="id" id="main-product-id-nav" value="{{ selected_variant.id }}">
+                    <div class="form-btn h-100">
+                        <button type='submit' name="add" class="btn-atc btn-hover btn-main h-100" {% unless selected_variant.available %}disabled{% endunless %}>
+                            <span class="body-lg pp-semibold f-white">
+                                Add To Cart
+                            </span>
+                        </button>
+                    </div>
+                {% endform %}
+            </div>
+        </div>
     </div>
-
 </div>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        var navSection = document.querySelector('.product-page-nav-header-section');
-        if (!navSection || navSection.dataset.navInventorySyncReady === 'true') return;
-
-        navSection.dataset.navInventorySyncReady = 'true';
-
-        function getInventorySource() {
-            return document.querySelector('.product .availability-section .iia-container')
-                || document.querySelector('.product #inventory-info-app .iia-container')
-                || document.querySelector('#inventory-info-app .iia-container');
-        }
-
-        function syncNavInventoryMarkup() {
-            var target = navSection.querySelector('.nav-inventory-info-app');
-            var source = getInventorySource();
-
-            if (!target) return;
-            if (target.querySelector('.iia-list-item, .iia-details-container, .iia-list')) return;
-
-            if (!source) {
-                return;
-            }
-
-            var nextMarkup = source.outerHTML;
-            if (target.innerHTML === nextMarkup) {
-                return;
-            }
-
-            target.innerHTML = nextMarkup;
-
-            var mirrored = target.querySelector('.iia-container');
-            if (mirrored) {
-                mirrored.style.display = 'block';
-            }
-        }
-
-        syncNavInventoryMarkup();
-        window.setTimeout(syncNavInventoryMarkup, 300);
-        window.setTimeout(syncNavInventoryMarkup, 1000);
-
-        navSection.addEventListener('click', function (event) {
-            if (event.target.closest('.nav-header-buy-now')) {
-                window.setTimeout(syncNavInventoryMarkup, 0);
-            }
-        });
-    });
-</script>
+{%- comment -%}
+    Hidden inventory mirror: product.js (venustasRegionalInventoryGate) keeps using it to gate the
+    nav add-to-cart by shipping region. The stock text itself is no longer shown in the popup.
+{%- endcomment -%}
+<div class="nav-inventory-info-app" hidden></div>
 {% schema %}
     {
         "class": "product-page-nav-header-section",
@@ -782,7 +838,7 @@
                 "id": "title_color",
                 "label": "Title Color",
                 "default":"#fff"
-            },
+            }
         ],
         "blocks": [
             {
