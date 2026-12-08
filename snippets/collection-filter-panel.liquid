@@ -6,7 +6,7 @@
   @param {section} section - Current section (stable IDs).
 {%- endcomment -%}
 {%- assign filter_order = 'Size,Warmth,Color,Deals,Price,Style,Features' | split: ',' -%}
-{%- assign hidden_filter_labels = '|runtime|heating zone|heating zones|' -%}
+{%- assign hidden_filter_labels = '|runtime|heating zone|heating zones|gender|' -%}
 
 <aside
   id="CollectionFilters-{{ section.id }}"
@@ -18,7 +18,7 @@
   <div class="collection-filter-panel__inner">
     <div class="collection-filter-panel__head">
       <button type="button" class="collection-filter-panel__close" data-filter-close aria-label="Close filters">
-        {%- render 'header-icons', icon: 'drawer-close' -%}
+        {%- render 'header-icons', icon: 'close' -%}
       </button>
     </div>
 

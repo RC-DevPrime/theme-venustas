@@ -17,7 +17,8 @@
   {%- assign price_max_units = filter.max_value.value | money_without_currency | replace: ',', '' | plus: 0 -%}
 {%- endif -%}
 
-{%- assign price_buckets = '0:50,50:100,100:150,150:200,200:' | split: ',' -%}
+{%- assign price_min_for_match = price_min_units | default: 0 -%}
+{%- assign price_buckets = '0:100,100:150,150:200,200:' | split: ',' -%}
 {%- assign price_input_id_prefix = 'PriceBucket-' | append: filter.param_name | handleize -%}
 
 <div class="collection-price-filter" data-price-filter>
@@ -53,7 +54,7 @@
       {%- endif -%}
 
       {%- assign bucket_active = false -%}
-      {%- if price_min_units != blank and price_min_units == bucket_min -%}
+      {%- if price_min_for_match == bucket_min -%}
         {%- if bucket_max_raw == blank -%}
           {%- if price_max_units == blank -%}
             {%- assign bucket_active = true -%}
@@ -83,11 +84,15 @@
             <span class="collection-price-filter__text">
               {%- assign bucket_min_money = bucket_min | times: 100 | money_without_trailing_zeros -%}
               {%- if bucket_max_raw == blank -%}
-                {{ bucket_min_money }}+
+                {{ bucket_min_money }} &amp; up
               {%- else -%}
                 {%- assign bucket_max = bucket_max_raw | plus: 0 -%}
                 {%- assign bucket_max_money = bucket_max | times: 100 | money_without_trailing_zeros -%}
-                {{ bucket_min_money }} - {{ bucket_max_money }}
+                {%- if bucket_min == 0 -%}
+                  Under {{ bucket_max_money }}
+                {%- else -%}
+                  {{ bucket_min_money }} – {{ bucket_max_money }}
+                {%- endif -%}
               {%- endif -%}
             </span>
           </label>
