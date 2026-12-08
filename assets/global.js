@@ -733,6 +733,45 @@ class SlideshowComponent extends SliderComponent {
 
 customElements.define('slideshow-component', SlideshowComponent);
 
+function getPriceFormatter() {
+    if (window.__productPriceFormatter) return window.__productPriceFormatter;
+
+    let config = {};
+    const node = document.querySelector('[data-product-price-format]');
+
+    if (node) {
+        try {
+            config = JSON.parse(node.textContent) || {};
+        } catch (error) {
+            console.warn('Unable to read the product price format.', error);
+        }
+    }
+
+    window.__productPriceFormatter = new Intl.NumberFormat(config.locale || 'en', {
+        style: 'currency',
+        currency: config.currency || 'USD'
+    });
+
+    return window.__productPriceFormatter;
+}
+
+function formatPrice(cents) {
+    return getPriceFormatter().format((Number(cents) || 0) / 100);
+}
+
+function setPriceText(element, text) {
+    const spans = element.querySelectorAll(':scope > span');
+
+    if (spans.length) {
+        spans.forEach((span) => {
+            span.textContent = text;
+        });
+        return;
+    }
+
+    element.textContent = text;
+}
+
 class VariantSelects extends HTMLElement {
     constructor() {
         super();
@@ -757,7 +796,7 @@ class VariantSelects extends HTMLElement {
             this.updateMedia();
             this.updateURL();
             this.updateVariantInput();
-            this.renderProductInfo();
+            this.updateVariantPrice();
             this.updateShareUrl();
         }
 
@@ -896,81 +935,47 @@ class VariantSelects extends HTMLElement {
         if (productForm) productForm.handleErrorMessage();
     }
 
-    renderProductInfo() {
-        fetch(`${this.dataset.url}?variant=${this.currentVariant.id}`)
-            .then((response) => response.text())
-            .then((responseText) => {
-                const html = new DOMParser().parseFromString(responseText, 'text/html')
+    updateVariantPrice() {
+        const variant = this.currentVariant;
+        if (!variant) return;
 
-                const destination = document.getElementById(`price`);
-                const source = html.getElementById(`price`);
+        const compareCents = typeof variant.compare_at_price === 'number' ? variant.compare_at_price : 0;
+        const hasComparePrice = compareCents > variant.price;
+        const priceText = formatPrice(variant.price);
 
-                if (source && destination) destination.innerHTML = source.innerHTML;
+        document.querySelectorAll('.product .product-price .price-item--regular').forEach((element) => {
+            setPriceText(element, priceText);
+        });
 
-                // Updating Main Price
-                const priceDestination = document.querySelector('.price-item--regular');
-                const priceSource = html.querySelector('.price-item--regular');
+        document.querySelectorAll('.product .product-price .price-item--sale, .main-nav-header-section .product-compare-price').forEach((element) => {
+            setPriceText(element, formatPrice(compareCents));
+            element.hidden = !hasComparePrice;
+        });
 
-                if (priceDestination && priceSource) priceDestination.innerHTML = priceSource.innerHTML
+        document.querySelectorAll('.main-nav-header-section .price-regular').forEach((element) => {
+            setPriceText(element, priceText);
+        });
 
-                //Updating Compare Price
-                const comparePriceDestination = document.querySelector('.price-item--sale');
-                const comparePriceSource = html.querySelector('.price-item--sale');
-              
-                // Discount tag
-                const discountTagDestination = document.querySelector('.discount-tag');
-                const discountTagSource = html.querySelector('.discount-tag');
-    
-                if (discountTagDestination && discountTagSource) {
-                    discountTagDestination.innerHTML = discountTagSource.innerHTML;
-                    discountTagDestination.classList.remove('hidden'); // Assuming it may be hidden by default
-                } else if (discountTagDestination && !discountTagSource) {
-                    discountTagDestination.remove(); // Remove if not applicable to current variant
-                }
+        const promotion = document.querySelector('.product-main-promotion [data-nav-promotion]');
+        if (!promotion) return;
 
-                // NAV HEADER PRICE
-                const navHeaderOriginalPrices = document.querySelectorAll('.main-nav-header-section .price-regular');
-                const navHeaderComparePrices = document.querySelectorAll('.main-nav-header-section .product-compare-price');
-                
-                const navHeaderOriginalPriceSources = html.querySelectorAll('.main-nav-header-section .price-regular');
-                const navHeaderComparePriceSources = html.querySelectorAll('.main-nav-header-section .product-compare-price');
-                
-                // Update all price-regular elements
-                navHeaderOriginalPrices.forEach((el, index) => {
-                  if (navHeaderOriginalPriceSources[index]) {
-                    el.innerHTML = navHeaderOriginalPriceSources[index].innerHTML;
-                  }
-                });
-                
-                // Update all product-compare-price elements
-                navHeaderComparePrices.forEach((el, index) => {
-                  if (navHeaderComparePriceSources[index]) {
-                    el.innerHTML = navHeaderComparePriceSources[index].innerHTML;
-                  }
-                });
-              
-                // Update cart promotion price and member points for the selected variant
-                const productSection = this.closest('.shopify-section');
-                const sourceSection = productSection ? html.getElementById(productSection.id) || html : html;
-                const promotionDestination = productSection ? productSection.querySelector('.product-main-promotion') : null;
-                const promotionSource = sourceSection.querySelector('.product-main-promotion');
-                if (promotionDestination && promotionSource) {
-                    promotionDestination.outerHTML = promotionSource.outerHTML;
-                } else if (promotionDestination && !promotionSource) {
-                    promotionDestination.remove();
-                }
+        const discountType = promotion.getAttribute('data-promotion-type');
+        const discountValue = Number(promotion.getAttribute('data-promotion-value'));
 
-                if (productSection) {
-                    productSection.dispatchEvent(new CustomEvent('product:promotion-updated'));
-                }
+        if (!discountType || !(discountValue > 0) || (discountType === 'percent' && discountValue >= 100)) return;
 
-                if (comparePriceDestination && comparePriceSource) comparePriceDestination.innerHTML = comparePriceSource.innerHTML
+        // Member points follow data-promotion-price-cents after product:promotion-updated.
+        const discountedCents = discountType === 'percent'
+            ? Math.floor((variant.price * (100 - discountValue)) / 100)
+            : Math.max(0, variant.price - discountValue);
 
-                const price = document.getElementById(`price`);
+        promotion.setAttribute('data-promotion-price-cents', discountedCents);
 
-                if (price) price.classList.remove('visibility-hidden');
-                this.toggleAddButton(!this.currentVariant.available, 'Out Of Stock');
-            });
+        const discountPriceNode = promotion.querySelector('[data-nav-promotion-discount-price]');
+        if (discountPriceNode) discountPriceNode.textContent = '· ' + formatPrice(discountedCents);
+
+        const section = this.closest('.shopify-section');
+        if (section) section.dispatchEvent(new CustomEvent('product:promotion-updated'));
     }
 
     toggleAddButton(disable = true, text, modifyClass = true) {

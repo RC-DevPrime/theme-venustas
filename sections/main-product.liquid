@@ -25,6 +25,7 @@ assign current_variant = product.selected_or_first_available_variant
     {%- assign promotion_uid = section.id | append: '-main-price-' | append: product.id -%}
     {%- render 'product-card-promotion', product: product, price: current_variant.price, show_from: false, uid: promotion_uid -%}
 {%- endcapture -%}
+<script type="application/json" data-product-price-format>{"locale":{{ request.locale.iso_code | json }},"currency":{{ cart.currency.iso_code | default: shop.currency | json }}}</script>
 
 <section class="product default aos-section-animate">
     <div class="container section-content">
@@ -115,11 +116,9 @@ assign current_variant = product.selected_or_first_available_variant
                                         <span class="price-regular price-item--regular">
                                             {{ product.selected_or_first_available_variant.price | money | prepend: curSym }}
                                         </span>
-                                        {% if product.selected_or_first_available_variant.price != product.selected_or_first_available_variant.compare_at_price %}
-                                            <span class="product-compare-price price-item--sale">
-                                                {{ product.selected_or_first_available_variant.compare_at_price | money | prepend: curSym }}
-                                            </span>
-                                        {% endif %}
+                                        <span class="product-compare-price price-item--sale"{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>
+                                            {{ current_variant.compare_at_price | money | prepend: curSym }}
+                                        </span>
                                         
                                         
                                     </div>

@@ -1,5 +1,9 @@
 # Shopify Theme 重构知识库
 
+2026-12-08：[商品页 Extra 促销行改为渐变胶囊](logs/product-detail/2026-12-08-product-promo-pill.md)：仅对有折扣价的促销行加 999px 圆角、`#531602→#EB410D` 渐变、13px/700 白字与 14×14 图标；Free／Get 保持原文本样式。
+
+2026-12-08：[商品页变体价格改为本地即时计算](logs/product-detail/2026-12-08-product-price-local-update.md)：删除 `renderProductInfo()` 的整页 fetch，改用 `product.variants` + `Intl` 本地更新主价格、划线价与吸顶导航价格，Extra 折扣价重算后由 `data-promotion-price-cents` 驱动会员积分。
+
 2026-12-03：[Weekly Deals 产品展示数量](logs/2026-12-03-xmas-weekly-deals-product-limit.md)：新增 1–24 件后台配置，默认／空值回退 4 件；商品与分页共用数量上限，JS 沿用实际卡片计数。
 
 2026-12-02：[促销行开头词→样式统一映射](logs/collection/2026-12-02-product-promotion-prefix-style-map.md)：`product-nav-promotion` 改为“首个单词 → 两种样式”的一张 `case` 表（Extra=橙+折后价，Free/Get/Item=绿+礼物图标），删掉写成 `elseif` 的非法分支；新增开头词只需移动 `when` 中的词。
