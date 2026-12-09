@@ -243,6 +243,9 @@ $(document).off('submit.productAtc').on('submit.productAtc', '.product-atc-form.
     const $btn = form.find('.btn-atc');
     const $btnText = $btn.find('span');
     const $overlay = $btn.find('.atc-overlay');
+    const useNavBusyLabel = form.attr('id') === 'header-nav-product-form';
+    const $navIdleLabel = $btn.children('[data-nav-idle-label]');
+    const $navBusyLabel = $btn.children('[data-nav-busy-label]');
     const $errorBox = isNavForm
         ? form.closest('.product-variant-selector').find('.main-product-error').first()
         : form.closest('.main-product-form').find('.main-product-error').first();
@@ -253,8 +256,14 @@ $(document).off('submit.productAtc').on('submit.productAtc', '.product-atc-form.
         $errorBox.stop(true, true).hide();
     }
 
-    $btnText.css('visibility', 'hidden');
-    if ($overlay.length) {
+    if (useNavBusyLabel) {
+        $navIdleLabel.prop('hidden', true);
+        $navBusyLabel.prop('hidden', false);
+        $btn.attr('aria-busy', 'true');
+    } else {
+        $btnText.css('visibility', 'hidden');
+    }
+    if ($overlay.length && !useNavBusyLabel) {
         $overlay.css('display', 'flex');
     }
 
@@ -294,6 +303,7 @@ $(document).off('submit.productAtc').on('submit.productAtc', '.product-atc-form.
         }
     } catch (err) {
         handleProductAtcError(err);
+        if (useNavBusyLabel) finalizeProductAtc();
         return false;
     }
 
@@ -309,6 +319,11 @@ $(document).off('submit.productAtc').on('submit.productAtc', '.product-atc-form.
     console.log('FINAL PAYLOAD:', payload);
 
     function finalizeProductAtc() {
+        if (useNavBusyLabel) {
+            $navIdleLabel.prop('hidden', false);
+            $navBusyLabel.prop('hidden', true);
+            $btn.removeAttr('aria-busy');
+        }
         if ($overlay.length) {
             $overlay.css('display', 'none');
         }

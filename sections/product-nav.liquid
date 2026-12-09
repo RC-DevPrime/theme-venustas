@@ -142,6 +142,32 @@
         border-top: 1px solid #3c3c3c;
     }
   
+    #shopify-section-{{ section.id }} #header-nav-product-form .btn-atc > [hidden] {
+        display: none;
+    }
+    @keyframes product-nav-atc-spin {
+        to { transform: rotate(360deg); }
+    }
+    #shopify-section-{{ section.id }} .btn.buy-now:hover,
+    #shopify-section-{{ section.id }} #header-nav-product-form .btn-atc:hover,
+    #shopify-section-{{ section.id }} #header-nav-product-form .btn-atc[aria-busy="true"] {
+        background: #B93205;
+    }
+    #shopify-section-{{ section.id }} #header-nav-product-form .btn-atc[aria-busy="true"] {
+        pointer-events: none;
+    }
+    #shopify-section-{{ section.id }} #header-nav-product-form .btn-atc[aria-busy="true"] > [data-nav-busy-label]::before {
+        content: "";
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 8px;
+        vertical-align: -1px;
+        border: 2px solid rgba(255, 255, 255, .45);
+        border-top-color: currentColor;
+        border-radius: 50%;
+        animation: product-nav-atc-spin .7s linear infinite;
+    }
     /* FOR MOBILE PHONE */
     @media only screen and (max-width: 768px) {
         .product-page-nav-header-section .link-nav{
@@ -276,6 +302,11 @@
         }
     }
     
+    @media (prefers-reduced-motion: reduce) {
+        #shopify-section-{{ section.id }} #header-nav-product-form .btn-atc[aria-busy="true"] > [data-nav-busy-label]::before {
+            animation: none;
+        }
+    }
     /* ipad Air */
     @media only screen 
       and (min-device-width : 768px) 
@@ -693,9 +724,10 @@
                             <input type="hidden" name="id" id="main-product-id-nav" value="{{ product.selected_or_first_available_variant.id }}">
                             <div class="form-btn h-100">
                                 <button type='submit' name="add" class="btn-atc btn-hover btn-main h-100" {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>
-                                    <span class="body-lg pp-semibold f-white">
+                                    <span class="body-lg pp-semibold f-white" data-nav-idle-label>
                                             Add To Cart
                                     </span>
+                                    <strong class="body-lg pp-semibold f-white" data-nav-busy-label hidden>Adding…</strong>
                                 </button>
                             </div>
                         {% endform %}
@@ -780,7 +812,7 @@
                 "id": "title_color",
                 "label": "Title Color",
                 "default":"#fff"
-            },
+            }
         ],
         "blocks": [
             {
