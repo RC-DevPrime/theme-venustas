@@ -239,6 +239,11 @@
    * ------------------------------------------------------------------ */
 
   function setDesktopPanel(page, open) {
+    const panel = page.querySelector('[data-collection-filters]');
+    if (open && panel) {
+      const groupIds = Array.from(panel.querySelectorAll('.accordion-collapse'), (group) => group.id);
+      syncOpenGroups(panel, groupIds);
+    }
     page.classList.toggle('is-filter-open', open);
     updatePanelOffset(page);
     const toggle = page.querySelector('[data-filter-toggle]');
