@@ -661,6 +661,51 @@
   }
 }
 
+/* Desktop toolbar and left filter panel -------------------------------------- */
+@media only screen and (min-width: 900px) {
+  .collection-page .collection-toolbar__row {
+    align-items: center;
+  }
+
+  .collection-page .collection-toolbar__controls {
+    order: -1;
+    margin-left: 0;
+  }
+
+  .collection-page .collection-tabs {
+    margin-left: auto;
+  }
+
+  .collection-page .collection-toolbar__filter {
+    background: #fff;
+    color: #141414;
+  }
+
+  .collection-page .collection-toolbar__filter[aria-expanded="true"] {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  .collection-page .collection-toolbar__sort-menu {
+    right: auto;
+    left: 0;
+  }
+
+  .collection-page.is-filter-open .collection-page__body {
+    grid-template-columns: var(--collection-panel-width) minmax(0, 1fr);
+  }
+
+  .collection-page.is-filter-open .collection-filter-panel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .collection-page.is-filter-open .collection-page__products {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
 /* Mobile bottom sheet --------------------------------------------------------- */
 @media only screen and (max-width: 899px) {
   .collection-toolbar__row {
