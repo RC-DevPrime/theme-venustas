@@ -772,6 +772,32 @@ function setPriceText(element, text) {
     element.textContent = text;
 }
 
+function syncNavPopupProduct(variant) {
+    if (!variant) return;
+
+    document.querySelectorAll('.nav-popup-product').forEach((summary) => {
+        const price = summary.querySelector('[data-nav-popup-price]');
+        const compare = summary.querySelector('[data-nav-popup-compare-price]');
+        if (price) setPriceText(price, formatPrice(variant.price));
+        if (compare) {
+            setPriceText(compare, formatPrice(variant.compare_at_price));
+            compare.hidden = !(variant.compare_at_price > variant.price);
+        }
+
+        const image = summary.querySelector('.nav-popup-product__image img');
+        if (!image) return;
+        const mediaImage = variant.featured_media?.preview_image;
+        const variantImage = variant.featured_image;
+        const src = mediaImage?.src || variantImage?.src || (typeof variantImage === 'string' ? variantImage : '') || summary.dataset.defaultImage;
+        if (!src) return;
+        const url = new URL(src, window.location.href);
+        url.searchParams.set('width', '196');
+        image.removeAttribute('srcset');
+        image.src = url.href;
+        image.alt = mediaImage?.alt || variant.featured_media?.alt || variantImage?.alt || summary.dataset.defaultAlt || '';
+    });
+}
+
 class VariantSelects extends HTMLElement {
     constructor() {
         super();
@@ -939,6 +965,8 @@ class VariantSelects extends HTMLElement {
         const variant = this.currentVariant;
         if (!variant) return;
 
+        syncNavPopupProduct(variant);
+
         const compareCents = typeof variant.compare_at_price === 'number' ? variant.compare_at_price : 0;
         const hasComparePrice = compareCents > variant.price;
         const priceText = formatPrice(variant.price);
@@ -956,26 +984,27 @@ class VariantSelects extends HTMLElement {
             setPriceText(element, priceText);
         });
 
-        const promotion = document.querySelector('.product-main-promotion [data-nav-promotion]');
-        if (!promotion) return;
-
-        const discountType = promotion.getAttribute('data-promotion-type');
-        const discountValue = Number(promotion.getAttribute('data-promotion-value'));
-
-        if (!discountType || !(discountValue > 0) || (discountType === 'percent' && discountValue >= 100)) return;
-
         // Member points follow data-promotion-price-cents after product:promotion-updated.
-        const discountedCents = discountType === 'percent'
-            ? Math.floor((variant.price * (100 - discountValue)) / 100)
-            : Math.max(0, variant.price - discountValue);
-
-        promotion.setAttribute('data-promotion-price-cents', discountedCents);
-
-        const discountPriceNode = promotion.querySelector('[data-nav-promotion-discount-price]');
-        if (discountPriceNode) discountPriceNode.textContent = '· ' + formatPrice(discountedCents);
-
+        const promotions = document.querySelectorAll('.product-main-promotion [data-nav-promotion], .nav-popup-product [data-nav-promotion]');
         const section = this.closest('.shopify-section');
-        if (section) section.dispatchEvent(new CustomEvent('product:promotion-updated'));
+
+        promotions.forEach((promotion) => {
+            const discountType = promotion.getAttribute('data-promotion-type');
+            const discountValue = Number(promotion.getAttribute('data-promotion-value'));
+
+            if (!discountType || !(discountValue > 0) || (discountType === 'percent' && discountValue >= 100)) return;
+
+            const discountedCents = discountType === 'percent'
+                ? Math.floor((variant.price * (100 - discountValue)) / 100)
+                : Math.max(0, variant.price - discountValue);
+
+            promotion.setAttribute('data-promotion-price-cents', discountedCents);
+
+            const discountPriceNode = promotion.querySelector('[data-nav-promotion-discount-price]');
+            if (discountPriceNode) discountPriceNode.textContent = '· ' + formatPrice(discountedCents);
+
+            if (section) section.dispatchEvent(new CustomEvent('product:promotion-updated'));
+        });
     }
 
     toggleAddButton(disable = true, text, modifyClass = true) {

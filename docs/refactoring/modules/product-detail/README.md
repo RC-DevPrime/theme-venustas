@@ -1,5 +1,7 @@
 # Product Detail 技术档案
 
+2026-12-09：[product-nav 弹窗尺码与价格](../../logs/2026-12-09.md)：旧导航无货尺码禁止选择，主区同步后重算；桌面／移动共用主图、标题、当前变体现价／划线价、特性与促销摘要，`global.js` 的 `syncNavPopupProduct` 从主区及旧导航入口同步价格／变体图片；两端共用内部滚动与底部固定购买区。
+
 2026-12-09：[旧导航加购 15 秒超时](../../logs/product-detail/2026-12-09-product-nav-atc-timeout.md)：仅有独立 busy 文案的旧导航启用超时，包含响应体读取；超时恢复按钮并提示先检查购物车再重试，默认共享调用不新增超时。
 
 2026-12-09：[旧导航全屏宽加购反馈及 Adding 修正](../../logs/product-detail/2026-12-09-product-nav-atc-all-widths.md)：桌面／移动按钮保留红色，独立 strong 输出 Adding…／转圈以避开变体逻辑对所有 span 的重写；请求结束恢复最新库存文案。首批移动端记录见日志内更正链接。

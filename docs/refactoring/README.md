@@ -1,5 +1,7 @@
 # Shopify Theme 重构知识库
 
+2026-12-09：[旧商品导航移动弹窗补充主图／标题／特性／营销行](logs/product-detail/2026-12-09-product-nav-popup-mobile-product.md)：`product-nav` 规格弹窗在 ≤768px 顶部新增 98px 主图、标题、`product-popup-features` 与促销行；桌面弹窗与底栏不变，弹窗促销金额随变体价格本地重算。
+
 2026-12-08：[商品页 Extra 促销行改为渐变胶囊](logs/product-detail/2026-12-08-product-promo-pill.md)：仅对有折扣价的促销行加 999px 圆角、`#531602→#EB410D` 渐变、13px/700 白字与 14×14 图标；Free／Get 保持原文本样式。
 
 2026-12-08：[商品页变体价格改为本地即时计算](logs/product-detail/2026-12-08-product-price-local-update.md)：删除 `renderProductInfo()` 的整页 fetch，改用 `product.variants` + `Intl` 本地更新主价格、划线价与吸顶导航价格，Extra 折扣价重算后由 `data-promotion-price-cents` 驱动会员积分。

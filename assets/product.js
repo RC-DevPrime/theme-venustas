@@ -1333,6 +1333,7 @@ $(document).ready(function() {
         });
 
         $('.nav-variants-selector').on('click', function() {
+            if ($(this).hasClass('disabled')) return;
             let id = $(this).data('id');
 
             $(this).addClass('selected').siblings().removeClass('selected');
@@ -2700,9 +2701,16 @@ $(document).ready(function () {
       $('<input>', { type: 'hidden', name: 'quantity', value: 1 }).appendTo($form);
     }
     const $hiddenQuantity = $form.find('input[name="quantity"]');
+    let previousNavQuantity = $quantityInput.val();
+    let previousNavVariantId = null;
 
     $quantityInput.on('input change', function () {
-      $hiddenQuantity.val($(this).val());
+      const quantity = $(this).val();
+      if (!navRoot && quantity !== previousNavQuantity) {
+        $container.find('.main-product-error').stop(true, true).hide();
+      }
+      previousNavQuantity = quantity;
+      $hiddenQuantity.val(quantity);
     });
 
     $form.on('submit', function () {
@@ -2880,7 +2888,10 @@ $(document).ready(function () {
         $idInput.val(mainSelectedVariant ? mainSelectedVariant.id : '');
       }
 
-      if (!navRoot) updateAddToCart(mainSelectedVariant);
+      if (!navRoot) {
+        updateDisabledStates(getSelectedOptions());
+        updateAddToCart(mainSelectedVariant);
+      }
 
       if (
         window.venustasRegionalInventoryGate &&
@@ -2946,6 +2957,13 @@ $(document).ready(function () {
     }
 
     function updateAddToCart(currentVariant) {
+      previousNavQuantity = $quantityInput.val();
+      const variantId = currentVariant ? String(currentVariant.id) : '';
+      if (!navRoot && previousNavVariantId !== null && variantId !== previousNavVariantId) {
+        $container.find('.main-product-error').stop(true, true).hide();
+      }
+      previousNavVariantId = variantId;
+      if (!navRoot && typeof syncNavPopupProduct === 'function') syncNavPopupProduct(currentVariant);
       const $idInput = $form.find('#main-product-id, input[name="id"]').first();
       const $addBtn = $form.find('[name="add"]').first();
       if (!$addBtn.length) return;
@@ -3018,14 +3036,14 @@ $(document).ready(function () {
           const exists = variants.some(v => matchesOtherSelected(v));
           const available = variants.some(v => v.available && matchesOtherSelected(v));
 
-          // Disable ONLY if it doesn't exist at all
-          $radio.prop('disabled', !exists).toggleClass('disabled', !exists);
+          const disabled = !exists || (!navRoot && $fieldset.hasClass('variant-size') && !available);
+          $radio.prop('disabled', disabled).toggleClass('disabled', disabled);
 
           const id = $radio.attr('id');
           const $swatch = $fieldset.find(`.nav-variants-selector[data-id="${id}"]`);
 
           $swatch
-            .toggleClass('disabled', !exists)
+            .toggleClass('disabled', disabled)
             .toggleClass('soldout', exists && !available);
         });
       });
@@ -3069,7 +3087,7 @@ $(document).ready(function () {
       }
     }
 
-    // Swatch click (allow soldout; block only truly disabled)
+    // Unavailable legacy-nav sizes are disabled; color choices remain navigable.
     $variantsWrapper.on('click', '.nav-variants-selector:not(.disabled)', function () {
       const inputId = $(this).data('id');
       const $input = $variantsWrapper.find('#' + inputId);
