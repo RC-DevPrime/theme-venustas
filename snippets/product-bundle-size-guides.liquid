@@ -1,18 +1,22 @@
 {%- assign assets_loaded = false -%}
 {%- comment -%}
-  bundle 产品的尺码表匹配：
-  1. 先取选项标题逗号后的型号（"Men's Heated Hunting Jacket, M45 Max" → "M45 Max"）与尺码表 target_products 的 Product 标题对比，标题包含该型号即命中；
-  2. 型号未命中时回退到子商品标题（选项标题逗号前的部分）再对比一次；
+  bundle 产品的尺码表匹配（选项名不要求带 "(Size)" 后缀，如 "M2118 Max"）：
+  1. 先取选项名逗号后的型号（"Men's Heated Hunting Jacket, M45 Max" → "M45 Max"）与尺码表 target_products 的 Product 标题对比，标题包含该型号即命中；
+  2. 型号未命中时回退到子商品标题（选项名逗号前的部分）再对比一次；
   3. 两次都未命中则不渲染。命中第一个尺码表即使用，对比前忽略大小写、撇号和标点。
 {%- endcomment -%}
 {%- paginate shop.metaobjects.size_chart.values by 250 -%}
   {%- for option in product.options_with_values -%}
     {%- assign option_name = option.name | strip -%}
     {%- assign option_suffix = option_name | downcase | slice: -6, 6 -%}
+    {%- assign option_label = option_name -%}
     {%- if option_suffix == '(size)' -%}
+      {%- assign title_length = option_name.size | minus: 6 -%}
+      {%- assign option_label = option_name | slice: 0, title_length | strip -%}
+    {%- endif -%}
+    {%- if option_label != blank and option_label != 'Color' -%}
       {%- liquid
-        assign title_length = option_name.size | minus: 6
-        assign child_label = option_name | slice: 0, title_length | strip
+        assign child_label = option_label
 
         assign base_label = child_label
         if child_label contains ','
