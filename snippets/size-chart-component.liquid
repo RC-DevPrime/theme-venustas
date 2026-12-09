@@ -19,10 +19,12 @@
 -%}
 
 {%- if chart != blank -%}
-  {{ 'size-chart-component.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'size-chart-component.js' | asset_url }}" defer="defer"></script>
+  {%- unless skip_assets -%}
+    {{ 'size-chart-component.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'size-chart-component.js' | asset_url }}" defer="defer"></script>
+  {%- endunless -%}
 
-  <div class="size-chart-component" data-size-chart-component>
+  <div class="size-chart-component" data-size-chart-component{% if option_position != blank %} data-size-chart-option="{{ option_position }}"{% endif %}>
     <button
       class="size-chart-component__button {{ button_class }}"
       type="button"

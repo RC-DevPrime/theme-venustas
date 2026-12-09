@@ -22,7 +22,7 @@
             {% assign option_suffix = option.name | strip | downcase | slice: -6, 6 %}
 
             {% if option.name != 'Color' %}
-                <fieldset class="variant js product-form__input variant-{{ option.name | handleize }}"{% if is_bundle_deal and option_suffix == '(size)' %} data-bundle-size-guide{% endif %}>
+                <fieldset class="variant js product-form__input variant-{{ option.name | handleize }}"{% if is_bundle_deal and option_suffix == '(size)' %} data-bundle-size-guide="{{ option.position }}"{% endif %}>
                     <legend class="variant-name form__label">
                         {{ option.name }}
                         <span class="variant-info variant--{{ option.name | handleize }}"> : {{ selected_option_value }}</span>
