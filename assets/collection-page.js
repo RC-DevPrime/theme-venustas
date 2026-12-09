@@ -110,12 +110,23 @@
     }
   }
 
+  function revealCategoryTab(tab) {
+    const tabs = tab.closest('[data-collection-tabs]');
+    if (!isMobile() || !tabs || tabs.scrollWidth <= tabs.clientWidth) return;
+    const left = tabs.scrollLeft + tab.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
+    tabs.scrollTo({
+      left: Math.max(0, Math.min(left, tabs.scrollWidth - tabs.clientWidth)),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+
   function restoreFocus(page, focusId, focusTabType) {
     if (focusTabType !== undefined && focusTabType !== null) {
       const target = Array.from(page.querySelectorAll('[data-collection-tab]'))
         .find((tab) => (tab.getAttribute('data-product-type') || '') === focusTabType);
       if (target) {
         target.focus({ preventScroll: true });
+        revealCategoryTab(target);
         return;
       }
     }
@@ -238,12 +249,15 @@
    * Panel / drawer
    * ------------------------------------------------------------------ */
 
-  function setDesktopPanel(page, open) {
+  function expandFilterGroups(page) {
     const panel = page.querySelector('[data-collection-filters]');
-    if (open && panel) {
-      const groupIds = Array.from(panel.querySelectorAll('.accordion-collapse'), (group) => group.id);
-      syncOpenGroups(panel, groupIds);
-    }
+    if (!panel) return;
+    const groupIds = Array.from(panel.querySelectorAll('.accordion-collapse'), (group) => group.id);
+    syncOpenGroups(panel, groupIds);
+  }
+
+  function setDesktopPanel(page, open) {
+    if (open) expandFilterGroups(page);
     page.classList.toggle('is-filter-open', open);
     updatePanelOffset(page);
     const toggle = page.querySelector('[data-filter-toggle]');
@@ -251,6 +265,7 @@
   }
 
   function setDrawer(page, open, restoreFocus) {
+    if (open) expandFilterGroups(page);
     page.classList.toggle('is-drawer-open', open);
     document.body.classList.toggle('collection-filters-locked', open);
     const toggle = page.querySelector('[data-filter-toggle]');
@@ -398,6 +413,7 @@
     if (tab) {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      revealCategoryTab(tab);
       const type = tab.getAttribute('data-product-type') || '';
       const url = buildUrl((nextUrl) => {
         nextUrl.searchParams.delete('filter.p.product_type');
