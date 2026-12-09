@@ -720,6 +720,7 @@
                     </div>
  
                     <div class="product-form">
+                        <div class="main-product-error" role="alert" style="display:none"><p></p></div>
                         {% form 'product', product, id: 'header-nav-product-form', class: 'product-atc-form form h-100', novalidate: 'novalidate', data-type: 'add-to-cart-form', action: 'javascript:void(0)' %}
                             <input type="hidden" name="id" id="main-product-id-nav" value="{{ product.selected_or_first_available_variant.id }}">
                             <div class="form-btn h-100">

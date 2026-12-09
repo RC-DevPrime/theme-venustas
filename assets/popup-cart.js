@@ -163,14 +163,19 @@ function showAddedCartItems(data) {
     }
 }
 
-function addItemsToCart(payload) {
-    return fetch('/cart/add.js', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
+function addItemsToCart(payload, timeoutMs = 0) {
+    const controller = timeoutMs > 0 ? new AbortController() : null;
+    let timeoutId;
+    const request = Promise.resolve().then(function () {
+        return fetch('/cart/add.js', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload),
+            ...(controller ? { signal: controller.signal } : {})
+        });
     })
         .then(function (response) {
             return response.json().then(function (data) {
@@ -180,14 +185,26 @@ function addItemsToCart(payload) {
 
                 return data;
             });
-        })
-        .then(function (data) {
-            showAddedCartItems(data);
-            try { refreshCart(); } catch (e) { console.error('refreshCart error:', e); }
-            try { openCart(false); } catch (e) { console.error('openCart error:', e); }
-
-            return data;
         });
+    const result = controller ? Promise.race([
+        request,
+        new Promise(function (_, reject) {
+            timeoutId = setTimeout(function () {
+                reject(new Error('Request timed out. Please check your cart before trying again.'));
+                controller.abort();
+            }, timeoutMs);
+        })
+    ]) : request;
+
+    return result.finally(function () {
+        clearTimeout(timeoutId);
+    }).then(function (data) {
+        showAddedCartItems(data);
+        try { refreshCart(); } catch (e) { console.error('refreshCart error:', e); }
+        try { openCart(false); } catch (e) { console.error('openCart error:', e); }
+
+        return data;
+    });
 }
 
 // form add to cart
@@ -353,16 +370,18 @@ $(document).off('submit.productAtc').on('submit.productAtc', '.product-atc-form.
             $errorBox.show();
             $errorBox.find('p').text(errorMsg);
 
-            setTimeout(function () {
-                $errorBox.fadeOut();
-            }, 60000);
+            if (!$navBusyLabel.length) {
+                setTimeout(function () {
+                    $errorBox.fadeOut();
+                }, 60000);
+            }
         }
         if (form.closest('[data-product-nav-new]').length) {
             form[0].dispatchEvent(new CustomEvent('nav:cart-error', { bubbles: true }));
         }
     }
 
-    addItemsToCart(payload)
+    addItemsToCart(payload, $navBusyLabel.length ? 15000 : 0)
         .then(function (data) {
             if (form.closest('[data-product-nav-new]').length) {
                 form[0].dispatchEvent(new CustomEvent('nav:cart-success', { bubbles: true }));
