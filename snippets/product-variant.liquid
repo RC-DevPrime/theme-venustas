@@ -4,6 +4,14 @@
     assign variants_option2_arr = product.variants | map: 'option2'
     assign variants_option3_arr = product.variants | map: 'option3'
     assign color_is_detail_lc = product.metafields.custom.color_is_detail.value | downcase
+    assign is_bundle_deal = false
+    for product_tag in product.tags
+        assign product_tag_handle = product_tag | handleize
+        if product_tag_handle == 'bundle-deal'
+            assign is_bundle_deal = true
+            break
+        endif
+    endfor
 %}
 
 <div class="variants variant-type-toggle">
@@ -11,9 +19,10 @@
         {% for option in product.options_with_values %}
 
             {% assign selected_option_value = product.selected_or_first_available_variant.options[forloop.index0] %}
+            {% assign option_suffix = option.name | strip | downcase | slice: -6, 6 %}
 
             {% if option.name != 'Color' %}
-                <fieldset class="variant js product-form__input variant-{{ option.name | handleize }}">
+                <fieldset class="variant js product-form__input variant-{{ option.name | handleize }}"{% if is_bundle_deal and option_suffix == '(size)' %} data-bundle-size-guide{% endif %}>
                     <legend class="variant-name form__label">
                         {{ option.name }}
                         <span class="variant-info variant--{{ option.name | handleize }}"> : {{ selected_option_value }}</span>

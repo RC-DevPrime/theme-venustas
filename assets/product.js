@@ -272,11 +272,12 @@ $(document).ready(function() {
         // Move the size guide button from the size chart component into the size option legend.
         const productSection = document.querySelector('section.product');
         const sizeChartComponent = productSection && productSection.querySelector('.size-chart-component');
-        const sizeFieldset = productSection && productSection.querySelector('fieldset.variant-size');
-        const sizeLegend = sizeFieldset && sizeFieldset.querySelector('legend');
+        const sizeFieldsets = productSection ? productSection.querySelectorAll('fieldset.variant-size, fieldset[data-bundle-size-guide]') : [];
         const sizeButton = sizeChartComponent && sizeChartComponent.querySelector('.size-chart-component__button');
 
-        if (sizeFieldset && sizeLegend && sizeButton) {
+        sizeFieldsets.forEach((sizeFieldset, index) => {
+            const sizeLegend = sizeFieldset.querySelector('legend');
+            if (!sizeLegend || !sizeButton) return;
             sizeFieldset.classList.add('size-chart');
 
             if (!sizeLegend.querySelector('.label-container')) {
@@ -313,8 +314,8 @@ $(document).ready(function() {
                 sizeLegend.insertBefore(labelContainer, sizeLegend.firstChild);
             }
 
-            sizeLegend.appendChild(sizeButton);
-        }
+            sizeLegend.appendChild(index === 0 ? sizeButton : sizeButton.cloneNode(true));
+        });
 
 
     }
