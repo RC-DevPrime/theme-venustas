@@ -4,6 +4,19 @@
    `.main-collection .filter-*` rules stay untouched for the search page.
    ========================================================================== */
 
+/* The filter panel is swapped through AJAX; its content height can change the
+   document scroll state. Reserve the document scrollbar gutter so the centered
+   layout never shifts horizontally when the page stops or starts scrolling. */
+html {
+  scrollbar-gutter: stable;
+}
+
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
+}
+
 .main-collection.collection-page {
   --collection-panel-width: 300px;
   --collection-panel-top: 120px;
@@ -261,6 +274,13 @@
   transition: opacity 0.2s ease;
 }
 
+/* Filter changes replace these nodes wholesale; browser scroll anchoring would
+   otherwise shift the page when the product list changes height. */
+.collection-page [data-collection-results],
+.collection-filter-panel__content {
+  overflow-anchor: none;
+}
+
 /* Filter panel ----------------------------------------------------------- */
 .collection-filter-panel {
   display: none;
@@ -271,6 +291,8 @@
   display: block;
   position: sticky;
   top: var(--collection-panel-top);
+  height: var(--collection-panel-height, calc(100vh - var(--collection-panel-top) - 24px));
+  overflow: hidden;
   padding: 0;
   border: 1px solid #e1e1e1;
   border-radius: 8px;
@@ -291,28 +313,40 @@
 .collection-filter-panel__content {
   flex: 1 1 auto;
   min-height: 0;
-  overflow-y: auto;
+  overflow-y: scroll;
   overscroll-behavior: contain;
-  padding: 20px 20px 0;
+  padding: 20px 24px 0 20px;
   scrollbar-width: thin;
-  scrollbar-color: #b8b8b8 #f4f4f4;
+  scrollbar-color: transparent transparent;
 }
 
 .collection-filter-panel__content::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 2px;
+  height: 2px;
 }
 
 .collection-filter-panel__content::-webkit-scrollbar-track {
-  background: #f4f4f4;
+  background: transparent;
 }
 
 .collection-filter-panel__content::-webkit-scrollbar-thumb {
-  border-radius: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.collection-filter-panel__content.is-scrolling {
+  scrollbar-color: #b8b8b8 #f4f4f4;
+}
+
+.collection-filter-panel__content.is-scrolling::-webkit-scrollbar-track {
+  background: #f4f4f4;
+}
+
+.collection-filter-panel__content.is-scrolling::-webkit-scrollbar-thumb {
   background: #b8b8b8;
 }
 
-.collection-filter-panel__content::-webkit-scrollbar-thumb:hover {
+.collection-filter-panel__content.is-scrolling::-webkit-scrollbar-thumb:hover {
   background: #9a9a9a;
 }
 
@@ -577,9 +611,16 @@
 }
 
 /* Keep the native input focusable while leaving the custom mark visible. */
+.collection-filter-panel .accordion.filter-container .filter-group-display__list-item label,
+.collection-filter-panel .accordion.filter-container .collection-price-filter__label {
+  position: relative;
+}
+
 .collection-filter-panel .accordion.filter-container .filter-group-display__list-item input[type="checkbox"],
 .collection-filter-panel .accordion.filter-container .collection-price-filter input[type="checkbox"] {
   position: absolute;
+  top: 0;
+  left: 0;
   display: block;
   width: 1px;
   height: 1px;
@@ -727,13 +768,8 @@
     border-radius: 0;
   }
 
-  .collection-page .collection-filter-panel__inner {
-    height: auto;
-  }
-
   .collection-page .collection-filter-panel__content {
-    overflow: visible;
-    padding: 0;
+    padding: 0 24px 0 0;
   }
 
   .collection-page .collection-filter-panel__actions {

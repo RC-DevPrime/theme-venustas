@@ -17,6 +17,8 @@
   let activeController = null;
   let activeRequestId = 0;
   let resizeFrame = 0;
+  let filterScrollbarTimer = 0;
+  let filterScrollbarSuppressUntil = 0;
 
   function buildUrl(updater) {
     const url = new URL(window.location.href);
@@ -98,6 +100,7 @@
     if (currentPanel && nextPanel) {
       currentPanel.innerHTML = nextPanel.innerHTML;
       syncOpenGroups(currentPanel, openGroups);
+      bindFilterScrollbar(page);
     }
 
     const currentTabs = page.querySelector('[data-collection-tabs]');
@@ -135,6 +138,22 @@
     if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
   }
 
+  function restoreFilterViewport(page, fallbackScrollTop, anchorId, anchorOffset) {
+    const content = page ? page.querySelector('.collection-filter-panel__content') : null;
+    if (!content) return;
+
+    if (anchorId && anchorOffset !== null) {
+      const anchor = content.querySelector(`#${cssEscape(anchorId)}`);
+      if (anchor) {
+        const currentOffset = anchor.getBoundingClientRect().top - content.getBoundingClientRect().top;
+        content.scrollTop += currentOffset - anchorOffset;
+        return;
+      }
+    }
+
+    if (fallbackScrollTop > 0) content.scrollTop = fallbackScrollTop;
+  }
+
   function applyUrl(url, options) {
     const settings = options || {};
     const page = getPage();
@@ -151,6 +170,12 @@
     const focusId = settings.focusId
       || (document.activeElement && document.activeElement.id)
       || '';
+    const panelContent = page.querySelector('.collection-filter-panel__content');
+    const panelScrollTop = panelContent ? panelContent.scrollTop : 0;
+    const anchor = focusId ? document.getElementById(focusId) : null;
+    const anchorOffset = anchor && panelContent
+      ? anchor.getBoundingClientRect().top - panelContent.getBoundingClientRect().top
+      : null;
 
     page.setAttribute('aria-busy', 'true');
     page.classList.add('is-loading');
@@ -163,8 +188,11 @@
           return;
         }
 
+        filterScrollbarSuppressUntil = Date.now() + 400;
         swapDocument(page, doc, openGroups);
+        restoreFilterViewport(page, panelScrollTop, focusId, anchorOffset);
         restoreFocus(page, focusId, settings.focusTabType);
+        restoreFilterViewport(page, panelScrollTop, focusId, anchorOffset);
 
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, '', url.pathname + url.search);
@@ -174,6 +202,10 @@
         }
         document.dispatchEvent(new CustomEvent('filters:refreshed'));
         document.dispatchEvent(new CustomEvent('swym:collections-loaded'));
+
+        window.requestAnimationFrame(() => {
+          restoreFilterViewport(page, panelScrollTop, focusId, anchorOffset);
+        });
       })
       .catch((error) => {
         if (!error || error.name === 'AbortError') return;
@@ -228,7 +260,7 @@
     }
   }
 
-  function applyFormFilters(page) {
+  function applyFormFilters(page, focusId) {
     const form = page.querySelector('[data-filter-form]');
     if (!form) return;
 
@@ -242,7 +274,7 @@
       });
     });
 
-    applyUrl(url);
+    applyUrl(url, focusId ? { focusId } : undefined);
   }
 
   /* ---------------------------------------------------------------------
@@ -257,7 +289,10 @@
   }
 
   function setDesktopPanel(page, open) {
-    if (open) expandFilterGroups(page);
+    if (open) {
+      expandFilterGroups(page);
+      bindFilterScrollbar(page);
+    }
     page.classList.toggle('is-filter-open', open);
     updatePanelOffset(page);
     const toggle = page.querySelector('[data-filter-toggle]');
@@ -265,7 +300,10 @@
   }
 
   function setDrawer(page, open, restoreFocus) {
-    if (open) expandFilterGroups(page);
+    if (open) {
+      expandFilterGroups(page);
+      bindFilterScrollbar(page);
+    }
     page.classList.toggle('is-drawer-open', open);
     document.body.classList.toggle('collection-filters-locked', open);
     const toggle = page.querySelector('[data-filter-toggle]');
@@ -283,7 +321,27 @@
     if (!page) return;
     const header = document.querySelector('.shopify-section-group-header-group .header-new');
     const height = header ? header.getBoundingClientRect().height : 0;
-    page.style.setProperty('--collection-panel-top', `${Math.round(height + 24)}px`);
+    const stickyTop = Math.round(height + 24);
+    page.style.setProperty('--collection-panel-top', `${stickyTop}px`);
+    const panel = page.querySelector('[data-collection-filters]');
+    if (!isMobile() && panel && page.classList.contains('is-filter-open')) {
+      const panelTop = Math.max(stickyTop, panel.getBoundingClientRect().top);
+      page.style.setProperty('--collection-panel-height', `${Math.max(0, window.innerHeight - panelTop - 24)}px`);
+    }
+  }
+
+  function bindFilterScrollbar(page) {
+    const content = page ? page.querySelector('.collection-filter-panel__content') : null;
+    if (!content || content.dataset.scrollbarBound === 'true') return;
+    content.dataset.scrollbarBound = 'true';
+    content.addEventListener('scroll', () => {
+      if (Date.now() < filterScrollbarSuppressUntil) return;
+      content.classList.add('is-scrolling');
+      clearTimeout(filterScrollbarTimer);
+      filterScrollbarTimer = window.setTimeout(() => {
+        content.classList.remove('is-scrolling');
+      }, 800);
+    }, { passive: true });
   }
 
   function closeSortMenu(page, restoreFocus) {
@@ -312,12 +370,12 @@
 
     if (target.matches('[data-price-bucket]')) {
       syncPriceBuckets(target);
-      applyFormFilters(page);
+      applyFormFilters(page, target.id);
       return;
     }
 
     if (target.matches('[data-filter-form] input[type="checkbox"]')) {
-      applyFormFilters(page);
+      applyFormFilters(page, target.id);
       return;
     }
 
@@ -543,6 +601,7 @@
       if (toggle) toggle.setAttribute('aria-expanded', String(page.classList.contains('is-drawer-open')));
       document.body.classList.remove('collection-filters-locked');
     }
+    bindFilterScrollbar(page);
     updatePanelOffset(page);
   }
 
