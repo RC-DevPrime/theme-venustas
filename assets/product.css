@@ -524,11 +524,13 @@ body.product-media-lightbox-open {
     text-align:center;
     padding:8px 20px;;
 }
+
 .variant-type-toggle button.active{
     background:#000;
     color:#FFF;
     border-color:#000;
 }
+
 .product .variants fieldset{
     margin-bottom:15px;
 }
@@ -1172,187 +1174,15 @@ body.product-media-lightbox-open {
     border-radius:4px;
 }
 
-/* SIZE CHART POPUP MODAL ----------------------- */
-.product .size-chart-modal{
-
+/* SIZE GUIDE COMPONENT ----------------------- */
+.product .size-chart-component > .size-chart-component__button{
+    display:none;
 }
-.product .size-chart-modal .popup-content{
-    max-width:1400px;
-    width: calc(100% - 40px);
-}
-.product .size-chart-modal .popup-container{
-    padding-top:0px;
-    max-height: 80vh;
-    padding-left: 70px;
-    padding-right:70px;
-    padding-bottom:40px;
-}
-.product .size-chart-modal  .popup-header{
-    padding-left: 25px;
-    padding-right:25px;
-    padding-top:15px;
-}
-.product .size-chart-tab-list{
+.product .variant.variant-size.size-chart legend,
+.product .variant[data-bundle-size-guide].size-chart legend{
     display:flex;
     align-items:center;
-    justify-content:center;
-    gap:10px;
-    padding-bottom:20px;
-    border-bottom:1px solid #e6e6e6;
-}
-.product .size-chart-tab-list .tab-item{
-    padding:10px 30px;
-    border:1px solid #F0F0F0;
-    border-radius: 4px;
-    background: #F0F0F0;
-    cursor:pointer;
-}
-.product .size-chart-tab-list .tab-item.active{
-    border-color: #B93205;
-    background: #FFF;
-}
-.product .size-chart-tab-list .tab-item.active p{
-    color:#B93205;
-}
-.product .variant.variant-size.size-chart legend{
-    display:flex;
-    align-items:center;
-    justify-content: space-between;
-}
-.product .variant.variant-size.size-chart legend .size-chart-button{
-    display:flex;
-    align-items:center;
-    gap:4px;
-    cursor:pointer;
-}
-.product .variant.variant-size.size-chart legend .size-chart-button img{
-    width:18px;
-    height:18px;
-    object-fit:contain;
-}
-
-.toggle-size-chart {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.unit-label {
-    font-size: 14px;
-    cursor: pointer;
-    color: #888;
-    font-weight: 500;
-}
-
-.unit-label.active {
-    color: #000;
-}
-
-.toggle-box {
-    width: 34px;
-    height: 18px;
-    background: #FFF;
-    border-radius: 4px; /* SQUARE */
-    position: relative;
-    cursor: pointer;
-    border:1px solid #B93205;
-}
-
-.toggle-box::after {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    background: #B93205;
-    border-radius: 3px; /* SQUARE knob */
-    top: 1px;
-    left: 2px;
-    transition: all .25s ease;
-}
-.toggle-box.right::after {
-    left: 16px;
-}
-.scrollable-container{
-    overflow-x:scroll;
-    margin-bottom:20px;
-}
-.scrollable-container::-webkit-scrollbar {
-    height: 0px;
-}
-.size-chart-container{
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-    border: 1px solid #F0F0F0;
-    overflow:hidden;
-    min-width: 450px;
-}
-.size-chart-table{
-    width:100%;
-    text-align:center;
-    overflow: hidden;
-}
-.size-chart-table tbody{
-    overflow:hidden;
-}
-.size-chart-table th{
-    padding:14px 20px;
-    border: 1px solid #F0F0F0;
-}
-.size-chart-table td{
-    padding:12px 20px;
-    border-right: 1px solid #F0F0F0;
-}
-.size-chart-table td:last-child{
-    border-right:unset;
-}
-.size-chart-table tbody tr:last-child td:first-child{
-    border-bottom-left-radius: 8px;
-    overflow: hidden
-}
-.size-chart-table tbody tr:last-child td:last-child{
-    border-bottom-right-radius: 8px;
-    overflow: hidden
-}
-.size-chart-table td.grey {
-    background: #F0F0F0 !important;
-}
-.size-chart-table th {
-    background: #F0F0F0;
-}
-.size-chart-table tbody tr:first-child td{
-    font-weight:500;
-}
-.size-chart-table td.red,
-.size-chart-table th.red {
-    background: #B93205  !important;
-    color: #fff !important;
-    font-weight: 700;
-}
-.size-chart-description ol,
-.size-chart-description ul{
-    padding-left:20px;
-}
-.size-chart-description li{
-    margin-bottom:8px;
-} 
-.size-chart-description p em{
-    color: #B93205;
-    font-style: normal;
-    font-weight:normal;
-}
-.row-image-item .row{
-    --bs-gutter-x: 10px;
-    --bs-gutter-y: 15px;
-}
-.size-chart-image {
-  width: 100%;       /* image fills container width */
-  height: auto;      /* height adjusts automatically to maintain aspect ratio */
-  display: block;    /* remove extra spacing below image */
-  max-width: 100%;   /* prevent overflow on small screens */
+    justify-content:space-between;
 }
 
   .product-video-modal {
@@ -1630,61 +1460,6 @@ body.product-media-lightbox-open {
     }
     .product .wishlist-button button.swym-button{
         font-size:18px;
-    }
-    .scrollable-container::-webkit-scrollbar {
-        height: 4px;
-    }
-    .product .size-chart-modal .popup-header{
-        padding:6px 15px;
-    }
-    .product .size-chart-modal .popup-header .popup-close{
-        background: #B93205;
-        position: absolute;
-        right:6px;
-    }
-    .product .size-chart-modal .popup-header .popup-close img{
-        width:14px;
-        height:14px;
-        filter: invert(1);
-    }
-    .size-chart-table tbody tr td:first-child {
-        font-weight:600;
-    }
-    .size-chart-description li{
-        margin-bottom:6px;
-    }
-    .product .size-chart-tab-list .tab-item{
-        padding:6px 14px;
-    }
-
-    .size-chart-container{
-        border-radius:8px;
-    }
-    .size-chart-table th,
-    .size-chart-table td{
-        font-size:15px;
-    }
-    .size-chart-table th{
-        padding:10px 12px;
-    }
-    .size-chart-table tbody td:not(:first-child) {
-        font-size: 11px;
-    }
-    .size-chart-table tbody td:not(:first-child) {
-        font-size: 11px;
-    }
-    .size-chart-table td{
-        padding:8px 12px;
-    }
-    .product .size-chart-modal .popup-container{
-        padding-top:0px;
-        max-height: 80vh;
-        padding-left: 15px;
-        padding-right:15px;
-    }
-    .product .variant.variant-size.size-chart legend .size-chart-button img{
-        width:16px;
-        height:16px;
     }
     .product .comp-product-item .variant-selection-option-container{
         font-size:14px;

@@ -6,6 +6,14 @@
 {%- liquid
 assign current_variant = product.selected_or_first_available_variant
   assign matched_size_chart = blank
+  assign is_bundle_deal = false
+  for product_tag in product.tags
+    assign product_tag_handle = product_tag | handleize
+    if product_tag_handle == 'bundle-deal'
+      assign is_bundle_deal = true
+      break
+    endif
+  endfor
 
   paginate shop.metaobjects.size_chart.values by 250
     for chart in shop.metaobjects.size_chart.values
@@ -683,7 +691,11 @@ assign current_variant = product.selected_or_first_available_variant
         </div>
     </div>
 </div>
-{% render 'size-chart-modal', product: product, matched_size_chart: matched_size_chart %}
+{% if is_bundle_deal and matched_size_chart == blank %}
+  {% render 'product-bundle-size-guides', product: product, id: section.id %}
+{% else %}
+  {% render 'size-chart-component', product: product, matched_size_chart: matched_size_chart, id: section.id %}
+{% endif %}
 </section>
 <div id="productEditPopupHTML" style="display:none!important;" data-size-option-indicator="{{product.metafields.custom.size_option_indicator.value }}">
     <div class="popup-container" >

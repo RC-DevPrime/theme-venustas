@@ -269,205 +269,58 @@ $(document).ready(function() {
         });
 
 
-            const productSection = document.querySelector('.product') || document;
-            const modal = productSection.querySelector('.size-chart-modal') || document.querySelector('.size-chart-modal');
-            const variantSize = productSection.querySelector('.variant-size');
-            const fallbackVariant = productSection.querySelector('.variant');
-            const targetVariant = variantSize || fallbackVariant;
+        // Move the size guide button from the size chart component into the size option legend.
+        const productSection = document.querySelector('section.product');
+        const sizeChartComponents = productSection ? Array.from(productSection.querySelectorAll('.size-chart-component')) : [];
+        const sizeFieldsets = productSection ? productSection.querySelectorAll('fieldset.variant-size, fieldset[data-bundle-size-guide]') : [];
 
-            if (modal && targetVariant) {
-                const legend = targetVariant.querySelector('legend');
-                if (legend) {
-                    let sizeBtn = legend.querySelector('.size-chart-button') || productSection.querySelector('.size-chart-button');
+        sizeFieldsets.forEach((sizeFieldset) => {
+            const optionPosition = sizeFieldset.getAttribute('data-bundle-size-guide');
+            const sizeChartComponent = sizeChartComponents.find((component) => optionPosition
+                && component.dataset.sizeChartOption === optionPosition)
+                || sizeChartComponents.find((component) => !component.hasAttribute('data-size-chart-option'));
+            const sourceButton = sizeChartComponent && sizeChartComponent.querySelector('.size-chart-component__button');
+            const sizeButton = sourceButton && sourceButton.cloneNode(true);
+            const sizeLegend = sizeFieldset.querySelector('legend');
+            if (!sizeLegend || !sizeButton) return;
+            sizeFieldset.classList.add('size-chart');
 
-                    if (!sizeBtn) {
-                        sizeBtn = document.createElement('button');
-                        sizeBtn.type = 'button';
-                        sizeBtn.className = 'size-chart-button';
-                        sizeBtn.innerHTML = `
-                            <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/size-chart-icon.png?v=1765009516" alt="size-chart-icon">
-                            <span class="pp-regular italic body-sm f-gray">Size Guide</span>
-                        `;
+            if (!sizeLegend.querySelector('.label-container')) {
+                // Get the first NON-empty text node
+                const textNode = Array.from(sizeLegend.childNodes).find(
+                    (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length
+                );
+                const labelText = textNode ? textNode.textContent.trim() : 'Size';
+                const sizeSpan =
+                    sizeLegend.querySelector('.variant-info.variant--size') ||
+                    sizeLegend.querySelector('.variant-info');
+
+                // Build wrapper without wiping the whole legend, so app-injected buttons
+                // or other live-storefront nodes are preserved.
+                const labelContainer = document.createElement('div');
+                labelContainer.className = 'label-container';
+                labelContainer.appendChild(document.createTextNode(labelText + ' '));
+                if (sizeSpan) labelContainer.appendChild(sizeSpan);
+
+                const nodesToRemove = [];
+                sizeLegend.childNodes.forEach((node) => {
+                    const isTextNode = node.nodeType === Node.TEXT_NODE;
+                    const isVariantInfo =
+                        node.nodeType === Node.ELEMENT_NODE &&
+                        node.classList &&
+                        node.classList.contains('variant-info');
+
+                    if (isTextNode || isVariantInfo) {
+                        nodesToRemove.push(node);
                     }
+                });
 
-                    if (targetVariant === variantSize) {
-                        variantSize.classList.add('size-chart');
-
-                        // Avoid duplicate init
-                        if (!legend.classList.contains('size-chart-initialized')) {
-                            legend.classList.add('size-chart-initialized');
-
-                            // Get the first NON-empty text node
-                            const textNode = Array.from(legend.childNodes).find(
-                                (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length
-                            );
-
-                            const labelText = textNode ? textNode.textContent.trim() : 'Size';
-
-                            // Find the span
-                            const sizeSpan =
-                                legend.querySelector('.variant-info.variant--size') ||
-                                legend.querySelector('.variant-info');
-
-                            // Build wrapper without wiping the whole legend, so app-injected buttons
-                            // or other live-storefront nodes are preserved.
-                            const labelContainer = document.createElement('div');
-                            labelContainer.className = 'label-container';
-                            labelContainer.appendChild(document.createTextNode(labelText + ' '));
-
-                            if (sizeSpan) labelContainer.appendChild(sizeSpan);
-
-                            const existingLabelContainer = legend.querySelector('.label-container');
-                            if (existingLabelContainer) {
-                                existingLabelContainer.replaceWith(labelContainer);
-                            } else {
-                                const nodesToRemove = [];
-                                legend.childNodes.forEach((node) => {
-                                    const isTextNode = node.nodeType === Node.TEXT_NODE;
-                                    const isVariantInfo =
-                                        node.nodeType === Node.ELEMENT_NODE &&
-                                        node.classList &&
-                                        node.classList.contains('variant-info');
-
-                                    if (isTextNode || isVariantInfo) {
-                                        nodesToRemove.push(node);
-                                    }
-                                });
-
-                                nodesToRemove.forEach((node) => node.remove());
-                                legend.insertBefore(labelContainer, legend.firstChild);
-                            }
-                        }
-                    }
-
-                    sizeBtn.style.display = '';
-                    if (!legend.contains(sizeBtn)) {
-                        legend.appendChild(sizeBtn);
-                    }
-
-                    if (!sizeBtn.dataset.sizeChartBound) {
-                        sizeBtn.addEventListener('click', function () {
-                            modal.classList.add('open');
-                            document.body.classList.add('no-scroll');
-                        });
-                        sizeBtn.dataset.sizeChartBound = 'true';
-                    }
-                }
+                nodesToRemove.forEach((node) => node.remove());
+                sizeLegend.insertBefore(labelContainer, sizeLegend.firstChild);
             }
 
-            // Modal controls also apply to products with separately named size options.
-            document.querySelectorAll('.size-chart-modal').forEach((sizeModal) => {
-                const $toggle = $(sizeModal).find('.toggle-size-chart');
-                if ($toggle.length > 0) {
-                    const $labels = $toggle.find('.unit-label');
-                    const $box = $toggle.find('.toggle-box');
-                    const $cells = $(sizeModal).find('.size-chart-table tbody td:not(:first-child)');
-                    const originalValues = [];
-
-                    // Base table values are IN; always restore the original strings.
-                    $cells.each(function (i) {
-                        originalValues[i] = $(this).text();
-                    });
-
-                    function inToCm(value) {
-                        return (Number(value) * 2.54).toFixed(1).replace(/\.0$/, '');
-                    }
-
-                    function convertValueToCm(text) {
-                        const value = text.trim();
-                        const range = value.match(/^(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)$/);
-                        if (range) return inToCm(range[1]) + ' - ' + inToCm(range[2]);
-                        if (/^\d+(?:\.\d+)?$/.test(value)) return inToCm(value);
-                        return text;
-                    }
-
-                    function getUnitFromLabel($label) {
-                        return $label.text().trim().toLowerCase() === 'cm' ? 'cm' : 'in';
-                    }
-
-                    function setUnit(unit) {
-                        unit = unit === 'cm' ? 'cm' : 'in';
-                        $toggle.attr('data-unit', unit);
-                        $labels.each(function () {
-                            const $label = $(this);
-                            $label.toggleClass('active', getUnitFromLabel($label) === unit);
-                        });
-                        $box.toggleClass('right', unit === 'cm');
-                        $cells.each(function (i) {
-                            $(this).text(unit === 'in' ? originalValues[i] : convertValueToCm(originalValues[i]));
-                        });
-                    }
-
-                    $labels.on('click', function () {
-                        setUnit(getUnitFromLabel($(this)));
-                    });
-                    $box.on('click', function () {
-                        setUnit($toggle.attr('data-unit') === 'in' ? 'cm' : 'in');
-                    });
-                    setUnit($toggle.attr('data-unit') || 'in');
-                }
-
-                sizeModal.querySelectorAll('.size-chart-table').forEach((table) => {
-                    const cells = table.querySelectorAll('tbody td');
-                    const isMobile = window.matchMedia('(hover: none)').matches;
-
-                    function clearAll() {
-                        table.querySelectorAll('.grey, .red')
-                            .forEach(el => el.classList.remove('grey', 'red'));
-                    }
-
-                    function highlightCell(cell) {
-                        clearAll();
-                        const row = cell.parentElement;
-                        const colIndex = cell.cellIndex;
-                        const rowIndex = row.rowIndex;
-                        const headerCell = table.rows[0]?.cells[colIndex];
-                        if (headerCell) headerCell.classList.add('red');
-
-                        for (let i = 1; i < rowIndex; i++) {
-                            if (table.rows[i] && table.rows[i].cells[colIndex]) {
-                                table.rows[i].cells[colIndex].classList.add('grey');
-                            }
-                        }
-                        cell.classList.add('red');
-                        for (let i = 0; i < colIndex; i++) {
-                            const leftCell = row.cells[i];
-                            if (leftCell) leftCell.classList.add(i === 0 ? 'red' : 'grey');
-                        }
-                    }
-
-                    cells.forEach(cell => {
-                        if (!isMobile) {
-                            cell.addEventListener('mouseenter', function () {
-                                highlightCell(this);
-                            });
-                        } else {
-                            cell.addEventListener('click', function (event) {
-                                event.stopPropagation();
-                                highlightCell(this);
-                            });
-                        }
-                    });
-                    if (isMobile) document.body.addEventListener('click', clearAll);
-                    else table.addEventListener('mouseleave', clearAll);
-                });
-
-                // Instruction tabs must work even when the guide has no table.
-                const tabItems = sizeModal.querySelectorAll('.size-chart-tab-list .tab-item');
-                const tabContents = sizeModal.querySelectorAll('.size-chart-tab-content');
-                tabItems.forEach(item => {
-                    item.addEventListener('click', function () {
-                        const target = this.getAttribute('tab-data');
-                        const targetContent = Array.from(tabContents).find(content => content.getAttribute('tab-data') === target);
-                        if (!targetContent) return;
-                        tabItems.forEach(tab => tab.classList.remove('active'));
-                        this.classList.add('active');
-                        tabContents.forEach(content => {
-                            content.style.display = content === targetContent ? 'block' : 'none';
-                        });
-                    });
-                });
-            });
+            sizeLegend.appendChild(sizeButton);
+        });
 
 
     }

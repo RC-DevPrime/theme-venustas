@@ -19,10 +19,12 @@
 -%}
 
 {%- if chart != blank -%}
-  {{ 'size-chart-component.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'size-chart-component.js' | asset_url }}" defer="defer"></script>
+  {%- unless skip_assets -%}
+    {{ 'size-chart-component.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'size-chart-component.js' | asset_url }}" defer="defer"></script>
+  {%- endunless -%}
 
-  <div class="size-chart-component" data-size-chart-component>
+  <div class="size-chart-component" data-size-chart-component{% if option_position != blank %} data-size-chart-option="{{ option_position }}"{% endif %}>
     <button
       class="size-chart-component__button {{ button_class }}"
       type="button"
@@ -30,15 +32,10 @@
       aria-haspopup="dialog"
       aria-controls="{{ modal_key }}"
     >
-      <img
-        class="size-chart-component__button-icon"
-        src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/size-chart-icon.png?v=1765009516"
-        alt=""
-        loading="lazy"
-        width="18"
-        height="18"
-      >
-      <span>{{ button_text }}</span>
+      <span class="size-chart-component__button-icon" aria-hidden="true">
+        {%- render 'heating-icons', icon: 'size-guide' -%}
+      </span>
+      <span class="size-chart-component__button-text">{{ button_text }}</span>
     </button>
 
     <div
