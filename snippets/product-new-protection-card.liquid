@@ -1,0 +1,228 @@
+{%- liquid
+  assign show_card = false
+  for target_product in block.settings.target_products
+    if target_product.id == product.id
+      assign show_card = true
+      break
+    endif
+  endfor
+  assign show_link = false
+  if block.settings.link != blank
+    if block.settings.button_text != blank or block.settings.price != blank or block.settings.button_suffix != blank
+      assign show_link = true
+    endif
+  endif
+-%}
+{%- capture features -%}
+  {%- if block.settings.feature_1 != blank -%}<li>{{ block.settings.feature_1 | escape }}</li>{%- endif -%}
+  {%- if block.settings.feature_2 != blank -%}<li>{{ block.settings.feature_2 | escape }}</li>{%- endif -%}
+  {%- if block.settings.feature_3 != blank -%}<li>{{ block.settings.feature_3 | escape }}</li>{%- endif -%}
+{%- endcapture -%}
+
+{%- if show_card -%}
+  {%- if block.settings.image != blank or block.settings.heading != blank or features != blank or show_link -%}
+    {% style %}
+      #shopify-section-{{ section.id }} .product-new-protection-card {
+        display: grid;
+        grid-template-columns: 126px minmax(0, 1fr);
+        grid-template-areas: "image copy" "image link";
+        align-items: center;
+        gap: 20px 24px;
+        margin-top: 16px;
+        padding: 8px 12px 8px 8px;
+        border-radius: 6px;
+        background: #f4f8fe;
+        color: #1a1f32;
+        font-family: var(--font-primary);
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card--no-image {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "link";
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card:not(:has(.product-new-protection-card__link)) {
+        grid-template-areas: "image copy";
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card--no-image:not(:has(.product-new-protection-card__link)) {
+        grid-template-areas: "copy";
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card:has(.product-new-protection-card__link):not(:has(.product-new-protection-card__copy)) {
+        grid-template-areas: "image link";
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card--no-image:has(.product-new-protection-card__link):not(:has(.product-new-protection-card__copy)) {
+        grid-template-areas: "link";
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card:not(:has(.product-new-protection-card__copy, .product-new-protection-card__link)) {
+        grid-template-areas: "image .";
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__image {
+        grid-area: image;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        background: #fff;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__image img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__copy {
+        grid-area: copy;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 0;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__heading {
+        margin: 0;
+        color: inherit;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__features li {
+        max-width: 100%;
+        padding: 7px 20px;
+        border: 1px solid #00000012;
+        border-radius: 100px;
+        background: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 18px;
+        overflow-wrap: anywhere;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__link {
+        grid-area: link;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 6px 8px 6px 20px;
+        border-radius: 6px;
+        background: #1a1f32;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+        text-decoration: none;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__link-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__price {
+        color: #c8b8f0;
+        font-weight: 800;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__arrow {
+        display: flex;
+        flex: 0 0 32px;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #c8b8f0;
+        color: #1a1f32;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__arrow svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__link:hover .product-new-protection-card__arrow,
+      #shopify-section-{{ section.id }} .product-new-protection-card__link:active .product-new-protection-card__arrow {
+        background: #c7370f;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__link:hover .product-new-protection-card__price,
+      #shopify-section-{{ section.id }} .product-new-protection-card__link:active .product-new-protection-card__price {
+        color: #c7370f;
+      }
+      #shopify-section-{{ section.id }} .product-new-protection-card__link:focus-visible {
+        outline: 2px solid #c7370f;
+        outline-offset: 3px;
+      }
+      @media (max-width: 767px) {
+        #shopify-section-{{ section.id }} .product-new-protection-card {
+          grid-template-columns: 54px minmax(0, 1fr);
+          grid-template-areas: "image copy" "link link";
+          gap: 12px 8px;
+          padding: 8px;
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card--no-image {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "copy" "link";
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card:not(:has(.product-new-protection-card__link)) {
+          grid-template-areas: "image copy";
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card--no-image:not(:has(.product-new-protection-card__link)) {
+          grid-template-areas: "copy";
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card:not(.product-new-protection-card--no-image):has(.product-new-protection-card__link):not(:has(.product-new-protection-card__copy)) {
+          grid-template-areas: "image ." "link link";
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card__copy {
+          gap: 16px;
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card__heading {
+          font-size: 14px;
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card__features {
+          gap: 4px;
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card__features li {
+          padding: 5px 6px;
+          font-size: 12px;
+          line-height: 16px;
+        }
+        #shopify-section-{{ section.id }} .product-new-protection-card__link {
+          padding-left: 12px;
+          font-size: 14px;
+        }
+      }
+    {% endstyle %}
+    <div class="product-new-protection-card{% if block.settings.image == blank %} product-new-protection-card--no-image{% endif %}" {{ block.shopify_attributes }}>
+      {%- if block.settings.image != blank -%}
+        <div class="product-new-protection-card__image">
+          {{ block.settings.image | image_url: width: 378 | image_tag: widths: '54, 108, 126, 252, 378', sizes: '(max-width: 767px) 54px, 126px', loading: 'lazy', alt: block.settings.image.alt }}
+        </div>
+      {%- endif -%}
+      {%- if block.settings.heading != blank or features != blank -%}
+        <div class="product-new-protection-card__copy">
+          {%- if block.settings.heading != blank -%}
+            <h3 class="product-new-protection-card__heading">{{ block.settings.heading | escape }}</h3>
+          {%- endif -%}
+          {%- if features != blank -%}
+            <ul class="product-new-protection-card__features">{{ features }}</ul>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if show_link -%}
+        <a class="product-new-protection-card__link" href="{{ block.settings.link | escape }}">
+          <span class="product-new-protection-card__link-text">
+            {{- block.settings.button_text | escape -}}
+            {%- if block.settings.price != blank %}
+              {% if block.settings.button_text != blank %} — {% endif %}<span class="product-new-protection-card__price">{{ block.settings.price | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.button_suffix != blank %} {{ block.settings.button_suffix | escape }}{% endif -%}
+          </span>
+          <span class="product-new-protection-card__arrow" aria-hidden="true">{% render 'heating-icons', icon: 'chevron-right-16' %}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- elsif request.design_mode -%}
+  <p {{ block.shopify_attributes }}>Protection card: select this product in “Show on these products” to preview the card.</p>
+{%- endif -%}

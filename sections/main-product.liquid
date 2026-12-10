@@ -353,6 +353,11 @@ assign current_variant = product.selected_or_first_available_variant
                                     </p>
                                 </div>
                             </div>
+                            {%- for recommendation_block in section.blocks -%}
+                                {%- if recommendation_block.type == 'protection_card' -%}
+                                    {% render 'product-new-protection-card', product: product, block: recommendation_block, section: section %}
+                                {%- endif -%}
+                            {%- endfor -%}
                         {%- when 'support_product' %}
                             {% render 'product-new-support', product: product, block: block, section: section %}
                         {%- when 'pick_your_accessories' %}
@@ -1071,6 +1076,75 @@ assign current_variant = product.selected_or_first_available_variant
                 "type": "quantity_atc",
                 "name": "Quantity + Add to Cart",
                 "limit": 1
+            },
+            {
+                "type": "protection_card",
+                "name": "productN Protection",
+                "limit": 1,
+                "settings": [
+                    {
+                        "type": "paragraph",
+                        "content": "Displays directly below Quantity + Add to Cart, regardless of block order. Keep the Quantity + Add to Cart block enabled."
+                    },
+                    {
+                        "type": "product_list",
+                        "id": "target_products",
+                        "label": "Show on these products",
+                        "info": "Only selected products display this card. Leave empty to hide it on all products."
+                    },
+                    {
+                        "type": "image_picker",
+                        "id": "image",
+                        "label": "Image"
+                    },
+                    {
+                        "type": "text",
+                        "id": "heading",
+                        "label": "Heading",
+                        "default": "Need More Protection From Rain & Snow?"
+                    },
+                    {
+                        "type": "text",
+                        "id": "feature_1",
+                        "label": "Feature 1",
+                        "default": "3L Waterproof"
+                    },
+                    {
+                        "type": "text",
+                        "id": "feature_2",
+                        "label": "Feature 2",
+                        "default": "20K Rating"
+                    },
+                    {
+                        "type": "text",
+                        "id": "feature_3",
+                        "label": "Feature 3",
+                        "default": "12V Heating"
+                    },
+                    {
+                        "type": "text",
+                        "id": "button_text",
+                        "label": "Link text",
+                        "default": "Shop M43"
+                    },
+                    {
+                        "type": "text",
+                        "id": "price",
+                        "label": "Price text",
+                        "default": "$199.99"
+                    },
+                    {
+                        "type": "text",
+                        "id": "button_suffix",
+                        "label": "Text after price",
+                        "default": "In Cart"
+                    },
+                    {
+                        "type": "url",
+                        "id": "link",
+                        "label": "Link"
+                    }
+                ]
             },
             {
                 "type": "support_product",
