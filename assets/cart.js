@@ -1,34 +1,5 @@
 $(document).ready(function () {
     
-    if ($('.banner-link-slider-section').length) {
-        $('.banner-link-slider-section').each(function () {
-            var $section = $(this); // Each section
-            var $slider = $section.find('.banner-link-slider-container'); // Slider inside this section
-
-            new Swiper($slider[0], {
-                slidesPerView: 3.4,
-                spaceBetween: 12,
-                allowTouchMove: true,
-                loop: true,
-                navigation: {
-                    nextEl: $section.find('.float-nav .owl-next')[0],
-                    prevEl: $section.find('.float-nav .owl-prev')[0],
-                },
-                breakpoints: {
-                    1024: {
-                        slidesPerView: 3.4,
-                    },
-                    768: {
-                        slidesPerView: 2,
-                    },
-                    0: {
-                        slidesPerView: 1.3,
-                    },
-                }
-            });
-        });
-    }
-    
     if ($('.cart-information-section').length) {
         // Hide all bodies initially
         $('.cart-information-section .accordion-body').hide();

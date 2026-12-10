@@ -1,4 +1,8 @@
 {% include 'global-vars' %}
+{% assign membership_points_rate = section.settings.membership_points_rate | default: 1 %}
+{% assign membership_points = cart.total_price | times: membership_points_rate | divided_by: 100 %}
+{% assign membership_points_text = section.settings.membership_points_text | default: 'and earn [points] points on this order now!' %}
+{% assign membership_points_rendered = membership_points_text | replace: '[points]', membership_points %}
 <style>
     /* FOR MOBILE PHONE */
     @media only screen and (max-width: 768px) {
@@ -336,40 +340,60 @@
                             Order Summary
                         </p>
                         <div class="order-summary">
-                            <div class="d-flex justify-content-between mb-3">
-                                <p class="body pp-semibold f-black">
-                                    Sub-total (<span class="total-item-2">{{ cart.item_count }}</span>)
+                            <div class="text-lg-center text-md-center text-sm-left d-lg-block d-md-block d-sm-flex pb-lg-3 pb-md-3 pb-sm-2">
+                                <svg class="d-inline" xmlns="http://www.w3.org/2000/svg" width="17.625" height="21.231" viewBox="0 0 17.625 21.231" aria-hidden="true">
+                                    <path d="M146.816 86.025s-7.1-1.051-7.1-7.1S149 72.3 146.945 64.794c0 0 6.952 2.176 5.254 8.949a5.8 5.8 0 0 0 1.622-1.73s3.52 2.719 3.52 6.856-4.878 7.18-7.19 7.152c0 0 2.495-3.367.226-5.538-3.221-3.082-1.848-5.059-1.848-5.059s-7.848 3.839-1.713 10.6" transform="translate(-139.716 -64.794)" style="fill:#B93205"/>
+                                </svg>
+                                <p
+                                    class="pp-regular body-sm f-black d-inline ms-2 cart-membership-message"
+                                    data-membership-points-message
+                                    data-points-rate="{{ membership_points_rate }}"
+                                    data-points-template="{{ membership_points_text | escape }}"
+                                >
+                                    {{ section.settings.membership_intro_text | default: 'Join' }}
+                                    <a href="#" class="icon-gift pp-regular body-sm f-main text-underline" onclick="return false;">
+                                        {{ section.settings.membership_link_text | default: 'Venustas Heatwave Club' }}
+                                    </a>
+                                    <span data-membership-points-copy>{{ membership_points_rendered }}</span>
                                 </p>
-                                <span class="body pp-semibold f-black cart-total-price">
-                                    {{ cart.original_total_price | money | prepend: curSym }}
-                                </span>
                             </div>
-                            <div class="d-flex justify-content-between d-none">
-                                <p class="body pp-medium f-black">
-                                    Shipping
+                            <div class="d-flex justify-content-between align-items-center pb-lg-2 pb-md-2 pb-sm-1">
+                                <p class="body pp-medium f-gray">
+                                    Subtotal
                                 </p>
-                                <span class="body pp-medium f-black">
-                                    Calculated at checkout
-                                </span>
+                                <p class="body-lg pp-medium f-gray cart-total-price">
+                                    <span>
+                                        {{ cart.original_total_price | money | prepend: curSym }}
+                                    </span>
+                                </p>
                             </div>
+                            {% render 'cart-discount-codes', cart: cart, currency_prefix: curSym, display: 'summary' %}
+                            <div class="cart-protection-summary body pp-regular f-black" hidden>
+                                <span data-cart-protection-name></span>
+                                <span data-cart-protection-price></span>
+                            </div>
+                            <div class="cart-shipping-summary body pp-regular f-black">
+                                <span>Shipping &amp; Taxes</span>
+                                <span>Calculated at checkout</span>
+                            </div>
+                            {% capture discount_codes %}{% render 'cart-discount-codes', cart: cart, currency_prefix: curSym %}{% endcapture %}
+                            {% assign discount_codes = discount_codes | strip %}
                             <div class="discount-wrapper">
-                                <small>
-                                    Discount Code
-                                </small>
-                                <div class="discount-form">
-                                    <input type="text" name="discount-input" placeholder="Enter a coupon">
-                                    <button type="button">
-                                        Apply
-                                    </button>
+                                <button type="button" class="cart-discount-toggle" aria-expanded="{% if discount_codes != blank %}true{% else %}false{% endif %}" aria-controls="CartDiscount-{{ section.id }}">
+                                    <span>Have a discount code?</span>
+                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                                </button>
+                                <div id="CartDiscount-{{ section.id }}" class="cart-discount-content"{% if discount_codes == blank %} hidden{% endif %}>
+                                    <div class="discount-form">
+                                        <input type="text" name="discount-input" placeholder="Enter a coupon" aria-label="Discount code" aria-describedby="CartDiscountError-{{ section.id }}" autocomplete="off">
+                                        <button type="button">Apply</button>
+                                    </div>
+                                    <p id="CartDiscountError-{{ section.id }}" class="discount-message" role="alert">
+                                        This code could not be applied. Check its requirements or try again.
+                                    </p>
+                                    <div class="discount-code-wrapper">{{ discount_codes }}</div>
                                 </div>
-                                <div class="discount-code-wrapper">
-                                    {% render 'cart-discount-codes', cart: cart, currency_prefix: curSym %}
-                                </div>
-                                <p class="discount-message">
-                                    This code could not be applied. Check its requirements or try again.
-                                </p>
                             </div>
-                {% render 'cart-discount-codes', cart: cart, currency_prefix: curSym, display: 'summary' %}
                             <div class="d-flex justify-content-between align-items-center mb-lg-4 mb-md-4 mb-sm-3">
                                 <p class="body pp-bold f-black">
                                     TOTAL
@@ -403,41 +427,62 @@
                     </div>
                 {% else %}
                     <div class="col-12">
-                      
-                        <div class="cart-heading-title col-12 mb-lg-5 mb-md-5 mb-sm-4 d-flex justify-content-between align-items-center">
-                            <h1 class="title-sm pp-semibold f-black">
-                                Cart
-                                <span class="total-item body-lg pp-regular f-black">
-                                    Items (<span>{{ cart.item_count }}</span>)
-                                </span>
-                            </h1>
-                        </div>
-
                         {% render 'xmas-cart-progress',
                             button_label: section.settings.cart_progress_button_text,
                             button_url: section.settings.cart_progress_button_link
                         %}
-
-                        <h5 class="pretitle-lg pp-bold f-black mb-4 text-lg-start text-md-start text-sm-center">
-                            Your cart is empty
-                        </h5>
-                        <h6 class="pp-semibold body-lg f-black text-lg-start text-md-start text-sm-center mb-2">
-                            Want to Shop? 
-                        </h6>
-                        <p class="pp-regular body f-gray pb-lg-5 pb-md-5 pb-sm-4 text-lg-start text-md-start text-sm-center">
-                            Now’s the time to add the gear you’ve been eyeing to your cart!
-                        </p>
-                        <div class="d-flex justify-content-lg-start justify-content-md-start justify-content-sm-center mb-lg-0 mb-md-0 mb-sm-5">
-                            <a href="{{ section.settings.shop_url }}" class="btn-hover btn-main py-lg-2 py-md-2 py-sm-2 px-lg-4 px-md-4 px-sm-3">
-                                <span class="body-lg d-lg-block d-md-block d-sm-none">
-                                    Continue Shopping
-                                </span>
-                                <span class="body d-lg-none d-md-none d-sm-block">
-                                    Continue Shopping
-                                </span>
-                            </a>
+                        <div class="empty-body">
+                            <div class="top-content cart-empty">
+                                <img
+                                    class="cart-empty__image"
+                                    src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/48156_2x_dd4158c1-259a-4d89-87d4-d07cbe9e6944.png?v=1759925194"
+                                    srcset="
+                                        https://cdn.shopify.com/s/files/1/0457/1099/9709/files/48156_2x_dd4158c1-259a-4d89-87d4-d07cbe9e6944.png?v=1759925194 600w,
+                                        https://cdn.shopify.com/s/files/1/0457/1099/9709/files/48156_2x_dd4158c1-259a-4d89-87d4-d07cbe9e6944.png?v=1759925194 1024w,
+                                        https://cdn.shopify.com/s/files/1/0457/1099/9709/files/48156_2x_dd4158c1-259a-4d89-87d4-d07cbe9e6944.png?v=1759925194 1600w"
+                                    sizes="100vw"
+                                    width="100%"
+                                    height="100%"
+                                    alt="Empty cart"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                                <p class="cart-empty__title pp-bold f-black">Your cart is empty</p>
+                                <p class="cart-empty__offer pp-regular f-black">Add $300.00 to unlock $30 OFF</p>
+                                <div class="cart-empty__links">
+                                    {% assign empty_shop_men_label = section.settings.empty_shop_men_label | default: 'Shop Men' %}
+                                    {% assign empty_shop_women_label = section.settings.empty_shop_women_label | default: 'Shop Women' %}
+                                    {% assign empty_shop_sale_label = section.settings.empty_shop_sale_label | default: 'Shop Sale' %}
+                                    <a href="{{ section.settings.empty_shop_men_link | default: '/collections/men' }}">{{ empty_shop_men_label | escape }}</a>
+                                    <a href="{{ section.settings.empty_shop_women_link | default: '/collections/womens' }}">{{ empty_shop_women_label | escape }}</a>
+                                    <a href="{{ section.settings.empty_shop_sale_link | default: '/collections/campaign' }}">{{ empty_shop_sale_label | escape }}</a>
+                                </div>
+                                {% if shop.customer_accounts_enabled and customer == nil %}
+                                    <p class="cart-empty__signin pp-regular f-black">
+                                        <a href="{{ routes.account_login_url }}">Sign in</a> to see items you saved.
+                                    </p>
+                                {% endif %}
+                            </div>
+                            {% assign empty_products_collection = section.settings.empty_products_collection | default: collections['best-seller'] %}
+                            {% assign empty_products_count = section.settings.empty_products_count | default: 6 %}
+                            {% assign empty_products_heading = section.settings.empty_products_heading | default: 'Best sellers' %}
+                            {% if empty_products_collection != blank and empty_products_collection.products_count > 0 %}
+                                <section class="cart-products-carousel cart-empty-products" aria-label="{{ empty_products_heading | escape }}">
+                                    <div class="cart-products-carousel__header">
+                                        <h2 class="cart-products-carousel__heading pp-bold f-black">{{ empty_products_heading | escape }}</h2>
+                                        <div class="cart-products-carousel__arrows" aria-label="{{ empty_products_heading | escape }} carousel controls">
+                                            <button type="button" class="cart-products-carousel__arrow" data-cart-products-prev aria-label="Previous products"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                                            <button type="button" class="cart-products-carousel__arrow" data-cart-products-next aria-label="Next products"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="cart-products-carousel__track" data-cart-products-track tabindex="0" aria-label="Best selling products">
+                                        {% for empty_product in empty_products_collection.products limit: empty_products_count %}
+                                            {% render 'cart-empty-product-card', product: empty_product, section_id: section.id, currency_prefix: curSym %}
+                                        {% endfor %}
+                                    </div>
+                                </section>
+                            {% endif %}
                         </div>
-
                     </div>
                 {% endif %}
             </div>
@@ -477,6 +522,96 @@
             "label": "Shop URL"
         },
         {
+            "type": "text",
+            "id": "membership_intro_text",
+            "label": "Membership Intro Text",
+            "default": "Join"
+        },
+        {
+            "type": "text",
+            "id": "membership_link_text",
+            "label": "Membership Link Text",
+            "default": "Venustas Heatwave Club"
+        },
+        {
+            "type": "text",
+            "id": "membership_points_text",
+            "label": "Membership Points Text",
+            "info": "Use [points] where the dynamic points total should appear.",
+            "default": "and earn [points] points on this order now!"
+        },
+        {
+            "type": "number",
+            "id": "membership_points_rate",
+            "label": "Points per $1 of total",
+            "default": 1
+        },
+        {
+            "type": "header",
+            "content": "Empty cart best sellers"
+        },
+        {
+            "type": "text",
+            "id": "empty_products_heading",
+            "label": "Heading",
+            "default": "Best sellers"
+        },
+        {
+            "type": "collection",
+            "id": "empty_products_collection",
+            "label": "Collection",
+            "info": "Leave blank to use the best-seller collection."
+        },
+        {
+            "type": "range",
+            "id": "empty_products_count",
+            "label": "Product count",
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "default": 6
+        },
+        {
+            "type": "header",
+            "content": "Empty cart links"
+        },
+        {
+            "type": "text",
+            "id": "empty_shop_men_label",
+            "label": "Men button label",
+            "default": "Shop Men"
+        },
+        {
+            "type": "url",
+            "id": "empty_shop_men_link",
+            "label": "Men button link",
+            "info": "Leave blank to use /collections/men."
+        },
+        {
+            "type": "text",
+            "id": "empty_shop_women_label",
+            "label": "Women button label",
+            "default": "Shop Women"
+        },
+        {
+            "type": "url",
+            "id": "empty_shop_women_link",
+            "label": "Women button link",
+            "info": "Leave blank to use /collections/womens."
+        },
+        {
+            "type": "text",
+            "id": "empty_shop_sale_label",
+            "label": "Sale button label",
+            "default": "Shop Sale"
+        },
+        {
+            "type": "url",
+            "id": "empty_shop_sale_link",
+            "label": "Sale button link",
+            "info": "Leave blank to use /collections/campaign."
+        },
+        {
             "type": "header",
             "content": "Cart progress button"
         },
@@ -492,35 +627,6 @@
             "label": "Cart progress button link",
             "info": "Leave blank to link to /collections/campaign."
         },
-        {
-            "type": "checkbox", 
-            "id": "banner_links_display",
-            "label": "Banner Links Display",
-            "info": "Display only if cart is empty"
-        }
-    ],
-    "blocks": [
-        {
-            "type": "banner_link",
-            "name": "Banner Link",
-            "settings": [
-                {
-                    "type": "image_picker",
-                    "id": "image",
-                    "label": "Image"
-                },
-                {
-                    "type": "text",
-                    "id": "heading",
-                    "label": "Heading"
-                },
-                {
-                    "type": "url",
-                    "id": "link",
-                    "label": "Link"
-                }
-            ]
-        }
     ]
 }
 {% endschema %}

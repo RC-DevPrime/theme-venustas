@@ -97,16 +97,17 @@ function initCartDeliveryProtection() {
 
 $(document).on('shopify:section:load', initCartDeliveryProtection);
 
-function setCartDiscountExpanded(expanded) {
-    const $popup = $('#popup-cart');
-    $popup.find('.cart-discount-toggle').attr('aria-expanded', String(expanded));
-    $popup.find('.cart-discount-content').prop('hidden', !expanded);
+function setCartDiscountExpanded(expanded, scope = '#popup-cart') {
+    const $scope = scope.jquery ? scope : $(scope);
+    $scope.find('.cart-discount-toggle').attr('aria-expanded', String(expanded));
+    $scope.find('.cart-discount-content').prop('hidden', !expanded);
 }
 
-$(document).on('click', '#popup-cart .cart-discount-toggle', function () {
+$(document).on('click', '#popup-cart .cart-discount-toggle, .main-cart .cart-discount-toggle', function () {
     const expanded = $(this).attr('aria-expanded') !== 'true';
-    $('#popup-cart').data('discount-expanded', expanded);
-    setCartDiscountExpanded(expanded);
+    const $scope = $(this).closest('#popup-cart, .main-cart');
+    $scope.data('discount-expanded', expanded);
+    setCartDiscountExpanded(expanded, $scope);
 });
 
 // close cart
@@ -560,7 +561,7 @@ $('.accessory-form').on('submit', function (event) {
 
 
 // ymal add to cart
-$(document).on('submit', '#popup-cart [data-cart-bestseller-form]', async function (event) {
+$(document).on('submit', '#popup-cart [data-cart-bestseller-form], .main-cart [data-cart-bestseller-form]', async function (event) {
     event.preventDefault();
     if (cartMutationPending || cartNeedsRefresh || cartRefreshRequest) return;
     const $form = $(this);
@@ -633,16 +634,15 @@ function getInt(val, fallback = 0) {
 }
 
 function updateMembershipPoints(cart) {
-    const $message = $('[data-membership-points-message]').first();
-    if (!$message.length) return;
-
     const total = cart && typeof cart.total_price === 'number' ? cart.total_price : 0;
-    const rate = Number($message.data('points-rate')) || 1;
-    const template = String($message.data('points-template') || 'and earn [points] points on this order now!');
-    const points = Math.floor((total / 100) * rate);
-    const nextText = template.replace(/\[points\]/g, points);
-
-    $message.find('[data-membership-points-copy]').text(nextText);
+    $('[data-membership-points-message]').each(function () {
+        const $message = $(this);
+        const rate = Number($message.data('points-rate')) || 1;
+        const template = String($message.data('points-template') || 'and earn [points] points on this order now!');
+        const points = Math.floor((total / 100) * rate);
+        const nextText = template.replace(/\[points\]/g, points);
+        $message.find('[data-membership-points-copy]').text(nextText);
+    });
 }
 
 // ===============================
