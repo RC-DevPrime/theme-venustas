@@ -283,13 +283,7 @@
     if (!page) return;
     const header = document.querySelector('.shopify-section-group-header-group .header-new');
     const height = header ? header.getBoundingClientRect().height : 0;
-    const stickyTop = Math.round(height + 24);
-    page.style.setProperty('--collection-panel-top', `${stickyTop}px`);
-    const panel = page.querySelector('[data-collection-filters]');
-    if (!isMobile() && panel && page.classList.contains('is-filter-open')) {
-      const panelTop = Math.max(stickyTop, panel.getBoundingClientRect().top);
-      page.style.setProperty('--collection-panel-height', `${Math.max(0, window.innerHeight - panelTop - 24)}px`);
-    }
+    page.style.setProperty('--collection-panel-top', `${Math.round(height + 24)}px`);
   }
 
   function closeSortMenu(page, restoreFocus) {

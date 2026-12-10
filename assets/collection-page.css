@@ -271,8 +271,6 @@
   display: block;
   position: sticky;
   top: var(--collection-panel-top);
-  height: var(--collection-panel-height, calc(100vh - var(--collection-panel-top) - 24px));
-  overflow: hidden;
   padding: 0;
   border: 1px solid #e1e1e1;
   border-radius: 8px;
@@ -296,6 +294,26 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 20px 20px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #b8b8b8 #f4f4f4;
+}
+
+.collection-filter-panel__content::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.collection-filter-panel__content::-webkit-scrollbar-track {
+  background: #f4f4f4;
+}
+
+.collection-filter-panel__content::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: #b8b8b8;
+}
+
+.collection-filter-panel__content::-webkit-scrollbar-thumb:hover {
+  background: #9a9a9a;
 }
 
 .collection-filter-panel__head {
@@ -709,7 +727,12 @@
     border-radius: 0;
   }
 
+  .collection-page .collection-filter-panel__inner {
+    height: auto;
+  }
+
   .collection-page .collection-filter-panel__content {
+    overflow: visible;
     padding: 0;
   }
 
