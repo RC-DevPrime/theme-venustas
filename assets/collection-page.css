@@ -97,22 +97,28 @@ html {
   gap: 8px;
   min-height: 40px;
   padding: 9px 14px;
-  border: 1px solid #1a1a1a;
+  border: 1px solid #ddd;
   border-radius: 6px;
-  background: #1a1a1a;
-  color: #fff;
+  background: transparent;
+  color: #1a1a1a;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
   cursor: pointer;
-  transition: border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .collection-toolbar__filter:hover,
-.collection-toolbar__filter:focus-visible,
-.collection-toolbar__filter[aria-expanded="true"] {
+.collection-toolbar__filter:focus-visible {
   border-color: #1a1a1a;
+}
+
+.collection-toolbar__filter[aria-expanded="true"],
+.collection-toolbar__filter[aria-expanded="true"]:hover {
+  border-color: #1a1a1a;
+  background: #1a1a1a;
+  color: #fff;
 }
 
 .collection-toolbar__filter-icon {
@@ -194,7 +200,7 @@ html {
   top: calc(100% + 8px);
   right: 0;
   z-index: 30;
-  width: 280px;
+  width: 200px;
   max-width: calc(100vw - 40px);
   max-height: calc(100dvh - 160px);
   padding: 0;
@@ -769,7 +775,7 @@ html {
   }
 
   .collection-page .collection-filter-panel__content {
-    padding: 0 24px 0 0;
+    padding: 0 24px 0 4px;
   }
 
   .collection-page .collection-filter-panel__actions {
@@ -821,7 +827,6 @@ html {
   .collection-tabs {
     order: 1;
     width: 100%;
-    justify-content: space-between;
   }
 
   .collection-tab {
@@ -854,7 +859,7 @@ html {
     justify-content: center;
     min-height: 44px;
     border-color: #e5e7eb;
-    background: #fff;
+    background: transparent;
     color: #141414;
   }
 
