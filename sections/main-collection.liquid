@@ -141,7 +141,7 @@
         }
     }
 {% endstyle %}
-<section class="container main-collection section-content collection-page pt-0" data-collection-page data-section-id="{{ section.id }}">
+<section class="container main-collection section-content collection-page pt-0{% if collection.filters.size > 0 %} is-filter-open{% endif %}" data-collection-page data-section-id="{{ section.id }}">
 
     {% render 'collection-toolbar', collection: collection, section: section %}
 

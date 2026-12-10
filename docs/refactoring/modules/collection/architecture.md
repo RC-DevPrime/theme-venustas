@@ -27,7 +27,7 @@ layout 仅在 collection 模板加载 `collection.css`、`collection-page.css`�
 1. 交互（Tab、筛选 checkbox、价格区间、chips、Clear all、Sort）重建 URL；筛选时清空所有 `filter.*` 后按表单重新追加，保留 `sort_by`。
 2. 请求当前 URL 并附加 `section_id={{ section.id }}`（Section Rendering API）；失败缺少结果节点时回退整页请求，再失败整页跳转。
 3. 替换 `[data-collection-results]` innerHTML、`[data-collection-filters]` innerHTML、`[data-collection-tabs]` innerHTML；恢复手风琴展开态与焦点，调用 `applySwatchFallbacks`，触发 `filters:refreshed` 与 `swym:collections-loaded`，最后 `replaceState` 更新 URL。
-4. Filter 在桌面切换根节点 `is-filter-open`（右侧 sticky 面板，≥1280 网格 4→3 列，900–1279 3→2 列）；≤899 切换 `is-drawer-open`（左侧固定抽屉 + 遮罩 + body 滚动锁）。
+4. Filter 在桌面默认展开根节点 `is-filter-open`（左侧 sticky 筛选栏，sticky 包含块为商品网格所在 grid row，滚到商品列表底部后随页面滚走；≥1280 商品 4→3 列、900–1279 3→2 列）；≤899 切换 `is-drawer-open`（底部弹窗 + 遮罩 + body 滚动锁）。
 
 `collection.js` 只保留推荐位／集合列表／纵向 slider、Load More 与自动加载；旧 `filterCollection`、价格滑块、chips、排序同步和清除逻辑已删除。搜索页不加载该文件。
 

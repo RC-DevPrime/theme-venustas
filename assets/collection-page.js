@@ -513,7 +513,12 @@
       page.classList.remove('is-drawer-open');
       document.body.classList.remove('collection-filters-locked');
       const toggle = page.querySelector('[data-filter-toggle]');
-      if (toggle) toggle.setAttribute('aria-expanded', String(page.classList.contains('is-filter-open')));
+      if (toggle) {
+        page.classList.add('is-filter-open');
+        toggle.setAttribute('aria-expanded', 'true');
+      } else {
+        page.classList.remove('is-filter-open');
+      }
     }
     updatePanelOffset(page);
   }
@@ -538,6 +543,12 @@
   function init() {
     const page = getPage();
     if (!page) return;
+    if (isMobile()) {
+      page.classList.remove('is-filter-open');
+      const toggle = page.querySelector('[data-filter-toggle]');
+      if (toggle) toggle.setAttribute('aria-expanded', String(page.classList.contains('is-drawer-open')));
+      document.body.classList.remove('collection-filters-locked');
+    }
     updatePanelOffset(page);
   }
 

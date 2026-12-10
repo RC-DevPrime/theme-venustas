@@ -27,10 +27,7 @@
 
 {%- if group_visible -%}
   {%- assign filter_label_key = filter.label | downcase | strip -%}
-  {%- assign group_open = false -%}
-  {%- if filter.type == 'price_range' or filter_label_key == 'size' -%}
-    {%- assign group_open = true -%}
-  {%- endif -%}
+  {%- assign group_open = true -%}
   {%- assign group_heading_id = 'CollectionFilterHeading-' | append: filter_index -%}
   {%- assign group_body_id = 'CollectionFilterGroup-' | append: filter_index -%}
 

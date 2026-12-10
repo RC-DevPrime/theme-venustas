@@ -705,19 +705,11 @@
   .collection-page.is-filter-open .collection-filter-panel {
     grid-column: 1;
     grid-row: 1;
-    position: static;
-    height: auto;
-    overflow: visible;
     border: 0;
     border-radius: 0;
   }
 
-  .collection-page .collection-filter-panel__inner {
-    height: auto;
-  }
-
   .collection-page .collection-filter-panel__content {
-    overflow: visible;
     padding: 0;
   }
 
@@ -831,7 +823,8 @@
     row-gap: 25px;
   }
 
-  .collection-filter-panel {
+  .collection-page .collection-filter-panel,
+  .collection-page.is-filter-open .collection-filter-panel {
     display: block;
     position: fixed;
     inset: 0;
