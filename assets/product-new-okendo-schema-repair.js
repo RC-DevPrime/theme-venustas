@@ -72,6 +72,7 @@
     return changed;
   };
 
+  const schemaScripts = new Set();
   const repair = () => {
     // Shopify app snippet comments identify ownership even without script IDs.
     // Keep a stack because snippets can be nested inside other app snippets.
@@ -88,6 +89,7 @@
       }
       if (node.tagName !== 'SCRIPT' || node.type !== 'application/ld+json'
         || !snippets.includes('okendo-reviews-json-ld')) continue;
+      schemaScripts.add(node);
       try {
         const data = JSON.parse(node.textContent);
         if (repairGroup(data)) {
@@ -100,10 +102,37 @@
     }
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', repair, { once: true });
-  } else {
+  // Do not wait for other deferred scripts or DOMContentLoaded. Okendo's
+  // server-rendered markup precedes this asset in the product layout.
+  repair();
+
+  // Observe only identified Okendo scripts and direct changes to their parents,
+  // rather than scanning unrelated storefront DOM updates indefinitely.
+  const isJSONLD = (node) => node && node.nodeType === Node.ELEMENT_NODE
+    && node.matches('script[type="application/ld+json"]');
+  const observer = new MutationObserver((records) => {
+    const needsRepair = records.some((record) => {
+      if (schemaScripts.has(record.target) || schemaScripts.has(record.target.parentElement)) return true;
+      return Array.from(record.addedNodes).some(isJSONLD)
+        || Array.from(record.removedNodes || []).some((node) => schemaScripts.has(node));
+    });
+    if (!needsRepair) return;
+    observer.disconnect();
     repair();
-  }
+    watchScripts();
+  });
+  const watchScripts = () => {
+    for (const script of schemaScripts) {
+      if (!script.isConnected) {
+        schemaScripts.delete(script);
+        continue;
+      }
+      observer.observe(script, { childList: true, subtree: true, characterData: true });
+      observer.observe(script.parentElement, { childList: true });
+    }
+  };
+  watchScripts();
+
+  document.addEventListener('DOMContentLoaded', repair, { once: true });
   document.addEventListener('shopify:section:load', repair);
 })();
