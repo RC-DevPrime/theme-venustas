@@ -14,7 +14,12 @@
       {%- assign title_length = option_name.size | minus: 6 -%}
       {%- assign option_label = option_name | slice: 0, title_length | strip -%}
     {%- endif -%}
-    {%- if option_label != blank and option_label != 'Color' -%}
+    {%- assign is_color_option = false -%}
+    {%- assign option_name_lower = option_name | downcase -%}
+    {%- if option_name_lower contains 'color' -%}
+      {%- assign is_color_option = true -%}
+    {%- endif -%}
+    {%- if option_label != blank and is_color_option == false -%}
       {%- liquid
         assign child_label = option_label
 

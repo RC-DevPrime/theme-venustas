@@ -19,9 +19,14 @@
         {% for option in product.options_with_values %}
 
             {% assign selected_option_value = product.selected_or_first_available_variant.options[forloop.index0] %}
+            {% assign option_name_lower = option.name | downcase %}
+            {% assign is_size_option = true %}
+            {% if option_name_lower contains 'color' %}
+                {% assign is_size_option = false %}
+            {% endif %}
 
             {% if option.name != 'Color' %}
-                <fieldset class="variant js product-form__input variant-{{ option.name | handleize }}"{% if is_bundle_deal %} data-bundle-size-guide="{{ option.position }}"{% endif %}>
+                <fieldset class="variant js product-form__input variant-{{ option.name | handleize }}"{% if is_bundle_deal and is_size_option %} data-bundle-size-guide="{{ option.position }}"{% endif %}>
                     <legend class="variant-name form__label">
                         {{ option.name }}
                         <span class="variant-info variant--{{ option.name | handleize }}"> : {{ selected_option_value }}</span>
