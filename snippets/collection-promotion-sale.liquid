@@ -37,7 +37,7 @@
           {{ settings.collection_sale_image_desktop | image_url: width: 768 }} 768w,
           {{ settings.collection_sale_image_desktop | image_url: width: 1024 }} 1024w,
           {{ settings.collection_sale_image_desktop | image_url: width: 1600 }} 1600w"
-        sizes="(max-width: 899px) 100vw, 25vw"
+        sizes="(max-width: 899px) 50vw, 25vw"
         width="{{ settings.collection_sale_image_desktop.width }}"
         height="{{ settings.collection_sale_image_desktop.height }}"
         alt="{{ settings.collection_sale_image_desktop.alt | default: sale_heading | escape }}"

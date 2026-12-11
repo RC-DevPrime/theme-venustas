@@ -13,7 +13,7 @@
 {%- if settings.collection_promotion_image_desktop != blank and promotion_excluded == false -%}
   <article
     class="collection-promotion collection-promotion--image"
-    style="--collection-promotion-order-desktop: {{ settings.collection_promotion_desktop_position | default: 2 | times: 2 | minus: 1 }}; --collection-promotion-order-mobile: {{ settings.collection_promotion_mobile_position | default: 2 | times: 2 | minus: 1 }}; --collection-promotion-heading-color: {{ settings.collection_promotion_heading_color | default: '#ffffff' }}; --collection-promotion-description-color: {{ settings.collection_promotion_description_color | default: '#ffffff' }};"
+    style="--collection-promotion-order-desktop: {{ settings.collection_promotion_desktop_position | default: 2 | times: 2 | minus: 1 }}; --collection-promotion-order-mobile: {{ settings.collection_promotion_mobile_position | default: 2 | times: 2 | minus: 1 }}; --collection-promotion-heading-color: {{ settings.collection_promotion_heading_color | default: '#161616' }}; --collection-promotion-description-color: {{ settings.collection_promotion_description_color | default: '#515151' }};"
   >
     <picture class="collection-promotion__media">
       {%- if promotion_mobile_image != blank -%}
@@ -34,7 +34,7 @@
           {{ settings.collection_promotion_image_desktop | image_url: width: 768 }} 768w,
           {{ settings.collection_promotion_image_desktop | image_url: width: 1024 }} 1024w,
           {{ settings.collection_promotion_image_desktop | image_url: width: 1600 }} 1600w"
-        sizes="(max-width: 899px) 100vw, 25vw"
+        sizes="(max-width: 899px) 50vw, 25vw"
         width="{{ settings.collection_promotion_image_desktop.width }}"
         height="{{ settings.collection_promotion_image_desktop.height }}"
         alt="{{ settings.collection_promotion_image_desktop.alt | default: settings.collection_promotion_heading | escape }}"
