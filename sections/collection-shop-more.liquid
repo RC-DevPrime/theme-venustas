@@ -1,0 +1,135 @@
+{%- if section.blocks.size > 0 -%}
+  <section id="collection-shop-more-{{ section.id }}" class="collection-shop-more" aria-labelledby="collection-shop-more-title-{{ section.id }}">
+    <div class="collection-shop-more__inner">
+      <h2 id="collection-shop-more-title-{{ section.id }}" class="collection-shop-more__title">{{ section.settings.heading | escape }}</h2>
+
+      <div class="collection-shop-more__links">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.label != blank and block.settings.link != blank -%}
+            <a
+              class="collection-shop-more__link"
+              href="{{ block.settings.link }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.label | escape }}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {% style %}
+    #collection-shop-more-{{ section.id }} {
+      padding: 48px 20px 72px;
+      background: #fff;
+    }
+
+    #collection-shop-more-{{ section.id }} .collection-shop-more__inner {
+      width: min(100%, 1340px);
+      margin: 0 auto;
+    }
+
+    #collection-shop-more-{{ section.id }} .collection-shop-more__title {
+      margin: 0 0 12px;
+      color: #1a1a1a;
+      font-family: Montserrat, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1.21px;
+      line-height: 18.48px;
+      text-transform: uppercase;
+    }
+
+    #collection-shop-more-{{ section.id }} .collection-shop-more__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #collection-shop-more-{{ section.id }} .collection-shop-more__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 9px 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      color: #141414;
+      font-family: Montserrat, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    #collection-shop-more-{{ section.id }} .collection-shop-more__link:hover,
+    #collection-shop-more-{{ section.id }} .collection-shop-more__link:focus-visible {
+      border-color: #141414;
+    }
+
+    @media screen and (max-width: 767px) {
+      #collection-shop-more-{{ section.id }} {
+        padding: 20px 18px;
+      }
+
+      #collection-shop-more-{{ section.id }} .collection-shop-more__links {
+        gap: 8px;
+      }
+    }
+  {% endstyle %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shop more",
+  "class": "collection-shop-more-section",
+  "tag": "div",
+  "templates": ["collection"],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop more"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Shop more",
+      "blocks": [
+        {"type": "link", "settings": {"label": "Heated Vests", "link": "/collections/heated-vest-collection"}},
+        {"type": "link", "settings": {"label": "Heated Jackets", "link": "/collections/heated-jacket-collection"}},
+        {"type": "link", "settings": {"label": "Heated Hoodies", "link": "/collections/heated-hoodie-collection"}},
+        {"type": "link", "settings": {"label": "Heated Pants", "link": "/collections/heated-pants"}},
+        {"type": "link", "settings": {"label": "Ultra Warm 12V", "link": "/collections/12v-heated-apparel"}},
+        {"type": "link", "settings": {"label": "Extreme Cold", "link": "/collections/extreme-cold"}},
+        {"type": "link", "settings": {"label": "Hunting", "link": "/collections/hunting"}},
+        {"type": "link", "settings": {"label": "Work & Tactical", "link": "/collections/work-outdoors"}},
+        {"type": "link", "settings": {"label": "Batteries & Chargers", "link": "/collections/battery-collection"}},
+        {"type": "link", "settings": {"label": "Women's Heated Apparel", "link": "/collections/women-s-collection"}}
+      ]
+    }
+  ]
+}
+{% endschema %}
