@@ -1,0 +1,147 @@
+{%- comment -%}
+  One filter value. Color swatches keep their historical markup and appearance.
+  Size chips and regular list values are styled by collection-page.css.
+
+  @param {filter} filter - Shopify collection filter.
+  @param {filter_value} filter_value - One value of the filter.
+  @param {number} value_index - Index of the value inside filter.values.
+{%- endcomment -%}
+{%- capture input_id -%}Filter-{{ filter.param_name | handleize }}-{{ value_index }}{%- endcapture -%}
+
+{%- assign filter_label_key = filter.label | downcase | strip -%}
+{%- if filter_label_key == 'color' -%}
+  {%- assign color_value_raw = filter_value.label | downcase -%}
+  {%- assign words = color_value_raw | split: ' ' -%}
+  {%- assign base_color = words.last -%}
+  {%- assign color_handle = color_value_raw | handle -%}
+
+  {%- if color_value_raw == 'hi-vis orange' -%}
+    {%- assign base_color = '#ff6a13' -%}
+  {%- elsif color_value_raw == 'hi-vis yellow' -%}
+    {%- assign base_color = '#ffd400' -%}
+  {%- elsif color_value_raw == 'hi-vis blue' -%}
+    {%- assign base_color = '#2563eb' -%}
+  {%- elsif color_value_raw == 'hi-vis gray' or color_value_raw == 'hi-vis grey' -%}
+    {%- assign base_color = '#9ca3af' -%}
+  {%- elsif color_value_raw == 'silver pine' -%}
+    {%- assign base_color = '#6e7f6a' -%}
+  {%- elsif color_value_raw == 'grey' -%}
+    {%- assign base_color = '#808080' -%}
+  {%- elsif color_value_raw == 'navy' -%}
+    {%- assign base_color = '#1f2a44' -%}
+  {%- elsif color_value_raw == 'olive' -%}
+    {%- assign base_color = '#708238' -%}
+  {%- elsif color_value_raw == 'camo' -%}
+    {%- assign base_color = '#6b7753' -%}
+  {%- endif -%}
+
+  {%- assign swatch_file_name_exact = filter_value.label | strip | append: '.png' -%}
+  {%- assign swatch_file_name_handle = color_handle | append: '.png' -%}
+
+  {%- comment -%} Safe image lookup (no file_url). {%- endcomment -%}
+  {%- assign swatch_exact = images[swatch_file_name_exact] -%}
+  {%- assign swatch_handle = images[swatch_file_name_handle] -%}
+
+  {%- if swatch_exact == blank and swatch_handle == blank -%}
+    {%- assign fallback_swatch_handle = blank -%}
+    {%- if color_value_raw == 'hi-vis orange' -%}
+      {%- assign fallback_swatch_handle = 'orange.png' -%}
+    {%- elsif color_value_raw == 'hi-vis yellow' -%}
+      {%- assign fallback_swatch_handle = 'yellow.png' -%}
+    {%- elsif color_value_raw == 'hi-vis blue' -%}
+      {%- assign fallback_swatch_handle = 'blue.png' -%}
+    {%- elsif color_value_raw == 'hi-vis gray' or color_value_raw == 'hi-vis grey' -%}
+      {%- assign fallback_swatch_handle = 'grey.png' -%}
+    {%- endif -%}
+
+    {%- if fallback_swatch_handle != blank -%}
+      {%- assign swatch_handle = images[fallback_swatch_handle] -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign swatch_primary = blank -%}
+  {%- assign swatch_secondary = blank -%}
+  {%- if swatch_exact != blank -%}
+    {%- assign swatch_primary = swatch_exact -%}
+  {%- endif -%}
+  {%- if swatch_handle != blank -%}
+    {%- assign swatch_secondary = swatch_handle -%}
+  {%- endif -%}
+
+  {%- assign swatch_bg = blank -%}
+  {%- if swatch_primary != blank -%}
+    {%- assign swatch_bg = swatch_primary | image_url -%}
+  {%- elsif swatch_secondary != blank -%}
+    {%- assign swatch_bg = swatch_secondary | image_url -%}
+  {%- endif -%}
+
+  <div class="filter-group-display__list-item">
+    <label for="{{ input_id }}">
+      {{ filter_value.label }}
+      <input
+        type="checkbox"
+        name="{{ filter_value.param_name }}"
+        value="{{ filter_value.value | escape }}"
+        id="{{ input_id }}"
+        {% if filter_value.active %}checked{% endif %}
+      >
+      <span
+        class="variant-color-box"
+        style="
+          background-color: {{ base_color }};
+          {% if swatch_bg != blank %}
+            background-image: url('{{ swatch_bg }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+          {% endif %}
+        "
+        data-swatch-primary="{% if swatch_primary != blank %}{{ swatch_primary | image_url }}{% endif %}"
+        data-swatch-secondary="{% if swatch_secondary != blank %}{{ swatch_secondary | image_url }}{% endif %}"
+      ></span>
+      <span class="color-text">{{ filter_value.label }}</span>
+    </label>
+  </div>
+{%- elsif filter_label_key == 'size' -%}
+  <div class="filter-group-display__list-item">
+    <label for="{{ input_id }}">
+      <input
+        type="checkbox"
+        name="{{ filter_value.param_name }}"
+        value="{{ filter_value.value | escape }}"
+        id="{{ input_id }}"
+        {% if filter_value.active %}checked{% endif %}
+      >
+      <span class="checkmark"></span>
+      {{ filter_value.label | escape }}
+    </label>
+  </div>
+{%- else -%}
+  <div class="filter-group-display__list-item filter-group-display__list-item--list">
+    <label for="{{ input_id }}">
+      <input
+        type="checkbox"
+        name="{{ filter_value.param_name }}"
+        value="{{ filter_value.value | escape }}"
+        id="{{ input_id }}"
+        {% if filter_value.active %}checked{% endif %}
+      >
+      <span class="checkmark"></span>
+      <span class="filter-label">
+        {{- filter_value.label | escape -}}
+        {%- if filter_label_key == 'warmth' -%}
+          {%- assign warmth_label = filter_value.label | strip -%}
+          {%- case warmth_label -%}
+            {%- when 'Down to 14°F' -%}
+              <span class="filter-description">7.4V</span>
+            {%- when 'Down to -4°F' -%}
+              <span class="filter-description">Ultra Warm 12V</span>
+            {%- when 'Built for -40°F' -%}
+              <span class="filter-description">Extreme Cold</span>
+          {%- endcase -%}
+        {%- endif -%}
+      </span>
+      <span class="filter-count">{{ filter_value.count }}</span>
+    </label>
+  </div>
+{%- endif -%}

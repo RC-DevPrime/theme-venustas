@@ -300,6 +300,10 @@
         {{ 'collection.css' | asset_url | stylesheet_tag }}
       {%- endif -%}
 
+      {%- if template.name == 'collection' -%}
+        {{ 'collection-page.css' | asset_url | stylesheet_tag }}
+      {%- endif -%}
+
       {%- if template.name == 'article' -%}
         {{ 'article.css' | asset_url | stylesheet_tag }}
       {%- endif -%}
@@ -431,6 +435,7 @@
 
         {% if template.name == 'collection' %}
           <script src="{{ 'collection.js' | asset_url }}" defer></script>
+          <script src="{{ 'collection-page.js' | asset_url }}" defer></script>
         {% endif %}
 
         <script src="{{ 'popup-cart.js' | asset_url }}" defer></script>

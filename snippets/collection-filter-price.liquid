@@ -1,0 +1,103 @@
+{%- comment -%}
+  Price range filter rendered as fixed brackets. Shopify only supports one
+  price range per request (`filter.v.price.gte` + `filter.v.price.lte`), so the
+  brackets behave as a single-select group: the checked bracket owns the two
+  hidden inputs that are actually submitted.
+
+  @param {filter} filter - Shopify price_range filter.
+{%- endcomment -%}
+{%- assign price_range_max = filter.range_max | money_without_currency | replace: ',', '' | plus: 0 -%}
+
+{%- assign price_min_units = blank -%}
+{%- if filter.min_value.value != blank -%}
+  {%- assign price_min_units = filter.min_value.value | money_without_currency | replace: ',', '' | plus: 0 -%}
+{%- endif -%}
+{%- assign price_max_units = blank -%}
+{%- if filter.max_value.value != blank -%}
+  {%- assign price_max_units = filter.max_value.value | money_without_currency | replace: ',', '' | plus: 0 -%}
+{%- endif -%}
+
+{%- assign price_min_for_match = price_min_units | default: 0 -%}
+{%- assign price_buckets = '0:100,100:150,150:200,200:' | split: ',' -%}
+{%- assign price_input_id_prefix = 'PriceBucket-' | append: filter.param_name | handleize -%}
+
+<div class="collection-price-filter" data-price-filter>
+  <input
+    type="hidden"
+    name="filter.v.price.gte"
+    data-price-gte
+    {% if price_min_units != blank %}
+      value="{{ price_min_units }}"
+    {% else %}
+      disabled
+    {% endif %}
+  >
+  <input
+    type="hidden"
+    name="filter.v.price.lte"
+    data-price-lte
+    {% if price_max_units != blank %}
+      value="{{ price_max_units }}"
+    {% else %}
+      disabled
+    {% endif %}
+  >
+
+  <ul class="collection-price-filter__list" role="list">
+    {%- for bucket in price_buckets -%}
+      {%- assign bounds = bucket | split: ':' -%}
+      {%- assign bucket_min = bounds[0] | plus: 0 -%}
+      {%- assign bucket_max_raw = bounds[1] -%}
+      {%- assign bucket_hidden = false -%}
+      {%- if price_range_max > 0 and bucket_min >= price_range_max and bucket_min > 0 -%}
+        {%- assign bucket_hidden = true -%}
+      {%- endif -%}
+
+      {%- assign bucket_active = false -%}
+      {%- if price_min_for_match == bucket_min -%}
+        {%- if bucket_max_raw == blank -%}
+          {%- if price_max_units == blank -%}
+            {%- assign bucket_active = true -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- assign bucket_max = bucket_max_raw | plus: 0 -%}
+          {%- if price_max_units == bucket_max -%}
+            {%- assign bucket_active = true -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- unless bucket_hidden -%}
+        {%- assign bucket_input_id = price_input_id_prefix | append: '-' | append: bucket_min -%}
+        <li class="collection-price-filter__item">
+          <label class="collection-price-filter__label" for="{{ bucket_input_id }}">
+            <input
+              class="collection-price-filter__input"
+              type="checkbox"
+              id="{{ bucket_input_id }}"
+              data-price-bucket
+              data-price-min="{{ bucket_min }}"
+              {% if bucket_max_raw != blank %}data-price-max="{{ bucket_max_raw }}"{% endif %}
+              {% if bucket_active %}checked{% endif %}
+            >
+            <span class="checkmark"></span>
+            <span class="collection-price-filter__text">
+              {%- assign bucket_min_money = bucket_min | times: 100 | money_without_trailing_zeros -%}
+              {%- if bucket_max_raw == blank -%}
+                {{ bucket_min_money }} &amp; up
+              {%- else -%}
+                {%- assign bucket_max = bucket_max_raw | plus: 0 -%}
+                {%- assign bucket_max_money = bucket_max | times: 100 | money_without_trailing_zeros -%}
+                {%- if bucket_min == 0 -%}
+                  Under {{ bucket_max_money }}
+                {%- else -%}
+                  {{ bucket_min_money }} – {{ bucket_max_money }}
+                {%- endif -%}
+              {%- endif -%}
+            </span>
+          </label>
+        </li>
+      {%- endunless -%}
+    {%- endfor -%}
+  </ul>
+</div>
