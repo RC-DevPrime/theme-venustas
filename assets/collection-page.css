@@ -327,6 +327,139 @@ html {
   row-gap: 40px;
 }
 
+/* Collection product promotion ----------------------------------------- */
+.collection-page .products-row > .products {
+  order: var(--collection-product-order, 0);
+}
+
+.collection-page .products-row > .collection-promotion {
+  position: relative;
+  display: block;
+  grid-column: span 1;
+  grid-row: auto;
+  min-width: 0;
+  overflow: hidden;
+  order: var(--collection-promotion-order-desktop, 3);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.collection-promotion__media,
+.collection-promotion__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.collection-promotion__media {
+  position: absolute;
+  inset: 0;
+}
+
+.collection-promotion__image {
+  object-fit: cover;
+}
+
+.collection-promotion__content {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 30px 25px;
+  color: #fff;
+}
+
+.collection-promotion__heading {
+  margin: 0 0 8px;
+  color: var(--collection-promotion-heading-color, #fff);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.collection-promotion__description {
+  margin: 0 0 20px;
+  color: var(--collection-promotion-description-color, #fff);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.collection-promotion__description > :first-child,
+.collection-promotion__description > :last-child {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.collection-promotion__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 20px;
+  background: #b93205;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.collection-promotion__button:hover,
+.collection-promotion__button:focus-visible {
+  background: #922800;
+  color: #fff;
+}
+
+.collection-promotion--sale .collection-promotion-sale__heading {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.collection-promotion--sale .collection-promotion-sale__sub-heading {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.collection-promotion--sale .collection-promotion-sale__description,
+.collection-promotion--video .collection-promotion-video__description {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.collection-promotion--sale .collection-promotion-sale__sub-heading-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.collection-promotion--sale .collection-promotion-sale__element {
+  width: auto;
+  height: 25px;
+  object-fit: cover;
+}
+
+.collection-promotion--video .collection-promotion-video__heading {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.collection-page__empty {
+  margin: 0;
+  color: #1a1a1a;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
 .collection-page.is-filter-open .products-row {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -745,14 +878,6 @@ html {
   border-color: #b93205;
 }
 
-/* Desktop promo cells flow freely in the four-column collapsed grid. */
-@media only screen and (min-width: 1280px) {
-  .collection-page:not(.is-filter-open) .products-row > .promotion-box {
-    grid-row: auto;
-    grid-column: auto;
-  }
-}
-
 @media only screen and (min-width: 1650px) {
   .main-collection.collection-page {
     --collection-panel-width: 400px;
@@ -776,10 +901,40 @@ html {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .collection-page .products-row > .promotion-box {
+}
+
+@media only screen and (max-width: 899px) {
+  .collection-page .products-row > .collection-promotion {
     grid-column: 1 / -1;
     grid-row: auto;
     height: 298px;
+    order: var(--collection-promotion-order-mobile, 3);
+  }
+
+  .collection-promotion__content {
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .collection-promotion__heading {
+    font-size: 20px;
+  }
+
+  .collection-promotion__description {
+    font-size: 14px;
+  }
+
+  .collection-promotion--sale .collection-promotion-sale__heading,
+  .collection-promotion--video .collection-promotion-video__heading {
+    font-size: 20px;
+  }
+
+  .collection-promotion--sale .collection-promotion-sale__sub-heading {
+    font-size: 16px;
+  }
+
+  .collection-promotion--sale .collection-promotion-sale__element {
+    height: 20px;
   }
 }
 

@@ -39,18 +39,6 @@
         width: 100%;
         padding: 30px 25px;
     }
-    aside.promotion-box.promotion-sale .promotion-content .element-img{
-        height:25px;
-        width:auto;
-        object-fit:cover;
-        margin-top:0;
-    }
-    aside.promotion-box.promotion-sale .promotion-content .sub-heading{
-        display:flex;
-        align-items:center;
-        position:relative;
-        gap:6px;
-    }
     aside.promotion-box.promotion-sale .promotion-content{
         top:0;
         bottom:0;
@@ -113,12 +101,6 @@
             grid-column: 1 / -1;
             height: 298px;
         }
-        .main-collection .products-row > .promotion-box:nth-of-type(1){
-            grid-row: 2;
-        }
-        .main-collection .products-row > .promotion-box:nth-of-type(2){
-            grid-row: 4;
-        }
         #shopify-section-{{ section.id }} .promotion-box .promotion-box__bg--desktop{
             display:none;
         }
@@ -131,13 +113,6 @@
         aside.promotion-box .promotion-content{
             padding:5px;
             text-align:center;
-        }
-        aside.promotion-box.promotion-sale .promotion-content .element-img{
-            height:20px;
-            margin-left:0;
-        }
-        aside.promotion-box.promotion-image .promotion-content{
-            padding:20px 10px;
         }
     }
 {% endstyle %}
@@ -153,58 +128,11 @@
                 {% paginate collection.products by 9 %}
                         {% if collection_count > 0 %}
                             <div class="grid products-row">
+                                {% render 'collection-promotion-image', collection: collection %}
                                 {% for block in section.blocks %}
-                                    {% if block.type == 'promotion_image' %}
+                                    {% if block.type == 'promotion_sale' %}
                                         {% assign promotion_bg_mobile = block.settings.background_image_mobile | default: block.settings.background_image %}
-                                        <aside class="promotion-box promotion-image g-col-1 grid-row-{{ block.settings.grid_range_row }} grid-column-{{ block.settings.grid_range_column }}">
-                                            <img
-                                                src="{{ block.settings.background_image | img_url: '1024x1024' }}"
-                                                srcset="
-                                                    {{ block.settings.background_image | img_url: '480x480' }} 480w,
-                                                    {{ block.settings.background_image | img_url: '768x768' }} 768w,
-                                                    {{ block.settings.background_image | img_url: '1024x1024' }} 1024w,
-                                                    {{ block.settings.background_image | img_url: '1600x1600' }} 1600w"
-                                                sizes="100vw"
-                                                width="100%"
-                                                height="100%"
-                                                alt="{{ block.settings.background_image.alt | escape }}"
-                                                loading="lazy"
-                                                decoding="async"
-                                                class="bg-image promotion-box__bg--desktop"
-                                            />
-                                            {% if promotion_bg_mobile != blank %}
-                                                <img
-                                                    src="{{ promotion_bg_mobile | img_url: '1024x1024' }}"
-                                                    srcset="
-                                                        {{ promotion_bg_mobile | img_url: '480x480' }} 480w,
-                                                        {{ promotion_bg_mobile | img_url: '768x768' }} 768w,
-                                                        {{ promotion_bg_mobile | img_url: '1024x1024' }} 1024w,
-                                                        {{ promotion_bg_mobile | img_url: '1600x1600' }} 1600w"
-                                                    sizes="100vw"
-                                                    width="100%"
-                                                    height="100%"
-                                                    alt="{{ promotion_bg_mobile.alt | escape }}"
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                    class="bg-image promotion-box__bg--mobile"
-                                                />
-                                            {% endif %}
-
-                                            <div class="promotion-content">
-                                                <div class="pp-bold pretitle-lg pb-1 d-lg-block d-md-block d-sm-none" style="color: {{ block.settings.heading_color }}">{{ block.settings.heading }}</div>
-                                                <div class="pp-bold pretitle pb-1 d-lg-none d-md-none d-sm-block" style="color: {{ block.settings.heading_color }}">{{ block.settings.heading }}</div>
-                                                <div class="pp-regular f-white body-lg pb-3 d-lg-block d-md-block d-sm-none" style="color: {{ block.settings.description_color }}">{{block.settings.description }}</div>
-                                                <div class="pp-regular f-white body pb-3 d-lg-none d-md-none d-sm-block" style="color: {{ block.settings.description_color }}">{{block.settings.description }}</div>
-                                                <a href="{{ block.settings.btn_link }}" class="btn-hover btn-main py-lg-2 py-md-2 py-sm-2">
-                                                    <span class="pp-semibold body f-white">
-                                                        {{ block.settings.btn_label }}
-                                                    </span>
-                                                </a>
-                                            </div>
-                                        </aside>
-                                    {% elsif block.type == 'promotion_sale' %}
-                                        {% assign promotion_bg_mobile = block.settings.background_image_mobile | default: block.settings.background_image %}
-                                        <aside class="promotion-box promotion-sale g-col-1 grid-row-{{ block.settings.grid_range_row }} grid-column-{{ block.settings.grid_range_column }}">
+                                        <aside class="promotion-box collection-promotion--sale g-col-1 grid-row-{{ block.settings.grid_range_row }} grid-column-{{ block.settings.grid_range_column }}">
                                             <img
                                                 src="{{ block.settings.background_image | img_url: '1024x1024' }}"
                                                 srcset="
@@ -238,23 +166,15 @@
                                                 />
                                             {% endif %}
                                             <div class="promotion-content d-flex flex-column align-items-center justify-content-center">
-                                                <div class="pp-bold text-center title-md pb-1" style="color: {{ block.settings.heading_color }}">
+                                                <div class="collection-promotion-sale__heading" style="color: {{ block.settings.heading_color }}">
                                                     {% if collection.metafields.custom.banner_heading_sale != blank %}
                                                         {{ collection.metafields.custom.banner_heading_sale }}
                                                     {% else %}
                                                         {{ block.settings.heading }}
                                                     {% endif %}
                                                 </div>
-                                                <div class="sub-heading">
-                                                    <div class="pp-bold text-center pretitle-lg pb-1 d-lg-block d-md-block d-sm-none" style="color: {{ block.settings.sub_heading_color }}">
-                                                        {% if collection.metafields.custom.banner_sub_heading_sale != blank %}
-                                                            {{ collection.metafields.custom.banner_sub_heading_sale }}
-                                                        {% else %}
-                                                            {{ block.settings.sub_heading }}
-                                                        {% endif %}
-                                                    </div>
-                                                    <div class="pp-bold text-center body-xl pb-1 d-lg-none d-md-none d-sm-block" style="color: {{ block.settings.sub_heading_color }}">
-                                                        
+                                                <div class="collection-promotion-sale__sub-heading-wrap">
+                                                    <div class="collection-promotion-sale__sub-heading" style="color: {{ block.settings.sub_heading_color }}">
                                                         {% if collection.metafields.custom.banner_sub_heading_sale != blank %}
                                                             {{ collection.metafields.custom.banner_sub_heading_sale }}
                                                         {% else %}
@@ -274,20 +194,18 @@
                                                         alt="{{ block.settings.element_image.alt | escape }}"
                                                         loading="lazy"
                                                         decoding="async"
-                                                        class="element-img"
+                                                        class="collection-promotion-sale__element"
                                                     />
 
                                                 </div>
-                                                <p class="pp-regular text-center body-lg pb-3" style="color: {{ block.settings.description_color }}">{{block.settings.description }}</p>
+                                                <p class="collection-promotion-sale__description" style="color: {{ block.settings.description_color }}">{{ block.settings.description }}</p>
                                                 <a href="{{ block.settings.btn_link }}" class="btn-hover btn-main py-lg-2 py-md-2 py-sm-2">
-                                                    <span class="pp-semibold body f-white">
-                                                        {{ block.settings.btn_label }}
-                                                    </span>
+                                                    {{ block.settings.btn_label }}
                                                 </a>
                                             </div>
                                         </aside>
                                     {% else %}
-                                        <aside class="promotion-box promotion-video g-col-1 grid-row-{{ block.settings.grid_range_row }} grid-column-{{ block.settings.grid_range_column }}">
+                                        <aside class="promotion-box collection-promotion--video g-col-1 grid-row-{{ block.settings.grid_range_row }} grid-column-{{ block.settings.grid_range_column }}">
                                             {% assign large_poster = block.settings.video.preview_image | image_url: width: 2000 %}
 
                                             {{ block.settings.video | video_tag: 
@@ -298,12 +216,10 @@
                                                 poster: large_poster 
                                             }}
                                             <div class="promotion-content">
-                                                <h4 class="pp-bold pretitle-lg pb-1" style="color: {{ block.settings.heading_color }}">{{ block.settings.heading }}</h4>
-                                                <p class="pp-regular f-white body-lg pb-3" style="color: {{ block.settings.description_color }}">{{block.settings.description }}</p>
+                                                <h4 class="collection-promotion-video__heading" style="color: {{ block.settings.heading_color }}">{{ block.settings.heading }}</h4>
+                                                <p class="collection-promotion-video__description" style="color: {{ block.settings.description_color }}">{{ block.settings.description }}</p>
                                                 <a href="{{ block.settings.btn_link }}" class="btn-hover btn-main py-lg-2 py-md-2 py-sm-2">
-                                                    <span class="pp-semibold body f-white">
-                                                        {{ block.settings.btn_label }}
-                                                    </span>
+                                                    {{ block.settings.btn_label }}
                                                 </a>
                                             </div>
                                         </aside>
@@ -311,14 +227,14 @@
                                 {% endfor %}
                                 {% for product in collection.products %}
 
-                                    <div class="g-col-1 products">
+                                    <div class="g-col-1 products" style="--collection-product-order: {{ forloop.index | times: 2 }};">
                                         {% render 'product-item', product: product, image_sizes: '(max-width: 1279px) 50vw, 33vw' %}
                                     </div>
                     
                                 {% endfor %}
                             </div>
                         {% else %}
-                            <h3 class="pretitle-lg mt-bold f-black">No product found.</h3>
+                            <h3 class="collection-page__empty">No product found.</h3>
                         {% endif %}
                             <div class="collection-footer" data-product-count="{{ collection.products_count }}">
                                 {% if paginate.next %}
@@ -377,74 +293,6 @@
         }
     ],
     "blocks": [
-        {
-            "type": "promotion_image",
-            "name": "Promotion Box - Image",
-            "settings": [   
-                {
-                    "type": "image_picker",
-                    "id": "background_image",
-                    "label": "Background Image"
-                },
-                {
-                    "type": "image_picker",
-                    "id": "background_image_mobile",
-                    "label": "Mobile Background Image",
-                    "info": "Optional. Uses the desktop image when empty."
-                },
-                {
-                    "type": "text",
-                    "id": "heading",
-                    "label": "Heading"
-                },
-                {
-                    "type": "color",
-                    "id": "heading_color",
-                    "label": "Heading Color",
-                    "default": "#FFFFFF"
-                },
-                {
-                    "type": "richtext",
-                    "id": "description",
-                    "label": "Description"
-                },
-                {
-                    "type": "color",
-                    "id": "description_color",
-                    "label": "Description Color",
-                    "default": "#FFFFFF"
-                },
-                {
-                    "type": "text",
-                    "id": "btn_label",
-                    "label": "Button Label",
-                    "default": "Explore"
-                },
-                {
-                    "type": "url",
-                    "id": "btn_link",
-                    "label": "Button Link"
-                },
-                {
-                    "type": "range",
-                    "id": "grid_range_row",
-                    "min": 1,
-                    "max": 9,
-                    "step": 1,
-                    "label": "Grid Range - Row",
-                    "default": 1
-                },
-                {
-                    "type": "range",
-                    "id": "grid_range_column",
-                    "min": 1,
-                    "max": 3,
-                    "step": 1,
-                    "label": "Grid Range - Column",
-                    "default": 1
-                }
-            ]
-        },
         {
             "type": "promotion_video",
             "name": "Promotion Box - Video",
