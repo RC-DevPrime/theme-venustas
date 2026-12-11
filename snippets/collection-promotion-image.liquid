@@ -13,7 +13,7 @@
 {%- if settings.collection_promotion_image_desktop != blank and promotion_excluded == false -%}
   <article
     class="collection-promotion collection-promotion--image"
-    style="--collection-promotion-order-desktop: {{ settings.collection_promotion_desktop_position | default: 2 | times: 2 | minus: 1 }}; --collection-promotion-order-mobile: {{ settings.collection_promotion_mobile_position | default: 2 | times: 2 | minus: 1 }}; --collection-promotion-heading-color: {{ settings.collection_promotion_heading_color | default: '#161616' }}; --collection-promotion-description-color: {{ settings.collection_promotion_description_color | default: '#515151' }};"
+    style="--collection-promotion-order-desktop: {{ settings.collection_promotion_desktop_position | default: 2 | times: 2 | minus: 1 }}; --collection-promotion-order-mobile: {{ settings.collection_promotion_mobile_position | default: 2 | times: 2 | minus: 1 }}; --collection-promotion-heading-color: {{ settings.collection_promotion_heading_color | default: '#ffffff' }}; --collection-promotion-description-color: {{ settings.collection_promotion_description_color | default: '#ffffff' }}; --collection-promotion-pretitle-color: {{ settings.collection_promotion_pretitle_color | default: '#ff4f1f' }};"
   >
     <picture class="collection-promotion__media">
       {%- if promotion_mobile_image != blank -%}
@@ -24,7 +24,7 @@
             {{ promotion_mobile_image | image_url: width: 600 }} 600w,
             {{ promotion_mobile_image | image_url: width: 750 }} 750w,
             {{ promotion_mobile_image | image_url: width: 900 }} 900w"
-          sizes="100vw"
+          sizes="50vw"
         >
       {%- endif -%}
       <img
@@ -45,6 +45,9 @@
     </picture>
 
     <div class="collection-promotion__content">
+      {%- if settings.collection_promotion_pretitle != blank -%}
+        <div class="collection-promotion__pretitle">{{ settings.collection_promotion_pretitle | escape }}</div>
+      {%- endif -%}
       {%- if settings.collection_promotion_heading != blank -%}
         <h3 class="collection-promotion__heading">{{ settings.collection_promotion_heading | escape }}</h3>
       {%- endif -%}
@@ -52,10 +55,17 @@
         <div class="collection-promotion__description rte">{{ settings.collection_promotion_description }}</div>
       {%- endif -%}
       {%- if settings.collection_promotion_button_label != blank and settings.collection_promotion_button_link != blank -%}
-        <a class="collection-promotion__button" href="{{ settings.collection_promotion_button_link }}">
+        <span class="collection-promotion__button">
           {{ settings.collection_promotion_button_label | escape }}
-        </a>
+        </span>
       {%- endif -%}
     </div>
+    {%- if settings.collection_promotion_button_link != blank -%}
+      <a
+        class="collection-promotion__card-link"
+        href="{{ settings.collection_promotion_button_link | escape }}"
+        aria-label="{{ settings.collection_promotion_button_label | default: settings.collection_promotion_heading | default: 'View collection' | escape }}"
+      ></a>
+    {%- endif -%}
   </article>
 {%- endif -%}
