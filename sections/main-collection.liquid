@@ -143,6 +143,7 @@
 {% endstyle %}
 <section class="container main-collection section-content collection-page pt-0" data-collection-page data-section-id="{{ section.id }}">
 
+    {% render 'collection-intro', collection: collection %}
     {% render 'collection-toolbar', collection: collection, section: section %}
 
     <div class="collection-page__body">

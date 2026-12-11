@@ -1,0 +1,17 @@
+{%- assign collection_description_text = collection.description | strip_html | strip -%}
+
+<header class="collection-intro">
+  <nav class="collection-intro__breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span aria-hidden="true">&gt;</span>
+    <span aria-current="page" class='page'>{{ collection.title | escape }}</span>
+  </nav>
+
+  <h1 class="collection-intro__title">{{ collection.title | escape }}</h1>
+
+  {%- if collection_description_text != blank -%}
+    <div class="collection-intro__description rte">
+      {{ collection.description }}
+    </div>
+  {%- endif -%}
+</header>
