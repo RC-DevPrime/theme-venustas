@@ -107,7 +107,7 @@
 
   function revealCategoryTab(tab) {
     const tabs = tab.closest('[data-collection-tabs]');
-    if (!isMobile() || !tabs || tabs.scrollWidth <= tabs.clientWidth) return;
+    if (!tabs || tabs.scrollWidth <= tabs.clientWidth) return;
     const left = tabs.scrollLeft + tab.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
     tabs.scrollTo({
       left: Math.max(0, Math.min(left, tabs.scrollWidth - tabs.clientWidth)),

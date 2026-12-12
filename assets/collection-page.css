@@ -1050,6 +1050,11 @@ html {
     column-gap: 32px;
   }
 
+  .collection-page:not(.is-filter-open) .collection-toolbar__row:has(.collection-tabs) {
+    grid-template-columns: calc((100% - 72px) / 4) minmax(0, 1fr) auto;
+    column-gap: 24px;
+  }
+
   .collection-page .collection-toolbar__controls {
     display: contents;
   }
@@ -1129,6 +1134,13 @@ html {
   .collection-page.is-filter-open .collection-page__products {
     grid-column: 2;
     grid-row: 1;
+  }
+}
+
+@media only screen and (min-width: 900px) and (max-width: 1279px) {
+  .collection-page:not(.is-filter-open) .collection-toolbar__row:has(.collection-tabs) {
+    grid-template-columns: calc((100% - 36px) / 3) minmax(0, 1fr) auto;
+    column-gap: 18px;
   }
 }
 
