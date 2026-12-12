@@ -1118,9 +1118,9 @@
       },
       {
         "type": "collection_list",
-        "id": "collection_promotion_excluded_collections",
-        "label": "Excluded collections",
-        "info": "Promotion is hidden on selected collections.",
+        "id": "collection_promotion_display_collections",
+        "label": "Display collections",
+        "info": "Show this image only on selected collections. Leave empty to hide it. This image takes priority if a collection is selected for both images.",
         "limit": 50
       },
       {
@@ -1173,6 +1173,13 @@
       {
         "type": "header",
         "content": "Sale promotion image"
+      },
+      {
+        "type": "collection_list",
+        "id": "collection_sale_display_collections",
+        "label": "Sale display collections",
+        "info": "Show this image only on selected collections. Leave empty to hide it. The first promotion image takes priority if both are selected.",
+        "limit": 50
       },
       {
         "type": "image_picker",

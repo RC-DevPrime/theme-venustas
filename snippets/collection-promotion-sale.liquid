@@ -1,19 +1,28 @@
 {%- liquid
   assign sale_mobile_image = settings.collection_sale_image_mobile | default: settings.collection_sale_image_desktop
-  assign sale_excluded = false
+  assign sale_visible = false
 
-  for excluded_collection in settings.collection_promotion_excluded_collections
-    if excluded_collection.handle == collection.handle
-      assign sale_excluded = true
+  for display_collection in settings.collection_sale_display_collections
+    if display_collection.handle == collection.handle
+      assign sale_visible = true
       break
     endif
   endfor
+
+  if sale_visible and settings.collection_promotion_image_desktop != blank
+    for display_collection in settings.collection_promotion_display_collections
+      if display_collection.handle == collection.handle
+        assign sale_visible = false
+        break
+      endif
+    endfor
+  endif
 
   assign sale_heading = collection.metafields.custom.banner_heading_sale | default: settings.collection_sale_heading
   assign sale_sub_heading = collection.metafields.custom.banner_sub_heading_sale | default: settings.collection_sale_sub_heading
 -%}
 
-{%- if settings.collection_sale_image_desktop != blank and sale_excluded == false -%}
+{%- if settings.collection_sale_image_desktop != blank and sale_visible -%}
   <article
     class="collection-promotion collection-promotion--sale"
     style="--collection-promotion-order-desktop: {{ settings.collection_sale_desktop_position | default: 7 | times: 2 | minus: 1 }}; --collection-promotion-order-mobile: {{ settings.collection_sale_mobile_position | default: 7 | times: 2 | minus: 1 }};"
