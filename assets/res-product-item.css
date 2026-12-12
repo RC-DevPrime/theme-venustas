@@ -22,7 +22,7 @@
     font-weight: 600;
     top: 0;
     left: 0;
-    z-index: 3;
+    z-index: 6;
     background: linear-gradient(91deg, #DB451C 34.47%, #FF7D3E 100%);
     color: #fff;
     font-size: 9px;
@@ -31,7 +31,8 @@
 }
 
 .badge.sale-badge span {
-    padding: 5px 6px;
+    padding: 4px 6px;
+    font-size:9px;
 }
 
 .badge.new-badge {
@@ -46,7 +47,7 @@
     line-height: normal;
     font-size: 9px;
     border-radius: 0;
-    z-index: 3;
+    z-index: 6;
 }
 .product-item--new .product-image:has(.bss-pl-frontend) .badge.new-badge {
     display: none;
@@ -72,7 +73,7 @@
     object-fit: cover;
     width: 100%;
     height: 100%;
-    z-index: 2;
+    z-index: 5;
     transition: opacity .5s ease, scale .6s ease .1s;
 }
 
@@ -294,7 +295,7 @@
     position: absolute;
     right: 4px;
     bottom: 20px;
-    z-index: 4;
+    z-index: 7;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -397,8 +398,8 @@
         font-size:12px;
     }
     .badge.sale-badge span{
-        padding:7px 8px;
         font-size:12px;
+        padding:6px 8px;
     }
    
     .product-item--new .product-card__quick-add {
