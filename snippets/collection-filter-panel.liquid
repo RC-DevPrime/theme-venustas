@@ -5,8 +5,8 @@
   @param {collection} collection - Current collection.
   @param {section} section - Current section (stable IDs).
 {%- endcomment -%}
-{%- assign filter_order = 'Size,Warmth,Color,Deals,Price,Style,Features' | split: ',' -%}
-{%- assign hidden_filter_labels = '|runtime|heating zone|heating zones|gender|' -%}
+{%- assign filter_order = 'Size,Warmth,Color,Deals,Price,Style,Features,Gender' | split: ',' -%}
+{%- assign hidden_filter_labels = '|runtime|heating zone|heating zones|' -%}
 
 <aside
   id="CollectionFilters-{{ section.id }}"
