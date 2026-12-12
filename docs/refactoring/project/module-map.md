@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | header.liquid | style/res-base/main.js | `.header`、桌面／移动导航、公告；根高度变量 |
 | main.js | 商品／支持页导航等 | `header:heightchange`、resize 更新 `.sticky-top`、`.nav-mobile`、`.header-nav-section`、`.main-support-nav`、`.main-product-support-nav` |
-| Header DOM | collection.js | `.shopify-section-group-header-group .header` 的 outerHeight；筛选 sticky top = Header 高度 + 50 |
+| Header DOM | collection-page.js | `.shopify-section-group-header-group .header-new` 的 outerHeight；筛选面板 sticky top = Header 高度 + 24 |
 | Header DOM | product.js | `nav.header` 的 header-hide 显隐；商品导航滚动逻辑 |
 | header `.icon-cart` | popup-cart.js | 打开购物车，更新 `.icon-cart .dot` |
 | search section | main.js + predictive-search.js | 展开搜索、输入、建议结果容器；请求 section_id=predictive-search（本地目标缺失，见问题档案） |

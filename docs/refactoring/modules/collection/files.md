@@ -1,5 +1,14 @@
 # Collection 实际文件清单
 
+## 2026-12-08 筛选 / 排序重构（右侧面板 + 动态分类 Tab + 价格区间）
+
+- 新增 [snippets/collection-toolbar.liquid](../../../../snippets/collection-toolbar.liquid)、[collection-filter-panel.liquid](../../../../snippets/collection-filter-panel.liquid)、[collection-filter-group.liquid](../../../../snippets/collection-filter-group.liquid)、[collection-filter-value.liquid](../../../../snippets/collection-filter-value.liquid)、[collection-filter-price.liquid](../../../../snippets/collection-filter-price.liquid)、[collection-filter-size.liquid](../../../../snippets/collection-filter-size.liquid)。
+- 新增 [assets/collection-page.css](../../../../assets/collection-page.css)、[assets/collection-page.js](../../../../assets/collection-page.js)。
+- [sections/main-collection.liquid](../../../../sections/main-collection.liquid)：改为工具栏 + `[data-collection-results]` + `[data-collection-filters]`，删除旧 `.main-collection-top`／`.filter-list-container`／`.filter-form.desktop`／`.sort-by.desktop` 结构；schema 新增 `show_category_tabs`。
+- [assets/collection.js](../../../../assets/collection.js)：删除 `filterCollection` 等旧筛选逻辑，保留 slider／Load More。
+- [layout/theme.liquid](../../../../layout/theme.liquid)：collection 模板加载新 CSS／JS。
+- 未改 61 个 `templates/collection*.json`、`snippets/product-*`、`sections/main-search.liquid`、`assets/search.js`。
+
 ## 2026-12-01 主集合换新卡片核对 + 移除 custom-label／Proviews
 
 - [sections/main-collection.liquid](../../../../sections/main-collection.liquid) L769：已是 `{% render 'product-item' %}`；本轮把 `image_sizes` 改为 `'(max-width: 1279px) 50vw, 33vw'`（900–1279px 的 `.products-row` 是 2 列）。

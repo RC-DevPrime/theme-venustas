@@ -1,0 +1,12 @@
+{%- assign collection_description_text = collection.description | strip_html | strip -%}
+
+<header class="collection-intro">
+
+  <h1 class="collection-intro__title">{{ collection.title | escape }}</h1>
+
+  {%- if collection_description_text != blank -%}
+    <div class="collection-intro__description rte">
+      {{ collection.description }}
+    </div>
+  {%- endif -%}
+</header>

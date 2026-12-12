@@ -1,0 +1,153 @@
+{%- comment -%}
+  Collection toolbar: category tabs built from the Product type filter, plus the
+  filter toggle and sort select. Tab labels are derived from the filter values so
+  no category list is hardcoded.
+
+  @param {collection} collection - Current collection.
+  @param {section} section - Current section (settings + stable IDs).
+{%- endcomment -%}
+{%- assign product_type_filter = blank -%}
+{%- for filter in collection.filters -%}
+  {%- if filter.param_name == 'filter.p.product_type' -%}
+    {%- assign product_type_filter = filter -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign show_tabs = false -%}
+{%- if section.settings.show_category_tabs and product_type_filter != blank -%}
+  {%- assign show_tabs = true -%}
+{%- endif -%}
+
+{%- assign has_active_type = false -%}
+{%- if product_type_filter != blank -%}
+  {%- for filter_value in product_type_filter.values -%}
+    {%- if filter_value.active -%}
+      {%- assign has_active_type = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+{%- assign active_sort_value = sort_by | default: collection.sort_options.first.value -%}
+{%- assign current_sort_name = collection.sort_options.first.name -%}
+{%- for option in collection.sort_options -%}
+  {%- if option.value == active_sort_value -%}
+    {%- assign current_sort_name = option.name -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="collection-toolbar">
+  <div class="collection-toolbar__row">
+    {%- if show_tabs -%}
+      <nav class="collection-tabs" aria-label="Product categories" data-collection-tabs>
+        <a
+          class="collection-tab{% unless has_active_type %} is-active{% endunless %}"
+          href="{{ collection.url }}"
+          data-collection-tab
+          data-product-type=""
+        >
+          All
+        </a>
+        {%- for filter_value in product_type_filter.values -%}
+          {%- if filter_value.count > 0 or filter_value.active -%}
+            {%- assign tab_label = filter_value.label -%}
+            {%- if tab_label contains 'Heated ' -%}
+              {%- assign tab_label = tab_label | remove_first: 'Heated ' -%}
+            {%- endif -%}
+            {%- assign tab_last = tab_label | slice: -1, 1 -%}
+            {%- case tab_label -%}
+              {%- when 'Scarf' -%}
+                {%- assign tab_label = 'Scarves' -%}
+              {%- when 'Battery' -%}
+                {%- assign tab_label = 'Batteries' -%}
+              {%- when 'Accessory' -%}
+                {%- assign tab_label = 'Accessories' -%}
+              {%- else -%}
+                {%- unless tab_last == 's' -%}
+                  {%- assign tab_label = tab_label | append: 's' -%}
+                {%- endunless -%}
+            {%- endcase -%}
+            <a
+              class="collection-tab{% if filter_value.active %} is-active{% endif %}"
+              href="{{ filter_value.url_to_add }}"
+              data-collection-tab
+              data-product-type="{{ filter_value.value | escape }}"
+            >
+              {{- tab_label -}}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    <div class="collection-toolbar__controls">
+      {%- if collection.filters.size > 0 -%}
+        <button
+          type="button"
+          class="collection-toolbar__filter"
+          data-filter-toggle
+          aria-expanded="true"
+          aria-controls="CollectionFilters-{{ section.id }}"
+        >
+          <span class="collection-toolbar__filter-icon" aria-hidden="true">
+            {%- render 'heating-icons', icon: 'collection-filter', id: section.id -%}
+          </span>
+          <span class="collection-toolbar__filter-text">Filter</span>
+        </button>
+      {%- endif -%}
+
+      <div class="collection-toolbar__sort" data-sort-control>
+        <button
+          type="button"
+          class="collection-toolbar__sort-trigger"
+          data-sort-trigger
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="CollectionSortMenu-{{ section.id }}"
+        >
+          <span class="collection-toolbar__sort-label">Sort:</span>
+          <span class="collection-toolbar__sort-value" data-sort-value>{{ current_sort_name }}</span>
+          <span class="collection-toolbar__sort-chevron" aria-hidden="true">
+            {%- render 'header-icons', icon: 'chevron-down' -%}
+          </span>
+        </button>
+
+        <select
+          id="CollectionSort-{{ section.id }}"
+          class="collection-toolbar__sort-native"
+          data-sort-select
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == active_sort_value %} selected{% endif %}>
+              {{- option.name -}}
+            </option>
+          {%- endfor -%}
+        </select>
+
+        <div
+          class="collection-toolbar__sort-menu"
+          id="CollectionSortMenu-{{ section.id }}"
+          role="listbox"
+          aria-label="Sort by"
+          data-sort-menu
+          hidden
+        >
+          {%- for option in collection.sort_options -%}
+            <button
+              type="button"
+              class="collection-toolbar__sort-option{% if option.value == active_sort_value %} is-selected{% endif %}"
+              role="option"
+              aria-selected="{% if option.value == active_sort_value %}true{% else %}false{% endif %}"
+              data-sort-option="{{ option.value }}"
+            >
+              {{- option.name -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

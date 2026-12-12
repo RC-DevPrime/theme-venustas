@@ -1,0 +1,78 @@
+{%- liquid
+  assign sale_mobile_image = settings.collection_sale_image_mobile | default: settings.collection_sale_image_desktop
+  assign sale_excluded = false
+
+  for excluded_collection in settings.collection_promotion_excluded_collections
+    if excluded_collection.handle == collection.handle
+      assign sale_excluded = true
+      break
+    endif
+  endfor
+
+  assign sale_heading = collection.metafields.custom.banner_heading_sale | default: settings.collection_sale_heading
+  assign sale_sub_heading = collection.metafields.custom.banner_sub_heading_sale | default: settings.collection_sale_sub_heading
+-%}
+
+{%- if settings.collection_sale_image_desktop != blank and sale_excluded == false -%}
+  <article
+    class="collection-promotion collection-promotion--sale"
+    style="--collection-promotion-order-desktop: {{ settings.collection_sale_desktop_position | default: 7 | times: 2 | minus: 1 }}; --collection-promotion-order-mobile: {{ settings.collection_sale_mobile_position | default: 7 | times: 2 | minus: 1 }};"
+  >
+    <picture class="collection-promotion__media">
+      {%- if sale_mobile_image != blank -%}
+        <source
+          media="(max-width: 899px)"
+          srcset="
+            {{ sale_mobile_image | image_url: width: 390 }} 390w,
+            {{ sale_mobile_image | image_url: width: 600 }} 600w,
+            {{ sale_mobile_image | image_url: width: 750 }} 750w,
+            {{ sale_mobile_image | image_url: width: 900 }} 900w"
+          sizes="50vw"
+        >
+      {%- endif -%}
+      <img
+        src="{{ settings.collection_sale_image_desktop | image_url: width: 1600 }}"
+        srcset="
+          {{ settings.collection_sale_image_desktop | image_url: width: 480 }} 480w,
+          {{ settings.collection_sale_image_desktop | image_url: width: 768 }} 768w,
+          {{ settings.collection_sale_image_desktop | image_url: width: 1024 }} 1024w,
+          {{ settings.collection_sale_image_desktop | image_url: width: 1600 }} 1600w"
+        sizes="(max-width: 899px) 50vw, 25vw"
+        width="{{ settings.collection_sale_image_desktop.width }}"
+        height="{{ settings.collection_sale_image_desktop.height }}"
+        alt="{{ settings.collection_sale_image_desktop.alt | default: sale_heading | escape }}"
+        loading="lazy"
+        decoding="async"
+        class="collection-promotion__image"
+      >
+    </picture>
+
+    <div class="collection-promotion-sale__content">
+      {%- if sale_heading != blank -%}
+        <h3 class="collection-promotion-sale__heading" style="color: {{ settings.collection_sale_heading_color | default: '#c7370f' }}">{{ sale_heading | escape }}</h3>
+      {%- endif -%}
+      <div class="collection-promotion-sale__sub-heading-wrap">
+        {%- if sale_sub_heading != blank -%}
+          <div class="collection-promotion-sale__sub-heading" style="color: {{ settings.collection_sale_sub_heading_color | default: '#c7370f' }}">{{ sale_sub_heading | escape }}</div>
+        {%- endif -%}
+        {%- if settings.collection_sale_element_image != blank -%}
+          <img
+            src="{{ settings.collection_sale_element_image | image_url: width: 300 }}"
+            alt=""
+            width="{{ settings.collection_sale_element_image.width }}"
+            height="{{ settings.collection_sale_element_image.height }}"
+            loading="lazy"
+            decoding="async"
+            class="collection-promotion-sale__element"
+          >
+        {%- endif -%}
+      </div>
+      {%- if settings.collection_sale_description != blank -%}
+        <div class="collection-promotion-sale__description rte" style="color: {{ settings.collection_sale_description_color | default: '#ffffff' }}">{{ settings.collection_sale_description }}</div>
+      {%- endif -%}
+      {%- if settings.collection_sale_button_label != blank and settings.collection_sale_button_link != blank -%}
+        <a class="collection-promotion__button" href="{{ settings.collection_sale_button_link }}">{{ settings.collection_sale_button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </article>
+{%- endif -%}

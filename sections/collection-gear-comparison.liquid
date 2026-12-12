@@ -1,0 +1,329 @@
+{%- if section.blocks.size > 0 -%}
+  <section id="collection-gear-comparison-{{ section.id }}" class="collection-gear-comparison" style="--collection-gear-comparison-columns: {{ section.blocks.size | plus: 1 }};" aria-labelledby="collection-gear-comparison-title-{{ section.id }}">
+    <div class="collection-gear-comparison__inner">
+      {%- if section.settings.heading != blank or section.settings.description != blank -%}
+        <header class="collection-gear-comparison__intro">
+          {%- if section.settings.heading != blank -%}
+            <h2 id="collection-gear-comparison-title-{{ section.id }}" class="collection-gear-comparison__title">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.description != blank -%}
+            <p class="collection-gear-comparison__description">{{ section.settings.description | escape }}</p>
+          {%- endif -%}
+        </header>
+      {%- endif -%}
+
+      <div class="collection-gear-comparison__desktop" role="table" aria-label="{{ section.settings.heading | escape }}">
+        <div class="collection-gear-comparison__row collection-gear-comparison__row--header" role="row">
+          <div class="collection-gear-comparison__cell collection-gear-comparison__cell--blank" role="columnheader"></div>
+          {%- for block in section.blocks -%}
+            <div class="collection-gear-comparison__cell collection-gear-comparison__cell--tier" role="columnheader" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</div>
+          {%- endfor -%}
+        </div>
+
+        {%- assign comparison_rows = 'best_for,power,runtime,good_for' | split: ',' -%}
+        {%- for row_key in comparison_rows -%}
+          <div class="collection-gear-comparison__row" role="row">
+            <div class="collection-gear-comparison__cell collection-gear-comparison__cell--label" role="rowheader">
+              {%- case row_key -%}
+                {%- when 'best_for' -%}{{ section.settings.best_for_label | escape }}
+                {%- when 'power' -%}{{ section.settings.power_label | escape }}
+                {%- when 'runtime' -%}{{ section.settings.runtime_label | escape }}
+                {%- when 'good_for' -%}{{ section.settings.good_for_label | escape }}
+              {%- endcase -%}
+            </div>
+            {%- for block in section.blocks -%}
+              <div class="collection-gear-comparison__cell" role="cell">
+                {%- case row_key -%}
+                  {%- when 'best_for' -%}{{ block.settings.best_for | escape }}
+                  {%- when 'power' -%}{{ block.settings.power | escape }}
+                  {%- when 'runtime' -%}{{ block.settings.runtime | escape }}
+                  {%- when 'good_for' -%}{{ block.settings.good_for | escape }}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+
+        <div class="collection-gear-comparison__row collection-gear-comparison__row--shop" role="row">
+          <div class="collection-gear-comparison__cell collection-gear-comparison__cell--label" role="rowheader">{{ section.settings.shop_label | escape }}</div>
+          {%- for block in section.blocks -%}
+            <div class="collection-gear-comparison__cell" role="cell">
+              {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
+                <a href="{{ block.settings.button_link }}">{{ block.settings.button_label | escape }}</a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="collection-gear-comparison__mobile">
+        {%- for block in section.blocks -%}
+          <article class="collection-gear-comparison__card" {{ block.shopify_attributes }}>
+            <h3 class="collection-gear-comparison__card-title">{{ block.settings.heading | escape }}</h3>
+            <dl class="collection-gear-comparison__details">
+              <div class="collection-gear-comparison__detail">
+                <dt>{{ section.settings.best_for_label | escape }}</dt>
+                <dd>{{ block.settings.best_for | escape }}</dd>
+              </div>
+              <div class="collection-gear-comparison__detail">
+                <dt>{{ section.settings.power_label | escape }}</dt>
+                <dd>{{ block.settings.power | escape }}</dd>
+              </div>
+              <div class="collection-gear-comparison__detail">
+                <dt>{{ section.settings.runtime_label | escape }}</dt>
+                <dd>{{ block.settings.runtime | escape }}</dd>
+              </div>
+              <div class="collection-gear-comparison__detail">
+                <dt>{{ section.settings.good_for_label | escape }}</dt>
+                <dd>{{ block.settings.good_for | escape }}</dd>
+              </div>
+            </dl>
+            {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
+              <div class="collection-gear-comparison__card-action">
+                <a class="collection-gear-comparison__button" href="{{ block.settings.button_link }}">
+                  <span>{{ block.settings.button_label | escape }}</span>
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {% style %}
+    #collection-gear-comparison-{{ section.id }} {
+      padding: 48px 20px 72px;
+      background: #fff;
+      color: #1a1a1a;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__inner {
+      width: min(100%, 1340px);
+      margin: 0 auto;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__intro {
+      margin-bottom: 40px;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__title {
+      margin: 0 0 14px;
+      font-family: Montserrat, sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__description {
+      margin: 0;
+      font-family: Montserrat, sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__desktop {
+      display: block;
+      font-family: Montserrat, sans-serif;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__row {
+      display: grid;
+      grid-template-columns: repeat(var(--collection-gear-comparison-columns), minmax(0, 1fr));
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__cell {
+      min-width: 0;
+      padding: 14px 16px;
+      border-bottom: 1px solid #ececec;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__cell:not(:last-child) {
+      border-right: 1px solid #ececec;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__cell--blank,
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__cell--tier {
+      min-height: 49px;
+      border-color: #515151;
+      background: #141414;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__cell--blank {
+      background: #1a1a1a;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__cell--label {
+      background: #fafafa;
+      font-weight: 700;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__row--shop a {
+      color: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__mobile {
+      display: none;
+    }
+
+    @media screen and (max-width: 767px) {
+      #collection-gear-comparison-{{ section.id }} {
+        padding: 20px;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__intro {
+        margin-bottom: 16px;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__title {
+        margin-bottom: 14px;
+        font-size: 24px;
+        line-height: 1.1;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__description {
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__desktop {
+        display: none;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__card {
+        overflow: hidden;
+        border-radius: 12px;
+        background: #f8f9fa;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__card-title {
+        margin: 0;
+        padding: 14px 16px;
+        background: #1a1a1a;
+        color: #fff;
+        font-family: Montserrat, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 22px;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__details {
+        margin: 0;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__detail {
+        display: grid;
+        grid-template-columns: 95px minmax(0, 1fr);
+        gap: 12px;
+        align-items: center;
+        min-height: 45px;
+        padding: 10px 16px;
+        border-bottom: 1px solid #fff;
+        font-family: Montserrat, sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__detail dt,
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__detail dd {
+        margin: 0;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__detail dd {
+        min-width: 0;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__card-action {
+        padding: 18px 16px;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 12px 20px 14px;
+        border: 1.4px solid #1a1a1a;
+        border-radius: 6px;
+        color: #1a1a1a;
+        font-family: Montserrat, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__button i {
+        font-size: 12px;
+      }
+
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__button:hover,
+      #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__button:focus-visible {
+        border-color: #b93205;
+        background: #b93205;
+        color: #fff;
+      }
+    }
+  {% endstyle %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Gear comparison",
+  "class": "collection-gear-comparison-section",
+  "tag": "div",
+  "templates": ["collection"],
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "How to choose your heated gear"},
+    {"type": "text", "id": "description", "label": "Description", "default": "Start with the coldest temperature you'll be out in."},
+    {"type": "text", "id": "best_for_label", "label": "Best for label", "default": "Best for"},
+    {"type": "text", "id": "power_label", "label": "Power label", "default": "Power"},
+    {"type": "text", "id": "runtime_label", "label": "Runtime label", "default": "Runtime"},
+    {"type": "text", "id": "good_for_label", "label": "Good for label", "default": "Good for"},
+    {"type": "text", "id": "shop_label", "label": "Shop label", "default": "Shop"}
+  ],
+  "blocks": [
+    {
+      "type": "gear",
+      "name": "Gear tier",
+      "settings": [
+        {"type": "text", "id": "heading", "label": "Gear title", "default": "Standard 7.4V"},
+        {"type": "text", "id": "best_for", "label": "Best for", "default": "Down to 14°F"},
+        {"type": "text", "id": "power", "label": "Power", "default": "7.4V battery"},
+        {"type": "text", "id": "runtime", "label": "Runtime", "default": "Up to [X] hrs"},
+        {"type": "text", "id": "good_for", "label": "Good for", "default": "[Use cases]"},
+        {"type": "text", "id": "button_label", "label": "Button label", "default": "Shop 7.4V"},
+        {"type": "url", "id": "button_link", "label": "Button link"}
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Gear comparison",
+      "blocks": [
+        {"type": "gear", "settings": {"heading": "Standard 7.4V", "best_for": "Down to 14°F", "power": "7.4V battery", "button_label": "Shop 7.4V", "button_link": "/collections/7-4v-heated-apparel"}},
+        {"type": "gear", "settings": {"heading": "Ultra Warm 12V", "best_for": "Down to -4°F", "power": "12V battery", "button_label": "Shop Ultra Warm 12V", "button_link": "/collections/12v-heated-apparel"}},
+        {"type": "gear", "settings": {"heading": "Extreme Cold", "best_for": "Built for -40°F", "power": "Dual battery", "button_label": "Shop Extreme Cold", "button_link": "/collections/extreme-cold"}}
+      ]
+    }
+  ]
+}
+{% endschema %}
