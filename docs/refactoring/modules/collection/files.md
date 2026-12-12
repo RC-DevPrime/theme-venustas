@@ -12,15 +12,14 @@
 ## 2026-12-01 主集合换新卡片核对 + 移除 custom-label／Proviews
 
 - [sections/main-collection.liquid](../../../../sections/main-collection.liquid) L769：已是 `{% render 'product-item' %}`；本轮把 `image_sizes` 改为 `'(max-width: 1279px) 50vw, 33vw'`（900–1279px 的 `.products-row` 是 2 列）。
-- [snippets/product-collection.liquid](../../../../snippets/product-collection.liquid)：删除 Proviews 徽章（`prorw_preview_badge_setup`）与 `custom-label` 块及其 `product_label` 赋值；该 snippet 换卡后已无引用。
-- [snippets/search-product-item.liquid](../../../../snippets/search-product-item.liquid)：同上；原 Proviews 与收藏按钮共用 `if` 包裹，删除后收藏按钮保留为独立块。该 snippet 亦无引用。
+- `snippets/product-collection.liquid`、`snippets/search-product-item.liquid`：旧商品卡已无引用，本次删除。
 - 未改 campaign 的 row／column 卡片与 PDP 的同类区块；详见 [任务日志](../../logs/collection/2026-12-01-main-collection-product-item-cleanup.md)。
 
 ## 2026-12-01 搜索页卡片统一到 product-item
 
 - [sections/main-search.liquid](../../../../sections/main-search.liquid)：L780 首屏、L907 `SearchData` 的 `product_html` 捕获、[templates/search.ajax.liquid](../../../../templates/search.ajax.liquid) L13 筛选接口，三处 render 由 `search-product-item` 改为 `product-item`，并传 `image_sizes`。
 - [snippets/product-item.liquid](../../../../snippets/product-item.liquid) L63–67：`.block-variant-options` 改为 `capture + strip + if`，无色板时不输出空包装层（该容器在 `res-product-item.css` 内有 30px 上下留白）。
-- `snippets/search-product-item.liquid` 保留但已无引用；`assets/search.css` L157–193 的 `.search-product-item` 规则为死代码。筛选／排序／分页逻辑未改；详见 [任务日志](../../logs/2026-12-01-search-product-item-to-product-item.md)。
+- `assets/search.css` 中原 `.search-product-item` 规则已删除；筛选／排序／分页逻辑未改；详见 [任务日志](../../logs/2026-12-01-search-product-item-to-product-item.md)。
 
 ## 2026-11-30 product-item 商品卡改造
 
@@ -134,10 +133,9 @@ JSON 模板数：61。独立 Liquid 输出：
 | [sections/collection-list.liquid](../../../../sections/collection-list.liquid) | 61/3 | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
 | [sections/collection-products-recommendation.liquid](../../../../sections/collection-products-recommendation.liquid) | 61/61 | [product-item.liquid](../../../../snippets/product-item.liquid) @L106 |
 | [sections/collection-vertical-slider.liquid](../../../../sections/collection-vertical-slider.liquid) | 61/18 | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
-| [sections/main-collection.liquid](../../../../sections/main-collection.liquid) | 61/61 | [product-collection.liquid](../../../../snippets/product-collection.liquid) @L724 |
+| [sections/main-collection.liquid](../../../../sections/main-collection.liquid) | 61/61 | [product-item.liquid](../../../../snippets/product-item.liquid) @L139 |
 | [snippets/okendo-reviews-product-rating-summary.liquid](../../../../snippets/okendo-reviews-product-rating-summary.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
 | [snippets/product-badge.liquid](../../../../snippets/product-badge.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
-| [snippets/product-collection.liquid](../../../../snippets/product-collection.liquid) | — | [product-badge.liquid](../../../../snippets/product-badge.liquid) @L28；[product-variant-colors.liquid](../../../../snippets/product-variant-colors.liquid) @L124；[okendo-reviews-product-rating-summary.liquid](../../../../snippets/okendo-reviews-product-rating-summary.liquid) @L166；[product-card-promotion.liquid](../../../../snippets/product-card-promotion.liquid) @L258 |
 | [snippets/product-item.liquid](../../../../snippets/product-item.liquid) | — | [product-badge.liquid](../../../../snippets/product-badge.liquid) @L31；[product-variant-colors.liquid](../../../../snippets/product-variant-colors.liquid) @L135；[okendo-reviews-product-rating-summary.liquid](../../../../snippets/okendo-reviews-product-rating-summary.liquid) @L186；[product-card-promotion.liquid](../../../../snippets/product-card-promotion.liquid) @L273 |
 | [snippets/product-card-promotion.liquid](../../../../snippets/product-card-promotion.liquid) | — | [product-nav-promotion.liquid](../../../../snippets/product-nav-promotion.liquid) @L13 |
 | [snippets/product-variant-colors.liquid](../../../../snippets/product-variant-colors.liquid) | — | 无字面量 snippet／asset_url 调用（不代表无数据或 JS 依赖） |
