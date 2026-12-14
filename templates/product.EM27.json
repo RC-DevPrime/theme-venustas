@@ -7,7 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
- {
+{
   "sections": {
     "main-product": {
       "type": "main-product",
@@ -50,6 +50,14 @@
           "type": "divider",
           "settings": {}
         },
+        "selleasy_lb_upsell_widget_pal_UW8EbH": {
+          "type": "shopify://apps/selleasy/blocks/lb-upsell-widget-pal/790c1a03-a71f-4bc1-9869-00dad526d3c2",
+          "settings": {}
+        },
+        "quantity_atc_nEzPi6": {
+          "type": "quantity_atc",
+          "settings": {}
+        },
         "hightlights_4aek9f": {
           "type": "hightlights",
           "settings": {
@@ -63,14 +71,6 @@
         },
         "availability_VXL6mU": {
           "type": "availability",
-          "settings": {}
-        },
-        "selleasy_lb_upsell_widget_pal_UW8EbH": {
-          "type": "shopify://apps/selleasy/blocks/lb-upsell-widget-pal/790c1a03-a71f-4bc1-9869-00dad526d3c2",
-          "settings": {}
-        },
-        "quantity_atc_nEzPi6": {
-          "type": "quantity_atc",
           "settings": {}
         },
         "support_product_RGhgRP": {
@@ -208,7 +208,9 @@
         "nav_title": "Features",
         "background_image": "shopify://shop_images/40058_2x_7bb103e6-0745-4dcb-ad16-a87e7616bb66.png",
         "element": "shopify://shop_images/EM27_heating.png",
-        "heading": "Dual-Control Warmth, All-Day Comfort"
+        "heading": "Dual-Control Warmth, All-Day Comfort",
+        "switch_to": true,
+        "popup_trigger": "click"
       }
     },
     "product_image_content_g3c3AM": {
@@ -613,7 +615,7 @@
         "product_cYCAGY": {
           "type": "product",
           "settings": {
-            "product": "womens-dual-heated-classic-vest-12v",
+            "product": "mens-heated-dual-control-fellex-vest-12v",
             "highlight": true,
             "value_1": "12V",
             "value_2": "6 Heating Zones: Collar, Chest, Hand Pockets & Mid-Back",
@@ -629,7 +631,7 @@
         "product_yeW3DY": {
           "type": "product",
           "settings": {
-            "product": "dual-control-womens-heated-recycled-fleece-vest-12v",
+            "product": "dual-control-mens-heated-recycled-fleece-vest-12v",
             "highlight": false,
             "value_1": "12V",
             "value_2": "6 Heating Zones: Collar, chest, back, and pockets",
@@ -645,7 +647,7 @@
         "product_NGYrYq": {
           "type": "product",
           "settings": {
-            "product": "upgraded-women-s-heated-vest-7-4v-up-to-13-heating-hours",
+            "product": "upgraded-men-s-heated-vest-7-4v-up-to-13-heating-hours",
             "highlight": false,
             "value_1": "7.4V",
             "value_2": "6 Heating Zones: Collar, Left & Right Shoulders, Mid-Back, and Left & Right Pockets",
@@ -666,10 +668,10 @@
       ],
       "name": "Product Comparison",
       "settings": {
-        "bg_color": "#FFFFFF",
-        "accent_color": "#B93205",
-        "highlight_bg": "#FFF6F0",
-        "highlight_border": "#F3D8CB",
+        "bg_color": "#ffffff",
+        "accent_color": "#b93205",
+        "highlight_bg": "#fff6f0",
+        "highlight_border": "#f3d8cb",
         "heading": "Compare Products",
         "heading_transform": "uppercase",
         "row_1_label": "Heating System",
@@ -703,7 +705,6 @@
     },
     "product_compare_tab_tEUPPC": {
       "type": "product-compare-tab",
-      "disabled": true,
       "blocks": {
         "compare_item_3Wz694": {
           "type": "compare_item",
@@ -788,6 +789,7 @@
         "compare_item_FCHLcf",
         "compare_item_VtVi3P"
       ],
+      "disabled": true,
       "name": "Compare Tab Section",
       "settings": {
         "enabled_section_child_scroll": false,
