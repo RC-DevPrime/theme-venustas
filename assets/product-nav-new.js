@@ -119,6 +119,8 @@
         const source = Array.from(fieldset.querySelectorAll('.nav-variants-selector')).find((item) => item.dataset.id === radio.id);
         const swatch = source?.querySelector('.color-swatch');
         if (swatch) { const icon = swatch.cloneNode(true); icon.classList.add('product-nav-new__swatch'); choice.prepend(icon); }
+        const newBadge = source?.querySelector('.variant-visual__new');
+        if (newBadge) { const badge = newBadge.cloneNode(true); badge.className = 'variant-visual__menu-new'; choice.append(badge); }
         listen(choice, 'click', () => {
           source?.click();
           closeDesktopOptions();

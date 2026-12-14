@@ -1945,49 +1945,6 @@ a.f-white:hover{
         border-radius: 6px;
         background: #f5f5f5;
     }
-    :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .nav-variants .variant-name,
-    #popup-cart .popup-content.cart-edit-popup .product-update-item .nav-variants .variant-name {
-        margin: 0 0 10px;
-        font-size: 14px;
-        font-weight: 700;
-        line-height: normal;
-    }
-    :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .variant .nav-variants-selector.default,
-    #popup-cart .popup-content.cart-edit-popup .product-update-item .variant .nav-variants-selector.default {
-        min-width: 42px;
-        margin: 0 6px 8px 0;
-        padding: 9px 12px;
-        border: 1px solid #dedede;
-        border-radius: 6px;
-        font-size: 12px;
-        font-weight: 700;
-        line-height: 1.3;
-        text-align: center;
-    }
-    :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .variant.variant-size .nav-variants-selector.default,
-    #popup-cart .popup-content.cart-edit-popup .product-update-item .variant.variant-size .nav-variants-selector.default {
-        width: 42px;
-        min-width: 42px;
-        height: 32px;
-        padding: 0;
-        border-radius: 0;
-        background: transparent;
-        font-size: 12px;
-        font-weight: 500;
-        line-height: 32px;
-    }
-    :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .variant .nav-variants-selector.default.selected,
-    #popup-cart .popup-content.cart-edit-popup .product-update-item .variant .nav-variants-selector.default.selected {
-        border-color: #161616;
-        background: #161616;
-        color: #FFF;
-    }
-    :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .variant.variant-size .nav-variants-selector.default.selected,
-    #popup-cart .popup-content.cart-edit-popup .product-update-item .variant.variant-size .nav-variants-selector.default.selected {
-        border-color: #161616;
-        background: #161616;
-        color: #FFF;
-    }
 
     /* Quantity */
     :is(.popup-content.edit-option-popup, .popup-content.cart-edit-popup) .product-update-item .row > div:nth-child(2) > .d-flex {
@@ -2366,5 +2323,171 @@ a.f-white:hover{
 @media only screen and (max-width: 767px) {
   .heatingP-button {
     min-width: 0;
+  }
+}
+
+/* Shared product variant visuals; selection behavior remains in each renderer. */
+.variant-visual .variant-visual__label {
+  margin-bottom: 10px;
+  color: #1a1a1a;
+  font: 600 14px/1.4 var(--font-primary, 'Montserrat', sans-serif);
+}
+
+.variant-visual .variant-visual__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 34px;
+  margin: 0 6px 8px 0;
+  padding: 6px 8px;
+  overflow: hidden;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1a1a;
+  font: 500 12px/1.3 var(--font-primary, 'Montserrat', sans-serif);
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.variant-visual .variant-visual__option.selected:not(.variant-visual__option--size):not(.variant-visual__option--color):not(.disabled):not(.soldout) {
+  border-color: #1a1a1a;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.variant-visual .variant-visual__option--size {
+  width: 44px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+}
+
+.variant-visual .variant-visual__option--size.selected:not(.disabled):not(.soldout) {
+  border-color: #1a1a1a;
+  background-color: #1a1a1a;
+  color:#ffffff;
+}
+
+.variant-visual .variant-visual__option.disabled,
+.variant-visual .variant-visual__option.soldout {
+  border-color: #dddddd;
+  background: #fff;
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.variant-visual .variant-visual__option:not(.variant-visual__option--color):is(.disabled, .soldout)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150%;
+  height: 1px;
+  background: #dddddd;
+  transform-origin: top right;
+  transform: rotate(-38deg);
+  pointer-events: none;
+}
+
+.variant-visual .variant-visual__option--color {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  margin-right: 12px;
+  margin-bottom: 18px;
+  padding: 2px;
+  overflow: visible;
+  border-color: #fff;
+  border-radius: 50%;
+  outline: 1px solid #dedede;
+}
+
+.variant-visual .variant-visual__option--color.selected {
+  outline-color: #161616;
+}
+
+.variant-visual .variant-visual__option--color:is(.disabled, .soldout) {
+  opacity: .5;
+}
+
+.variant-visual .variant-visual__option--color:is(.disabled, .soldout)::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #d1d1d1;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  pointer-events: none;
+}
+
+.variant-visual .variant-visual__swatch {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.variant-visual .variant-visual__new {
+  position: absolute;
+  top: 33px;
+  left: 50%;
+  z-index: 2;
+  padding: 2px 5px;
+  border-radius: 1px;
+  background: #1a1a1a;
+  color: #fff;
+  font: 500 10px/1 var(--font-primary, 'Montserrat', sans-serif);
+  transform: translateX(-50%);
+}
+
+.variant-visual__menu-new {
+  margin-left: auto;
+  padding: 2px 5px;
+  border-radius: 1px;
+  background: #1a1a1a;
+  color: #fff;
+  font: 500 10px/1 var(--font-primary, 'Montserrat', sans-serif);
+}
+
+@media (min-width: 768px) {
+  .variant-visual .variant-visual__label{
+    font-size: 18px;
+  }
+  .variant-visual .variant-visual__option{
+    font-size:16px;
+    padding:8px 12px;
+  }
+
+  .variant-visual .color-variant {
+    font-size: 0;
+  }
+  .variant-visual .variant-visual__option--size{
+    width:50px;
+    height:40px;
+  }
+  .variant-visual .variant-visual__option--color {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    margin-right: 8px;
+    padding: 0;
+    border: 0;
+    outline-offset: 2px;
+  }
+
+  .variant-visual .variant-visual__swatch {
+    width: 32px;
+    height: 32px;
+  }
+
+  .variant-visual .variant-visual__new {
+    top: 35px;
   }
 }

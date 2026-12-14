@@ -14,7 +14,7 @@
     endfor
 %}
 
-<div class="variants variant-type-toggle">
+<div class="variants variant-type-toggle variant-visual">
     <variant-radios class="no-js-hidden variants" data-section="{{ product.id }}" data-url="{{ product.url }}">
         {% for option in product.options_with_values %}
 
@@ -27,7 +27,7 @@
 
             {% if option.name != 'Color' %}
                 <fieldset class="variant js product-form__input variant-{{ option.name | handleize }}"{% if is_bundle_deal and is_size_option %} data-bundle-size-guide="{{ option.position }}"{% endif %}>
-                    <legend class="variant-name form__label">
+                    <legend class="variant-name form__label variant-visual__label">
                         {{ option.name }}
                         <span class="variant-info variant--{{ option.name | handleize }}"> : {{ selected_option_value }}</span>
                     </legend>
@@ -58,7 +58,7 @@
                             endfor
                         %}
 
-                        <span class="variants-selector default {% if selected_option_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}" 
+                        <span class="variants-selector default variant-visual__option {% if option.name == 'Size' %}variant-visual__option--size{% endif %} {% if selected_option_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
                               data-id="{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}">
                             {{ value }}
                         </span>
@@ -75,7 +75,7 @@
 
                 {% elsif option.name == 'Color' %}
                     <fieldset class="variant js product-form__input color-variant ">
-                        <legend class="variant-name form__label form__label">
+                        <legend class="variant-name form__label form__label variant-visual__label">
                             {{ option.name }}
                             <span class="variant-info variant--{{ option.name | handleize }}"> : {{ selected_option_value }}</span>
                         </legend>
@@ -187,9 +187,9 @@
                                 {% endif %}
                             {% endif %}
 
-                            <span class="variants-selector color {% if is_new_color %}has-new{% endif %} {% if option.selected_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
+                            <span class="variants-selector color variant-visual__option variant-visual__option--color {% if is_new_color %}has-new{% endif %} {% if option.selected_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
                                 data-id="{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}">
-                                <div class="color-swatch" style="
+                                <div class="color-swatch variant-visual__swatch" style="
                                     background-color: {% if metaobject_color_value != blank %}{{ metaobject_color_value }}{% else %}{{ base_color }}{% endif %};
                                     {% if color_image_url != blank %}
                                     background-image: url({{ color_image_url }});
@@ -205,7 +205,7 @@
                                 data-swatch-secondary="{{ swatch_secondary }}"
                                 {% endif %}></div>
                                 {% if is_new_color %}
-                                <span class="color-new-tag" aria-hidden="true">New</span>
+                                <span class="color-new-tag variant-visual__new" aria-hidden="true">New</span>
                                 {% endif %}
                             </span>
                             <span class="variants-option">
