@@ -212,64 +212,8 @@ assign current_variant = product.selected_or_first_available_variant
                                 });
                             </script>
                         {%- when 'availability' %}
-                            <div class="product-details"> 
-                                <div class="availability-section">
-                                    <div class="heading-content">
-                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M1.791 2.253l-.597 3.583A1 1 0 002.18 7h.893a1.5 1.5 0 001.342-.83L5 5l.585 1.17A1.5 1.5 0 006.927 7h1.146a1.5 1.5 0 001.342-.83L10 5l.585 1.17a1.5 1.5 0 001.342.83h1.146a1.5 1.5 0 001.342-.83L15 5l.585 1.17a1.5 1.5 0 001.342.83h.893a1 1 0 00.986-1.164l-.597-3.583A1.5 1.5 0 0016.729 1H3.271a1.5 1.5 0 00-1.48 1.253z" fill="#5C5F62"></path>
-                                            <path d="M18 9H2v8.5A1.5 1.5 0 003.5 19H7v-7h6v7h3.5a1.5 1.5 0 001.5-1.5V9z" fill="#5C5F62"></path>
-                                        </svg>
-                                        <span class="body-lg pp-bold d-lg-block d-md-block d-sm-none">Availability</span>
-                                        <span class="body pp-bold d-lg-none d-md-none d-sm-block">Availability</span>
-                                    </div>
-                                    <div class="availability-inventory-slot"></div>
-                                </div>
+                            {% render 'product-availability' %}
 
-                                <div class="size-chart-injector form__label">
-                                    <script>
-                                        document.addEventListener("DOMContentLoaded", function () {
-                                            var inventoryInfo = document.querySelector("#inventory-info-app");
-                                            var inventorySlot = document.querySelector(".availability-section .availability-inventory-slot");
-                                            var availabilityDetails = inventorySlot && inventorySlot.closest(".product-details");
-
-                                            if (inventoryInfo && inventorySlot) {
-                                                inventorySlot.appendChild(inventoryInfo);
-                                                inventoryInfo.style.display = "block";
-
-                                                function hasMeaningfulInventoryContent() {
-                                                    return Boolean(
-                                                        inventoryInfo.querySelector(".iia-list-item, .iia-details-container, .iia-list") ||
-                                                        (inventoryInfo.textContent || "").trim()
-                                                    );
-                                                }
-
-                                                function updateInventoryVisibility() {
-                                                    var isResolvedEmpty = inventoryInfo.getAttribute("iia-is-default") === "true" &&
-                                                        !hasMeaningfulInventoryContent();
-
-                                                    if (availabilityDetails) {
-                                                        availabilityDetails.classList.toggle("is-inventory-empty", isResolvedEmpty);
-                                                    }
-                                                }
-
-                                                updateInventoryVisibility();
-
-                                                var inventoryObserver = new MutationObserver(updateInventoryVisibility);
-                                                inventoryObserver.observe(inventoryInfo, {
-                                                    childList: true,
-                                                    subtree: true,
-                                                    characterData: true,
-                                                    attributes: true,
-                                                    attributeFilter: ["iia-is-default"]
-                                                });
-                                            } else {
-                                                console.warn("⚠️ Either #inventory-info-app or .availability-inventory-slot not found.");
-                                            }
-                                        });
-                                    </script>
-                                </div>
-
-                            </div>
                         {%- when 'quantity_atc' %}
                             <div class="product-details main-product-form">
                                 <div class="d-flex gap-lg-3 gap-md-3 gap-sm-2">

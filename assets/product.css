@@ -985,23 +985,95 @@ body.product-media-lightbox-open {
   font-size: 0.5em; 
 }
 
-/* AVAILABILIY ---------------------------------------- */
+/* AVAILABILITY ---------------------------------------- */
 .product .availability-section {
-    --inventory-details-height: 163px;
-    padding-top:5px;
+    padding: 16px;
 }
 .product .product-details.is-inventory-empty {
     display: none;
 }
-.product .availability-section .availability-inventory-slot {
-    min-height: var(--inventory-details-height);
+.product .availability-section .iia-container,
+.product .availability-section .iia-details-container {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
 }
 .product .availability-section .iia-details-container {
-    height: var(--inventory-details-height);
+    height: auto;
+}
+.product .availability-section .iia-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+.product .availability-section .iia-list-item {
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 14px 16px 14px 32px;
+    background: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 12px;
+    list-style: none;
+}
+.product .availability-section .iia-list-item:only-child {
+    grid-column: 1 / -1;
+}
+.product .availability-section .iia-title-text.availability-source-title {
+    display: none;
+}
+.product .availability-section .availability-source-note {
+    display: none;
+}
+.product .availability-section .availability-display-title,
+.product .availability-section .iia-title-text {
+    color: #111;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.product .availability-section .iia-list-item::before {
+    content: '';
+    position: absolute;
+    top: 21px;
+    left: 16px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8b8b8b;
+}
+.product .availability-section .iia-list-item[data-availability-state="high-stock"]::before {
+    background: #159a67;
+}
+.product .availability-section .iia-list-item[data-availability-state="low-stock"]::before {
+    background: #ffb800;
+}
+.product .availability-section .iia-list-item[data-availability-state="sold-out"]::before {
+    background: #d94141;
+}
+.product .availability-section .iia-info,
+.product .availability-section .iia-note,
+.product .availability-section .availability-display-note {
+    color: #666;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+.product-page-nav-header-section .availability-display-title,
+.product-page-nav-header-section .availability-display-note {
+    display: none;
 }
 @media only screen and (max-width: 767px) {
-    .product .availability-section {
-        --inventory-details-height: 145px;
+    .product .availability-section .iia-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
     }
 }
 .product .iia-header-container{
@@ -1011,7 +1083,7 @@ body.product-media-lightbox-open {
     display:flex;
     align-items:center;
     gap:5px;
-    margin-bottom:10px;
+    margin-bottom:12px;
 }
 .product .availability-section .heading-content .availability-icon{
     width:20px;
