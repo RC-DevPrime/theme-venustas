@@ -364,10 +364,12 @@
       
    
     <style>
-      .smile-launcher-frame-container,
-      #smile-lite-launcher-frame,
-      .smile-launcher-frame {
-        display: none !important;
+      @media (max-width: 1280px) {
+        .smile-launcher-frame-container,
+        #smile-lite-launcher-frame,
+        .smile-launcher-frame {
+          display: none !important;
+        }
       }
     </style>
     {% include 'pagefly-app-header' %}
