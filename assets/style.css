@@ -17,7 +17,7 @@
     display:none !important;
     visibility: hidden;
 }
-.product-item.product-item--new + .bss_pl_img{
+.bss_pl_img:has(+ .product-item--new) {
     display:none !important;
     visibility: hidden;
 }
