@@ -1066,7 +1066,7 @@ $(function () {
     if (!$fieldset.find('.variant-type-toggle').length) {
       $fieldset.find('legend').after(`
         <div class="variant-type-toggle">
-          <button type="button" class="variant-type-btn active" data-type="standard">Standard</button>
+          <button type="button" class="variant-type-btn active" data-type="standard">Regular</button>
           <button type="button" class="variant-type-btn" data-type="tall">Tall</button>
         </div>
       `);
@@ -1686,7 +1686,7 @@ $(function () {
       if (!$fieldset.find('.variant-type-toggle').length) {
         $fieldset.find('legend').after(`
           <div class="variant-type-toggle">
-            <button type="button" class="variant-type-btn active" data-type="standard">Standard</button>
+            <button type="button" class="variant-type-btn active" data-type="standard">Regular</button>
             <button type="button" class="variant-type-btn" data-type="tall">Tall</button>
           </div>
         `);

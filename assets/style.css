@@ -17,6 +17,10 @@
     display:none !important;
     visibility: hidden;
 }
+.bss_pl_img:has(+ .product-item--new) {
+    display:none !important;
+    visibility: hidden;
+}
 .oke-sr-count{
     margin-top:2px;
 }
@@ -2490,4 +2494,43 @@ a.f-white:hover{
   .variant-visual .variant-visual__new {
     top: 35px;
   }
+}
+
+/* Regular / Tall size switch shared by the product page and variant popups. */
+.variant-visual .variant-size > .variant-type-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 2px;
+  border: 1px solid #ddd;
+  border-radius: 38px;
+  background: #f5f5f5;
+}
+
+.variant-visual .variant-size > .variant-type-toggle .variant-type-btn {
+  flex: 0 0 auto;
+  width: auto;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 29px;
+  background: transparent;
+  color: rgba(26, 26, 26, .4);
+  font: 700 13px/1 var(--font-primary, 'Montserrat', sans-serif);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.variant-visual .variant-size > .variant-type-toggle .variant-type-btn.active {
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.variant-visual .variant-size > .variant-type-toggle .variant-type-btn:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: -2px;
 }
