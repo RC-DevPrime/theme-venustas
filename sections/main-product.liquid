@@ -56,34 +56,23 @@ assign current_variant = product.selected_or_first_available_variant
 
         <div class="row products-row">
             
-            <div class="col-lg-6 col-sm-12 ">
+            <div class="col-lg-6 col-sm-12 product-main-media-column">
                 <div class="sticky-top">
                     {% render 'product-media', product: product %}
                 </div>
             </div>
-            <div class="col-lg-6 col-sm-12 overflow-hidden">
+            <div class="col-lg-6 col-sm-12 overflow-hidden product-main-info-column">
                 {%- for block in section.blocks -%}
                     {%- case block.type -%}
                         {%- when 'tags' %}
                             <div class="product-details product-main-tags" {{ block.shopify_attributes }}>
                                 <div class="d-flex align-items-center justify-content-between">
-                                    {%- liquid
-                                        assign product_label = product.metafields.custom.custom_tag.value | default: product.metafields.custom.custom_tag | strip_html | strip
-                                        assign product_temperature = product.metafields.custom.temperature.value | default: product.metafields.custom.temperature | strip_html | strip
-                                    -%}
-                                    {%- capture product_label_text -%}
-                                        {%- if product_temperature != blank -%} {{ product_temperature }} {%- endif -%}
-                                        {%- if product_label != blank -%}
-                                            {%- if product_temperature != blank -%}{{- ' | ' -}}{%- endif -%}
-                                            {{- product_label -}}
-                                        {%- endif -%}
-                                    {%- endcapture -%}
-                                    {%- if product_label_text != blank -%}
+                                    {%- capture product_features -%}{%- render 'product-item-popup-features', product: product, separator: '|' -%}{%- endcapture -%}
+                                    {%- if product_features != blank -%}
                                         <div class="custom-label">
-                                            <span class="pp-semibold body">{{ product_label_text | escape }}</span>
+                                            {{ product_features }}
                                         </div>
                                     {%- endif -%}
-
                                     <div class="wishlist-button">
                                         <button aria-label="Add to Wishlist" data-with-epi="true" class="swym-button swym-add-to-wishlist-view-product product_{{product.id}}" 
                                             data-swaction="addToWishlist" 
@@ -95,19 +84,14 @@ assign current_variant = product.selected_or_first_available_variant
                                 </div>
                             </div>
                         {%- when 'title' %}
-                            <div class="product-details">
+                            <div class="product-details product-main-title" {{ block.shopify_attributes }}>
                                 <h1 class="product-title ">
-                                    <span class="d-lg-block d-md-block d-sm-none title-sm">
-                                        {{ product.title }}
-                                    </span>
-                                    <span class="d-lg-none d-md-none d-sm-block pretitle-xl">
-                                        {{ product.title }}
-                                    </span>
+                                    {{ product.title }}
                                 </h1>
                             </div>
                         {%- when 'review' %}
                             {% if product.metafields.proviews.totalReviewCount != 0 %}
-                                <div class="product-details">
+                                <div class="product-details product-main-review" {{ block.shopify_attributes }}>
                                     <p tabindex="0" 
                                         class="prorw_preview_badge_setup" 
                                         id="prorw_preview_badge_id_{{ product.id }}" 
@@ -323,7 +307,13 @@ assign current_variant = product.selected_or_first_available_variant
                             <div class="divider">
                             </div>
                         {%- when '@app' -%}
-                            {% render block %}
+                            {%- if block.id contains 'okendo_star_rating' -%}
+                                <div class="product-main-review product-main-review--app">
+                                    {% render block %}
+                                </div>
+                            {%- else -%}
+                                {% render block %}
+                            {%- endif -%}
                     {%endcase %}
                 {%endfor %}
             </div>
