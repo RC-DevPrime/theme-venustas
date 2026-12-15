@@ -171,34 +171,58 @@
     #shopify-section-{{ section.id }} .product-variant-selector.popup-modal .popup-content{
         display:flex;
         flex-direction:column;
-        max-height:90vh;
-        max-height:90dvh;
+        max-height:min(680px, calc(100dvh - 40px));
     }
     #shopify-section-{{ section.id }} .product-variant-selector .popup-header{
-        flex-shrink:0;
+        flex:0 0 auto;
+        align-items:center;
+        padding:20px 24px 12px;
+    }
+    #shopify-section-{{ section.id }} .product-variant-selector .popup-close{
+        display:flex;
+        width:24px;
+        height:24px;
+        align-items:center;
+        justify-content:center;
+        padding:0;
+        border:0;
+        background:transparent;
+        cursor:pointer;
+    }
+    #shopify-section-{{ section.id }} .product-variant-selector .popup-close svg{
+        width:20px;
+        height:20px;
     }
     #shopify-section-{{ section.id }} .product-variant-selector.popup-modal .popup-container{
-        flex:1;
+        display:flex;
+        flex:1 1 auto;
+        flex-direction:column;
+        align-items:center;
         min-height:0;
         max-height:none;
         overflow:hidden;
     }
     #shopify-section-{{ section.id }} .product-nav__popup-body{
         display:flex;
+        flex:1 1 auto;
         flex-direction:column;
+        width:calc(100% - 48px);
         min-height:0;
     }
     #shopify-section-{{ section.id }} .product-nav__popup-scroll{
-        flex:1;
+        flex:1 1 auto;
         min-height:0;
         overflow-y:auto;
         overscroll-behavior-y:contain;
+        scrollbar-width:none;
+    }
+    #shopify-section-{{ section.id }} .product-nav__popup-scroll::-webkit-scrollbar{
+        display:none;
     }
     #shopify-section-{{ section.id }} .product-nav__purchase-area{
-        flex-shrink:0;
-        margin-top:16px;
-        padding-top:12px;
-        padding-bottom:env(safe-area-inset-bottom, 0px);
+        flex:0 0 auto;
+        margin-top:0;
+        padding:16px 0 calc(20px + env(safe-area-inset-bottom, 0px));
         border-top:1px solid #ececec;
         background:#fff;
     }
@@ -219,6 +243,10 @@
     #shopify-section-{{ section.id }} .product-nav__purchase-row{
         align-items:stretch;
     }
+    #shopify-section-{{ section.id }} .product-nav__purchase-area .btn-atc{
+        min-height:48px;
+        border-radius:6px;
+    }
     #shopify-section-{{ section.id }} .nav-popup-product{
         margin-bottom:16px;
         padding-bottom:16px;
@@ -226,7 +254,7 @@
     }
     #shopify-section-{{ section.id }} .nav-popup-product__inner{
         display:flex;
-        align-items:flex-start;
+        align-items:stretch;
         gap:12px;
     }
     #shopify-section-{{ section.id }} .nav-popup-product__image{
@@ -245,7 +273,15 @@
         flex:1;
         min-width:0;
         flex-direction:column;
+    }
+    #shopify-section-{{ section.id }} .nav-popup-product__details{
+        display:flex;
+        flex-direction:column;
         gap:6px;
+        margin-top:auto;
+    }
+    #shopify-section-{{ section.id }} .nav-product-details[hidden]{
+        display:none;
     }
     #shopify-section-{{ section.id }} .nav-popup-product__title{
         display:-webkit-box;
@@ -263,6 +299,7 @@
         flex-wrap:wrap;
         align-items:baseline;
         gap:8px;
+        margin-top:6px;
         color:#B93205;
         font-size:18px;
         font-weight:600;
@@ -395,19 +432,34 @@
             bottom: 0;
             top: unset;
         }
-        .product-page-nav-header-section .product-variant-selector.popup-modal .popup-content{
+        #shopify-section-{{ section.id }} .product-variant-selector.popup-modal .popup-content{
             margin-bottom: 0;
-            border-radius: 0;
+            border-radius:12px 12px 0 0;
             top: auto;
+            bottom:0;
+            max-height:90vh;
+            max-height:90dvh;
         }
         .product-page-nav-header-section .product-variant-selector.popup-modal .popup-container{
-            padding-top:15px;
+            padding-top:0;
         }
-        .product-page-nav-header-section .product-variant-selector.popup-modal .popup-close{
-            background:unset;
+        #shopify-section-{{ section.id }} .product-variant-selector .popup-header{
+            padding:16px 20px 8px;
         }
-        .product-page-nav-header-section .product-variant-selector.popup-modal .popup-close svg path{
-            stroke-width: 2px;
+        #shopify-section-{{ section.id }} .product-variant-selector .popup-header .pretitle{
+            font-size:18px;
+            font-weight:700;
+            line-height:1.2;
+        }
+        #shopify-section-{{ section.id }} .product-variant-selector .popup-close svg{
+            width:18px;
+            height:18px;
+        }
+        #shopify-section-{{ section.id }} .product-nav__popup-body{
+            width:100%;
+        }
+        #shopify-section-{{ section.id }} .product-nav__purchase-area{
+            padding:12px 0 calc(16px + env(safe-area-inset-bottom, 0px));
         }
 
     }
@@ -447,11 +499,14 @@
 
 
     /* PRODUCT VARIANT SELECTOR in NAV */
-    .product-variant-selector .product .variants fieldset{
-        margin-bottom: 15px;
+    #shopify-section-{{ section.id }} .product-variant-selector .nav-variants{
+        margin-left:4px;
     }
-    .product-variant-selector .variants fieldset{
-        margin-bottom:30px;
+    #shopify-section-{{ section.id }} .product-variant-selector .nav-variants fieldset.variant{
+        margin-bottom:12px;
+    }
+    #shopify-section-{{ section.id }} .product-variant-selector .nav-variants fieldset.variant:last-child{
+        margin-bottom:0;
     }
     .product-variant-selector .nav-variants-option input {
         display: none;
@@ -662,10 +717,12 @@
     <div class="popup-overlay">
     </div>
     <div class="popup-content"> 
-        <div class="popup-header">
-            <button class="popup-close" type="button">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="23" viewBox="0 0 21 23" fill="none">
-                    <path d="M18.3666 2.78979L2.19995 20.0271M2.19995 2.78979L18.3666 20.0271" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <div class="popup-header justify-content-between">
+            <h4 class="pp-bold pretitle f-black">Edit Option</h4>
+            <button class="popup-close" type="button" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24.771" height="24.771" viewBox="0 0 24.771 24.771" aria-hidden="true">
+                    <path d="M0 0h24.771v24.771H0Z" style="fill:transparent"/>
+                    <path d="m171.66 158.039.057.052 7.013 7.014 6.755-6.755a1.032 1.032 0 0 1 1.512 1.4l-.052.057-6.756 6.754 6.756 6.755a1.032 1.032 0 0 1-1.4 1.513l-.057-.053-6.755-6.755-7.013 7.014a1.032 1.032 0 0 1-1.512-1.4l.052-.057 7.014-7.014-7.013-7.013a1.032 1.032 0 0 1 1.4-1.512Z" transform="translate(-165.843 -153.975)" style="fill:#111"/>
                 </svg>
             </button>
         </div>
@@ -687,8 +744,10 @@
                                 <span data-nav-popup-price>{{ nav_popup_variant.price | money }}</span>
                                 <s data-nav-popup-compare-price{% unless nav_popup_variant.compare_at_price > nav_popup_variant.price %} hidden{% endunless %}>{{ nav_popup_variant.compare_at_price | money }}</s>
                             </div>
-                            {% render 'product-item-popup-features', product: product %}
-                            {% render 'product-card-promotion', product: product, show_from: false %}
+                            <div class="nav-popup-product__details">
+                                {% render 'product-item-popup-features', product: product %}
+                                {% render 'product-card-promotion', product: product, show_from: false %}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -696,7 +755,7 @@
                     {% render 'nav-product-variant', product: product %}
                 {% endunless %}
 
-                <div class="product-details nav-product-details">
+                <div class="product-details nav-product-details" hidden>
                     <div class="nav-availability-section">
                         <div class="heading-content">
                             <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">

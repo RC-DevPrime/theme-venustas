@@ -13,9 +13,9 @@
         </button>
     </div>
     <div class="popup-container px-lg-4 px-md-4 px-sm-3 pb-lg-4 pb-md-4 pb-sm-3 pt-lg-3 pt-md-3 pt-sm-2">
-        <div class="product-update-item col-11 mx-auto pb-lg-4 pb-md-4 pb-sm-3">
-            <div class="row">
-                <div class="col-lg-4 col-md-4 col-sm-12">
+        <div class="product-update-item col-11 mx-auto">
+            <div class="row popup-product-summary">
+                <div class="col-lg-4 col-md-4 col-sm-12 popup-product-summary__media">
                     {%- assign active_variant = selected_variant | default: item.variant | default: product.selected_or_first_available_variant -%}
 
                     <div class="product-featured-image">
@@ -36,11 +36,11 @@
 
 
                 </div>
-                <div class="col-lg-8 col-md-8 col-sm-12">
-                    <h3 class="pp-semibold body-xl f-black l-h-normal pb-1 col-lg-8 col-md-8 col-sm-12">
+                <div class="col-lg-8 col-md-8 col-sm-12 popup-product-summary__copy">
+                    <h3 class="pp-semibold body-xl f-black l-h-normal">
                         {{ product.title }}
                     </h3>
-                    <div class="product-price pb-lg-3 pb-md-3 pb-sm-2">
+                    <div class="product-price">
                         <span class="final">
                             <span class="money">{{ active_variant.price | money | prepend: curSym }}</span>
                         </span>
@@ -49,10 +49,15 @@
                         </span>
                     </div>
 
-                    {% render 'product-item-popup-features', product: product %}
-                    {% render 'product-card-promotion', product: product %}
+                    <div class="popup-product-summary__details">
+                        {% render 'product-item-popup-features', product: product %}
+                        {% render 'product-card-promotion', product: product %}
+                    </div>
 
+                </div>
+            </div>
 
+            <div class="popup-product-options">
                     {% unless product.has_only_default_variant %}
                         {% render 'edit-product-variant', product: product, selected_variant: active_variant %}
                     {% endunless %}
@@ -80,21 +85,16 @@
                         </div>  
                     </div>
 
-                </div>
             </div>
         </div>
         <div class="col-12">
             <div class="cart-add-more-row">
                 <div class=" col-lg-11 mx-auto">
-                    <div class="btn-add-more">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24.771" height="24.771" viewBox="0 0 24.771 24.771" style="transform: rotate(45deg);">
-                            <path d="M0 0h24.771v24.771H0Z" style="fill:transparent"/>
-                            <path d="m171.66 158.039.057.052 7.013 7.014 6.755-6.755a1.032 1.032 0 0 1 1.512 1.4l-.052.057-6.756 6.754 6.756 6.755a1.032 1.032 0 0 1-1.4 1.513l-.057-.053-6.755-6.755-7.013 7.014a1.032 1.032 0 0 1-1.512-1.4l.052-.057 7.014-7.014-7.013-7.013a1.032 1.032 0 0 1 1.4-1.512Z" transform="translate(-165.843 -153.975)" style="fill:#111"/>
-                        </svg>
-                        <span class="pp-semibold body-lg f-black">
-                            ADD MORE
-                        </span>
-                    </div>
+                    <button type="button" class="btn-add-more">
+                        <span class="btn-add-more__plus" aria-hidden="true">+</span>
+                        <span class="pp-semibold body-lg f-black">Add more</span>
+                        <i class="fa-solid fa-chevron-right btn-add-more__arrow" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
         </div>

@@ -414,6 +414,40 @@ body.product-media-lightbox-open {
 .product .product-details {
     padding: 10px 0 0;
 }
+.product .product-installment {
+    display: block;
+}
+.product .product-installment__text {
+    margin: 0;
+    color: #1a1a1a;
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.product .product-installment__text strong {
+    font-weight: 600;
+}
+.product .product-installment__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.product .product-installment .shop-pay-icon {
+    width: auto;
+    height: 20px;
+    margin: 0;
+    vertical-align: middle;
+}
+.product .product-installment__action a {
+    color: #1a1a1a;
+    font-size: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
 .product-details .border-top{
     border-top:1px solid #000;
 }
@@ -863,7 +897,7 @@ body.product-media-lightbox-open {
 
 /* AVAILABILITY ---------------------------------------- */
 .product .availability-section {
-    padding: 16px;
+    padding: 16px 16px 0 16px;
 }
 .product .product-details.is-inventory-empty {
     display: none;
@@ -942,10 +976,6 @@ body.product-media-lightbox-open {
     font-weight: 400;
     line-height: 1.4;
 }
-.product-page-nav-header-section .availability-display-title,
-.product-page-nav-header-section .availability-display-note {
-    display: none;
-}
 @media only screen and (max-width: 767px) {
     .product .availability-section .iia-list {
         grid-template-columns: minmax(0, 1fr);
@@ -993,12 +1023,88 @@ body.product-media-lightbox-open {
 }
 .product-page-nav-header-section .nav-inventory-info-app .iia-container {
     display: block !important;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 .product-page-nav-header-section .nav-inventory-info-app .iia-header-container {
     display: none;
 }
+.product-page-nav-header-section .nav-inventory-info-app .iia-details-container {
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.product-page-nav-header-section .nav-inventory-info-app .iia-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.product-page-nav-header-section .nav-inventory-info-app .iia-list-item {
+    position: relative;
+    min-width: 0;
+    padding: 12px 12px 12px 28px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    background: #fff;
+    list-style: none;
+}
+.product-page-nav-header-section .nav-inventory-info-app .iia-list-item:only-child {
+    grid-column: 1 / -1;
+}
+.product-page-nav-header-section .nav-inventory-info-app .availability-source-title,
+.product-page-nav-header-section .nav-inventory-info-app .availability-source-note {
+    display: none;
+}
+.product-page-nav-header-section .nav-inventory-info-app .availability-display-title,
+.product-page-nav-header-section .nav-inventory-info-app .iia-title-text {
+    color: #111;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.product-page-nav-header-section .nav-inventory-info-app .iia-list-item::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8b8b8b;
+}
+.product-page-nav-header-section .nav-inventory-info-app .iia-list-item[data-availability-state="high-stock"]::before {
+    background: #159a67;
+}
+.product-page-nav-header-section .nav-inventory-info-app .iia-list-item[data-availability-state="low-stock"]::before {
+    background: #ffb800;
+}
+.product-page-nav-header-section .nav-inventory-info-app .iia-list-item[data-availability-state="sold-out"]::before {
+    background: #d94141;
+}
+.product-page-nav-header-section .nav-inventory-info-app .iia-info,
+.product-page-nav-header-section .nav-inventory-info-app .iia-note,
+.product-page-nav-header-section .nav-inventory-info-app .availability-display-note {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.4;
+}
 .product-page-nav-header-section .nav-inventory-info-app [class*="iia-"] {
     font-family: inherit;
+}
+@media only screen and (max-width: 767px) {
+    .product-page-nav-header-section .nav-inventory-info-app .iia-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* QUANTITY + ATC -------------------------------------------- */

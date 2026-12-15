@@ -14,8 +14,8 @@
     </div>
     <div class="popup-container px-lg-4 px-md-4 px-sm-0 pb-lg-4 pb-md-4 pb-sm-3 pt-lg-3 pt-md-3 pt-sm-2">
         <div class="product-update-item col-lg-11 col-md-11 col-sm-12 mx-auto pb-lg-4 pb-md-4 pb-sm-3">
-            <div class="row">
-                <div class="col-lg-4 col-md-4 col-sm-12">
+            <div class="row popup-product-summary">
+                <div class="col-lg-4 col-md-4 col-sm-12 popup-product-summary__media">
                     {%- assign active_variant = selected_variant | default: product.variant | default: product.selected_or_first_available_variant -%}
 
                     <div class="product-featured-image">
@@ -36,11 +36,11 @@
 
 
                 </div>
-                <div class="col-lg-8 col-md-8 col-sm-12">
-                    <h3 class="pp-semibold body-xl f-black l-h-normal pb-1 col-lg-11 col-md-11 col-sm-12 mt-lg-0 mt-md-0 mt-sm-3">
+                <div class="col-lg-8 col-md-8 col-sm-12 popup-product-summary__copy">
+                    <h3 class="pp-semibold body-xl f-black l-h-normal">
                         {{ product.title }}
                     </h3>
-                    <div class="product-price pb-lg-3 pb-md-3 pb-sm-2">
+                    <div class="product-price">
                         <span class="final">
                             <span class="money">{{ active_variant.price | money | prepend: curSym }}</span>
                         </span>
@@ -49,10 +49,15 @@
                         </span>
                     </div>
 
-                    {% render 'product-item-popup-features', product: product %}
-                    {% render 'product-card-promotion', product: product %}
+                    <div class="popup-product-summary__details">
+                        {% render 'product-item-popup-features', product: product %}
+                        {% render 'product-card-promotion', product: product %}
+                    </div>
 
+                </div>
+            </div>
 
+            <div class="popup-product-options">
                     {% unless product.has_only_default_variant %}
                         {% render 'edit-product-variant', product: product, selected_variant: active_variant %}
                     {% endunless %}
@@ -80,7 +85,6 @@
                         </div>  
                     </div>
 
-                </div>
             </div>
         </div>
         <div class="col-12">
