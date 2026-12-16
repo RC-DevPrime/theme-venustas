@@ -1,0 +1,207 @@
+{%- liquid
+  assign desktop_image = section.settings.desktop_image
+  assign mobile_image = section.settings.mobile_image | default: desktop_image
+  assign selected_collection = section.settings.collection
+  assign selected_products = section.settings.products
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .winter-apres {
+    display: block;
+    padding-bottom: 80px;
+    background: #f4f8fe;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__banner {
+    position: relative;
+    height: 580px;
+    overflow: hidden;
+    background: #344c66;
+    color: #fff;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__image,
+  #shopify-section-{{ section.id }} .winter-apres__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__image {
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__image--mobile { display: none; }
+
+  #shopify-section-{{ section.id }} .winter-apres__shade {
+    background: linear-gradient(90deg, rgba(29, 37, 62, .49), rgba(29, 37, 62, 0));
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__banner-inner {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 1340px);
+    margin: 0 auto;
+    padding-top: 64px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__title {
+    margin: 0;
+    color: inherit;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__description {
+    margin: 12px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__products {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 40px, 1340px);
+    margin: -339px auto 0;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__track {
+    display: flex;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__viewport:not(.swiper-initialized) .winter-apres__track {
+    gap: 10px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__slide {
+    flex: 0 0 calc((100% - 30px) / 4);
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .winter-apres__slide .product-card__title-text { font-size: 18px; }
+  #shopify-section-{{ section.id }} .winter-apres__slide .product-card-media .product-image { margin-bottom: 16px; }
+  #shopify-section-{{ section.id }} .winter-apres__dots { display: none; }
+  #shopify-section-{{ section.id }} .winter-apres__empty { margin: 0; }
+
+  @media (max-width: 1199px) and (min-width: 768px) {
+    #shopify-section-{{ section.id }} .winter-apres__slide { flex-basis: calc((100% - 20px) / 3); }
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .winter-apres { padding-bottom: 32px; }
+    #shopify-section-{{ section.id }} .winter-apres__banner {
+      display: flex;
+      align-items: flex-end;
+      height: auto;
+      min-height: 390px;
+      aspect-ratio: 1;
+    }
+    #shopify-section-{{ section.id }} .winter-apres__image { object-position: right center; }
+    #shopify-section-{{ section.id }} .winter-apres__image--desktop { display: none; }
+    #shopify-section-{{ section.id }} .winter-apres__image--mobile { display: block; }
+    #shopify-section-{{ section.id }} .winter-apres__shade {
+      background: linear-gradient(180deg, rgba(30, 103, 204, .16), rgba(0, 24, 59, .4));
+    }
+    #shopify-section-{{ section.id }} .winter-apres__banner-inner {
+      padding: 0 0 40px;
+    }
+    #shopify-section-{{ section.id }} .winter-apres__title { font-size: 24px; line-height: 32px; }
+    #shopify-section-{{ section.id }} .winter-apres__description { margin-top: 14px; }
+    #shopify-section-{{ section.id }} .winter-apres__products { margin-top: 12px; }
+    #shopify-section-{{ section.id }} .winter-apres__viewport { overflow: hidden; }
+    #shopify-section-{{ section.id }} .winter-apres__viewport:not(.swiper-initialized) .winter-apres__track { gap: 4px; }
+    #shopify-section-{{ section.id }} .winter-apres__slide { flex-basis: calc((100% - 4px) / 2); }
+    #shopify-section-{{ section.id }} .winter-apres__slide .product-card__title-text { font-size: 14px; }
+    #shopify-section-{{ section.id }} .winter-apres__slide .product-card-media .product-image { margin-bottom: 12px; }
+    #shopify-section-{{ section.id }} .winter-apres__dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    #shopify-section-{{ section.id }} .winter-apres__dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #c6c9d0;
+      cursor: pointer;
+    }
+    #shopify-section-{{ section.id }} .winter-apres__dot[aria-current='true'] { background: #b93205; }
+    #shopify-section-{{ section.id }} .winter-apres__dot:focus-visible { outline: 2px solid #b93205; outline-offset: 3px; }
+  }
+{% endstyle %}
+
+<winter-apres-ski class="winter-apres" id="winter-apres-{{ section.id }}">
+  <div class="winter-apres__banner">
+    {%- if desktop_image != blank -%}
+      {%- if section.settings.mobile_image != blank -%}
+        {{ desktop_image | image_url: width: 2400 | image_tag: class: 'winter-apres__image winter-apres__image--desktop', loading: 'lazy', widths: '960, 1340, 1600, 1920, 2400', sizes: '100vw', alt: '' }}
+        {{ mobile_image | image_url: width: 900 | image_tag: class: 'winter-apres__image winter-apres__image--mobile', loading: 'lazy', widths: '390, 600, 750, 900', sizes: '100vw', alt: '' }}
+      {%- else -%}
+        {{ desktop_image | image_url: width: 2400 | image_tag: class: 'winter-apres__image', loading: 'lazy', widths: '390, 600, 750, 960, 1340, 1600, 1920, 2400', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+    {%- elsif mobile_image != blank -%}
+      {{ mobile_image | image_url: width: 900 | image_tag: class: 'winter-apres__image', loading: 'lazy', widths: '390, 600, 750, 900', sizes: '100vw', alt: '' }}
+    {%- endif -%}
+    <div class="winter-apres__shade" aria-hidden="true"></div>
+    {%- if section.settings.title != blank or section.settings.description != blank -%}
+      <div class="winter-apres__banner-inner">
+        {%- if section.settings.title != blank -%}<h2 class="winter-apres__title">{{ section.settings.title | escape }}</h2>{%- endif -%}
+        {%- if section.settings.description != blank -%}<p class="winter-apres__description">{{ section.settings.description | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="winter-apres__products">
+    <div class="winter-apres__viewport swiper" data-viewport>
+      <div class="winter-apres__track swiper-wrapper">
+        {%- assign shown_count = 0 -%}
+        {%- if selected_products != blank -%}
+          {%- for product in selected_products limit: 3 -%}
+            <div class="winter-apres__slide swiper-slide">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1199px) 33vw, 25vw' %}</div>
+            {%- assign shown_count = shown_count | plus: 1 -%}
+          {%- endfor -%}
+        {%- elsif selected_collection != blank -%}
+          {%- for product in selected_collection.products limit: 3 -%}
+            <div class="winter-apres__slide swiper-slide">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1199px) 33vw, 25vw' %}</div>
+            {%- assign shown_count = shown_count | plus: 1 -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if shown_count == 0 -%}<p class="winter-apres__empty">{{ section.settings.empty_text | escape }}</p>{%- endif -%}
+    {%- if shown_count > 2 -%}
+      <div class="winter-apres__dots" aria-label="Product carousel pages">
+        <button class="winter-apres__dot" type="button" aria-label="Products 1 and 2" aria-current="true" data-page="0"></button>
+        <button class="winter-apres__dot" type="button" aria-label="Product 3" aria-current="false" data-page="1"></button>
+      </div>
+    {%- endif -%}
+  </div>
+</winter-apres-ski>
+<script src="{{ 'winter-apres-ski.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Winter Apres Ski",
+  "settings": [
+    { "type": "image_picker", "id": "desktop_image", "label": "Desktop background image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile background image", "info": "Leave blank to use the desktop image." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Après-Ski & Slope-Side Warmth" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Warmth for mountain villages, lodge evenings, and spectators." },
+    { "type": "collection", "id": "collection", "label": "Product collection" },
+    { "type": "product_list", "id": "products", "label": "Featured products", "limit": 3, "info": "Choose up to 3 products. Leave blank to use the first 3 products from the collection." },
+    { "type": "text", "id": "empty_text", "label": "Empty state text", "default": "Select a collection or products to display." }
+  ],
+  "presets": [
+    { "name": "Winter Apres Ski" }
+  ]
+}
+{% endschema %}

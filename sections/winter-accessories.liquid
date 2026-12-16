@@ -1,0 +1,181 @@
+{%- liquid
+  assign selected_collection = section.settings.collection
+  assign selected_products = section.settings.products
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .winter-accessories {
+    display: block;
+    padding: 80px 0;
+    background: #f4f8fe;
+    color: #1a1a1a;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+  }
+
+  #shopify-section-{{ section.id }} .winter-accessories__inner {
+    width: min(100% - 40px, 1340px);
+    margin: 0 auto;
+  }
+
+  #shopify-section-{{ section.id }} .winter-accessories__header { margin-bottom: 40px; }
+
+  #shopify-section-{{ section.id }} .winter-accessories__title {
+    margin: 0;
+    color: inherit;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .winter-accessories__description {
+    margin: 16px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-accessories__carousel { position: relative; }
+  #shopify-section-{{ section.id }} .winter-accessories__viewport { overflow: hidden; }
+  #shopify-section-{{ section.id }} .winter-accessories__track { display: flex; }
+  #shopify-section-{{ section.id }} .winter-accessories__viewport:not(.swiper-initialized) .winter-accessories__track { gap: 10px; }
+
+  #shopify-section-{{ section.id }} .winter-accessories__slide {
+    flex: 0 0 calc((100% - 30px) / 4);
+    min-width: 0;
+    height: auto;
+  }
+
+  #shopify-section-{{ section.id }} .winter-accessories__slide .product-item { height: 100%; }
+  #shopify-section-{{ section.id }} .winter-accessories__slide .product-card__title-text { font-size: 18px; }
+  #shopify-section-{{ section.id }} .winter-accessories__slide .product-card-media .product-image { margin-bottom: 16px; }
+
+  #shopify-section-{{ section.id }} .winter-accessories__arrow {
+    position: absolute;
+    z-index: 2;
+    top: 213px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #d9dde4;
+    border-radius: 50%;
+    background: #f4f8fe;
+    color: #1a1a1a;
+    font-size: 21px;
+    line-height: 1;
+    place-items: center;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  #shopify-section-{{ section.id }} .winter-accessories__arrow--prev { left: -32px; }
+  #shopify-section-{{ section.id }} .winter-accessories__arrow--next { right: -32px; }
+  #shopify-section-{{ section.id }} .winter-accessories__arrow[hidden] { display: none; }
+  #shopify-section-{{ section.id }} .winter-accessories__arrow:focus-visible,
+  #shopify-section-{{ section.id }} .winter-accessories__dot:focus-visible {
+    outline: 2px solid #b93205;
+    outline-offset: 3px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-accessories__dots { display: none; }
+  #shopify-section-{{ section.id }} .winter-accessories__empty { margin: 0; }
+
+  @media (max-width: 1399px) {
+    #shopify-section-{{ section.id }} .winter-accessories__arrow--prev { left: 0; }
+    #shopify-section-{{ section.id }} .winter-accessories__arrow--next { right: 0; }
+  }
+
+  @media (max-width: 1199px) and (min-width: 768px) {
+    #shopify-section-{{ section.id }} .winter-accessories__slide { flex-basis: calc((100% - 20px) / 3); }
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .winter-accessories { padding: 32px 0; }
+    #shopify-section-{{ section.id }} .winter-accessories__header { margin-bottom: 14px; }
+    #shopify-section-{{ section.id }} .winter-accessories__title { font-size: 24px; line-height: 32px; }
+    #shopify-section-{{ section.id }} .winter-accessories__description { margin-top: 14px; }
+    #shopify-section-{{ section.id }} .winter-accessories__viewport:not(.swiper-initialized) .winter-accessories__track { gap: 4px; }
+    #shopify-section-{{ section.id }} .winter-accessories__slide { flex-basis: calc((100% - 4px) / 2); }
+    #shopify-section-{{ section.id }} .winter-accessories__slide .product-card__title-text { font-size: 14px; }
+    #shopify-section-{{ section.id }} .winter-accessories__slide .product-card-media .product-image { margin-bottom: 12px; }
+    #shopify-section-{{ section.id }} .winter-accessories__arrow { display: none; }
+    #shopify-section-{{ section.id }} .winter-accessories__dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    #shopify-section-{{ section.id }} .winter-accessories__dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #d4d7dc;
+      cursor: pointer;
+    }
+    #shopify-section-{{ section.id }} .winter-accessories__dot[aria-current='true'] { background: #b93205; }
+  }
+{% endstyle %}
+
+<winter-accessories class="winter-accessories" id="winter-accessories-{{ section.id }}">
+  <div class="winter-accessories__inner">
+    {%- if section.settings.title != blank or section.settings.description != blank -%}
+      <header class="winter-accessories__header">
+        {%- if section.settings.title != blank -%}<h2 class="winter-accessories__title">{{ section.settings.title | escape }}</h2>{%- endif -%}
+        {%- if section.settings.description != blank -%}<p class="winter-accessories__description">{{ section.settings.description | escape }}</p>{%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <div class="winter-accessories__carousel">
+      <div class="winter-accessories__viewport swiper" data-viewport>
+        <div class="winter-accessories__track swiper-wrapper">
+          {%- assign shown_count = 0 -%}
+          {%- if selected_collection != blank -%}
+            {%- if selected_products != blank -%}
+              {%- for product in selected_products -%}
+                {%- assign in_collection = false -%}
+                {%- for product_collection in product.collections -%}
+                  {%- if product_collection.id == selected_collection.id -%}{%- assign in_collection = true -%}{%- break -%}{%- endif -%}
+                {%- endfor -%}
+                {%- if in_collection -%}
+                  <div class="winter-accessories__slide swiper-slide">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1199px) 33vw, 25vw' %}</div>
+                  {%- assign shown_count = shown_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for product in selected_collection.products limit: 12 -%}
+                <div class="winter-accessories__slide swiper-slide">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1199px) 33vw, 25vw' %}</div>
+                {%- assign shown_count = shown_count | plus: 1 -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if shown_count > 1 -%}
+        <button type="button" class="winter-accessories__arrow winter-accessories__arrow--prev" data-prev aria-label="Previous products"><span aria-hidden="true">‹</span></button>
+        <button type="button" class="winter-accessories__arrow winter-accessories__arrow--next" data-next aria-label="Next products"><span aria-hidden="true">›</span></button>
+      {%- endif -%}
+      {%- if shown_count == 0 -%}<p class="winter-accessories__empty">{{ section.settings.empty_text | escape }}</p>{%- endif -%}
+      <div class="winter-accessories__dots" data-dots aria-label="Product carousel pages"></div>
+    </div>
+  </div>
+</winter-accessories>
+<script src="{{ 'winter-accessories.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Winter Accessories",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Hands & feet freeze first. Not anymore." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Complete your winter setup with heated accessories designed for reliable warmth, comfort, and protection." },
+    { "type": "collection", "id": "collection", "label": "Product collection" },
+    { "type": "product_list", "id": "products", "label": "Selected products", "limit": 12, "info": "Choose products from this collection. Leave blank to use the first 12 in collection order. Select at least 5 for a continuous desktop loop." },
+    { "type": "text", "id": "empty_text", "label": "Empty state text", "default": "Select a collection and products to show accessories." }
+  ],
+  "presets": [
+    { "name": "Winter Accessories" }
+  ]
+}
+{% endschema %}

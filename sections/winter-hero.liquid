@@ -1,0 +1,151 @@
+{%- liquid
+  assign desktop_image = section.settings.desktop_image
+  assign mobile_image = section.settings.mobile_image | default: desktop_image
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .winter-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 380px;
+    aspect-ratio: 1920 / 765;
+    overflow: hidden;
+    background: #07527c;
+    color: #fff;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+  }
+
+  #shopify-section-{{ section.id }} .winter-hero__media,
+  #shopify-section-{{ section.id }} .winter-hero__shade {
+    position: absolute;
+    inset: 0;
+  }
+
+  #shopify-section-{{ section.id }} .winter-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  #shopify-section-{{ section.id }} .winter-hero__image--mobile {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .winter-hero__shade {
+    background: linear-gradient(90deg, rgba(0, 17, 58, .24) 31%, rgba(143, 244, 255, 0) 80%);
+  }
+
+  #shopify-section-{{ section.id }} .winter-hero__inner {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 1340px);
+    margin: 0 auto;
+  }
+
+  #shopify-section-{{ section.id }} .winter-hero__title {
+    max-width: 800px;
+    margin: 0;
+    color: inherit;
+    font-size: 48px;
+    font-weight: 750;
+    line-height: 1.12;
+    text-transform: capitalize;
+  }
+
+  #shopify-section-{{ section.id }} .winter-hero__description {
+    max-width: 700px;
+    margin: 12px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .winter-hero {
+      align-items: flex-end;
+      min-height: 421px;
+      aspect-ratio: 390 / 421;
+    }
+
+    #shopify-section-{{ section.id }} .winter-hero__image {
+      object-position: center;
+    }
+
+    #shopify-section-{{ section.id }} .winter-hero__image--desktop {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .winter-hero__image--mobile {
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .winter-hero__shade {
+      background: linear-gradient(0deg, rgba(0, 17, 58, .3) 31%, rgba(143, 244, 255, 0) 80%);
+    }
+
+    #shopify-section-{{ section.id }} .winter-hero__inner {
+      padding-bottom: 40px;
+    }
+
+    #shopify-section-{{ section.id }} .winter-hero__title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-transform: none;
+    }
+
+    #shopify-section-{{ section.id }} .winter-hero__description {
+      margin-top: 6px;
+    }
+  }
+{% endstyle %}
+
+<section class="winter-hero" id="winter-hero-{{ section.id }}">
+  <div class="winter-hero__media" aria-hidden="true">
+    {%- if desktop_image != blank -%}
+      {%- if section.settings.mobile_image != blank -%}
+        {{ desktop_image | image_url: width: 2400 | image_tag: class: 'winter-hero__image winter-hero__image--desktop', loading: 'eager', widths: '960, 1340, 1600, 1920, 2400', sizes: '100vw', alt: '' }}
+        {{ mobile_image | image_url: width: 900 | image_tag: class: 'winter-hero__image winter-hero__image--mobile', loading: 'eager', widths: '390, 600, 750, 900', sizes: '100vw', alt: '' }}
+      {%- else -%}
+        {{ desktop_image | image_url: width: 2400 | image_tag: class: 'winter-hero__image', loading: 'eager', widths: '390, 600, 750, 960, 1340, 1600, 1920, 2400', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+    {%- elsif mobile_image != blank -%}
+      {{ mobile_image | image_url: width: 900 | image_tag: class: 'winter-hero__image', loading: 'eager', widths: '390, 600, 750, 900', sizes: '100vw', alt: '' }}
+    {%- endif -%}
+    <div class="winter-hero__shade"></div>
+  </div>
+
+  {%- if section.settings.title_line_1 != blank or section.settings.title_line_2 != blank or section.settings.description != blank -%}
+    <div class="winter-hero__inner">
+      {%- if section.settings.title_line_1 != blank or section.settings.title_line_2 != blank -%}
+        <h1 class="winter-hero__title">
+          {%- if section.settings.title_line_1 != blank -%}{{ section.settings.title_line_1 | escape }}{%- endif -%}
+          {%- if section.settings.title_line_1 != blank and section.settings.title_line_2 != blank -%}<br>{%- endif -%}
+          {%- if section.settings.title_line_2 != blank -%}{{ section.settings.title_line_2 | escape }}{%- endif -%}
+        </h1>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="winter-hero__description">{{ section.settings.description | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Winter Hero",
+  "settings": [
+    { "type": "image_picker", "id": "desktop_image", "label": "Desktop image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Leave blank to use the desktop image." },
+    { "type": "text", "id": "title_line_1", "label": "Title line 1", "default": "Built for the cold." },
+    { "type": "text", "id": "title_line_2", "label": "Title line 2", "default": "Made for the Mountain." },
+    { "type": "text", "id": "description", "label": "Description", "default": "Heated gear engineered for skiing, snowboarding, and winter adventures." }
+  ],
+  "presets": [
+    { "name": "Winter Hero" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "winter_hero": {
+      "type": "winter-hero",
+      "settings": {}
+    },
+    "winter_series": {
+      "type": "winter-series-tabs",
+      "blocks": {
+        "pro": { "type": "series", "settings": { "tab_label": "Pro Series", "title": "Pro Series", "description": "Professional Heated Ski Jacket. Maximum Protection. Built for Extreme Conditions", "feature_1": "20,000 mm waterproof", "feature_2": "8,000 g/m² breathability", "feature_3": "12V maximum warmth", "feature_4": "3 large heating zones" } },
+        "classic": { "type": "series", "settings": { "tab_label": "Classic Series", "title": "Classic Series", "description": "Classic Heated Ski Jacket. Balanced Warmth. Freedom to Move.", "feature_1": "Heat-Retaining Insulation", "feature_2": "Powerful 12V Heating", "feature_3": "Wind & Water Resistant", "feature_4": "5,000 g/m²/24h Breathability" } },
+        "all_weather": { "type": "series", "settings": { "tab_label": "All-Weather", "title": "All-Weather Series", "description": "Best-seller Heated Jacket - Everyday Warmth - Built for All Weather.", "feature_1": "Enhanced water-repellent Protection", "feature_2": "Warm Insulated Construction", "feature_3": "Abrasion-Resistant Shell", "feature_4": "Flexible Choices" } }
+      },
+      "block_order": ["pro", "classic", "all_weather"],
+      "settings": {}
+    },
+    "winter_apres": {
+      "type": "winter-apres-ski",
+      "settings": {}
+    },
+    "winter_accessories": {
+      "type": "winter-accessories",
+      "settings": {}
+    },
+    "winter_why": {
+      "type": "winter-why-venustas",
+      "blocks": {
+        "heat": { "type": "feature", "settings": { "icon": "winter-heat", "text": "Premium carbon-fiber heating technology" } },
+        "safety": { "type": "feature", "settings": { "icon": "winter-safety", "text": "ETL-certified batteries for safety and reliability" } },
+        "wash": { "type": "feature", "settings": { "icon": "winter-wash", "text": "Lightweight, durable, and machine washable" } },
+        "global": { "type": "feature", "settings": { "icon": "winter-global", "text": "3M+ products sold worldwide" } }
+      },
+      "block_order": ["heat", "safety", "wash", "global"],
+      "settings": {}
+    },
+    "winter_reviews": {
+      "type": "winter-reviews",
+      "blocks": {
+        "jason": { "type": "review", "settings": { "name": "Jason R.", "product_label": "Wearing M43", "stars": "5", "quote": "\"Stayed warm through a full day on the slopes.\"" } },
+        "emily": { "type": "review", "settings": { "name": "Emily T.", "product_label": "Wearing EW72", "stars": "5", "quote": "\"Perfect for watching my daughter's ski race.\"" } },
+        "michael": { "type": "review", "settings": { "name": "Michael S.", "product_label": "Wearing M19", "stars": "5", "quote": "\"The extra warmth made chairlift rides much easier.\"" } },
+        "terry": { "type": "review", "settings": { "name": "Terry L.", "product_label": "Wearing M2118", "stars": "5", "quote": "\"Lightweight, comfortable, and ideal for winter travel.\"" } },
+        "david": { "type": "review", "settings": { "name": "David K.", "product_label": "Wearing M2168", "stars": "4", "quote": "\"The battery lasted all day and charged quickly.\"" } }
+      },
+      "block_order": ["jason", "emily", "michael", "terry", "david"],
+      "settings": { "title": "Loved by Winter Adventurers" }
+    }
+  },
+  "order": ["winter_hero", "winter_series", "winter_apres", "winter_accessories", "winter_why", "winter_reviews"]
+}

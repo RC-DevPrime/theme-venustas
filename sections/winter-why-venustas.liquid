@@ -1,0 +1,204 @@
+{%- liquid
+  assign desktop_image = section.settings.desktop_image
+  assign mobile_image = section.settings.mobile_image | default: desktop_image
+  assign has_image = false
+  if desktop_image != blank or mobile_image != blank
+    assign has_image = true
+  endif
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .winter-why {
+    display: grid;
+    grid-template-columns: 49% 49%;
+    gap: 2%;
+    align-items: center;
+    background: #f4f8fe;
+    color: #1a1a1a;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+  }
+
+  #shopify-section-{{ section.id }} .winter-why--no-image { grid-template-columns: 1fr; }
+
+  #shopify-section-{{ section.id }} .winter-why__media {
+    width: 100%;
+    height: 620px;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__image--mobile { display: none; }
+
+  #shopify-section-{{ section.id }} .winter-why__copy {
+    min-width: 0;
+    padding: 40px max(20px, calc((100vw - 1340px) / 2)) 40px 0;
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why--no-image .winter-why__copy {
+    width: min(100% - 40px, 1340px);
+    margin: 0 auto;
+    padding: 80px 0;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__title {
+    margin: 0;
+    color: inherit;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__description {
+    margin: 12px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__features {
+    display: grid;
+    gap: 32px;
+    margin: 80px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__icon {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #c8b8f052;
+    color: #1a1a1a;
+    place-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__glyph {
+    width: 24px;
+    height: 24px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-why__glyph svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .winter-why { display: block; }
+    #shopify-section-{{ section.id }} .winter-why__media {
+      height: auto;
+      aspect-ratio: 390 / 280;
+    }
+    #shopify-section-{{ section.id }} .winter-why__image--desktop { display: none; }
+    #shopify-section-{{ section.id }} .winter-why__image--mobile { display: block; }
+    #shopify-section-{{ section.id }} .winter-why__copy,
+    #shopify-section-{{ section.id }} .winter-why--no-image .winter-why__copy {
+      width: 100%;
+      margin: 0;
+      padding: 24px 20px 32px;
+    }
+    #shopify-section-{{ section.id }} .winter-why__title { font-size: 24px; }
+    #shopify-section-{{ section.id }} .winter-why__features { gap: 14px; margin-top: 24px; }
+    #shopify-section-{{ section.id }} .winter-why__feature { font-size: 14px; }
+    #shopify-section-{{ section.id }} .winter-why__icon {
+      flex-basis: 32px;
+      width: 32px;
+      height: 32px;
+    }
+    #shopify-section-{{ section.id }} .winter-why__glyph { width: 18px; height: 18px; }
+  }
+{% endstyle %}
+
+<section class="winter-why{% unless has_image %} winter-why--no-image{% endunless %}" id="winter-why-{{ section.id }}">
+  {%- if has_image -%}
+    <div class="winter-why__media">
+      {%- if desktop_image != blank -%}
+        {%- if section.settings.mobile_image != blank -%}
+          {{ desktop_image | image_url: width: 1400 | image_tag: class: 'winter-why__image winter-why__image--desktop', loading: 'lazy', widths: '650, 900, 1200, 1400', sizes: '(max-width: 767px) 100vw, 49vw', alt: '' }}
+          {{ mobile_image | image_url: width: 900 | image_tag: class: 'winter-why__image winter-why__image--mobile', loading: 'lazy', widths: '390, 600, 750, 900', sizes: '100vw', alt: '' }}
+        {%- else -%}
+          {{ desktop_image | image_url: width: 1400 | image_tag: class: 'winter-why__image', loading: 'lazy', widths: '390, 600, 750, 900, 1200, 1400', sizes: '(max-width: 767px) 100vw, 49vw', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ mobile_image | image_url: width: 1400 | image_tag: class: 'winter-why__image', loading: 'lazy', widths: '390, 600, 750, 900, 1200, 1400', sizes: '(max-width: 767px) 100vw, 49vw', alt: '' }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="winter-why__copy">
+    {%- if section.settings.title != blank -%}<h2 class="winter-why__title">{{ section.settings.title | escape }}</h2>{%- endif -%}
+    {%- if section.settings.description != blank -%}<p class="winter-why__description">{{ section.settings.description | escape }}</p>{%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <ul class="winter-why__features">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.text != blank -%}
+            {%- assign icon_instance_id = section.id | append: '-' | append: block.id -%}
+            {%- capture icon_svg -%}{%- render 'heating-icons', icon: block.settings.icon, id: icon_instance_id -%}{%- endcapture -%}
+            {%- assign icon_svg = icon_svg | strip -%}
+            <li class="winter-why__feature" {{ block.shopify_attributes }}>
+              {%- if icon_svg != blank -%}<span class="winter-why__icon" aria-hidden="true"><span class="winter-why__glyph">{{ icon_svg }}</span></span>{%- endif -%}
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Winter Why Venustas",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "desktop_image", "label": "Desktop image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Leave blank to use the desktop image." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Why Choose VENUSTAS?" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "From the mountains to the city, Venustas heated apparel is engineered for reliable performance, trusted safety, and all-day comfort." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "winter-heat", "label": "Heating" },
+          { "value": "winter-safety", "label": "Safety" },
+          { "value": "winter-wash", "label": "Washable" },
+          { "value": "winter-global", "label": "Worldwide" }
+        ], "default": "winter-heat" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Feature" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Winter Why Venustas", "blocks": [
+      { "type": "feature", "settings": { "icon": "winter-heat", "text": "Premium carbon-fiber heating technology" } },
+      { "type": "feature", "settings": { "icon": "winter-safety", "text": "ETL-certified batteries for safety and reliability" } },
+      { "type": "feature", "settings": { "icon": "winter-wash", "text": "Lightweight, durable, and machine washable" } },
+      { "type": "feature", "settings": { "icon": "winter-global", "text": "3M+ products sold worldwide" } }
+    ] }
+  ]
+}
+{% endschema %}
