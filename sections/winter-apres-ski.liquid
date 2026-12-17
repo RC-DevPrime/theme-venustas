@@ -99,7 +99,7 @@
   #shopify-section-{{ section.id }} .winter-apres__arrow {
     position: absolute;
     z-index: 2;
-    top: 50%;
+    top: 250px;
     display: grid;
     width: 32px;
     height: 32px;
@@ -144,23 +144,23 @@
     #shopify-section-{{ section.id }} .winter-apres__products { margin-top: 12px; }
     #shopify-section-{{ section.id }} .winter-apres__viewport:not(.swiper-initialized) .winter-apres__track { gap: 4px; }
     #shopify-section-{{ section.id }} .winter-apres__slide { flex-basis: calc((100% - 4px) / 2); }
-    #shopify-section-{{ section.id }} .winter-apres__arrow--prev { left: 0; }
-    #shopify-section-{{ section.id }} .winter-apres__arrow--next { right: 0; }
+    #shopify-section-{{ section.id }} .winter-apres__arrow { display: none; }
     #shopify-section-{{ section.id }} .winter-apres__slide .product-card__title-text { font-size: 14px; }
     #shopify-section-{{ section.id }} .winter-apres__slide .product-card-media .product-image { margin-bottom: 12px; }
     #shopify-section-{{ section.id }} .winter-apres__dots {
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 20px;
     }
+    #shopify-section-{{ section.id }} .winter-apres__dots:empty { display: none; }
     #shopify-section-{{ section.id }} .winter-apres__dot {
       width: 7px;
       height: 7px;
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background: #c6c9d0;
+      background: #d4d7dc;
       cursor: pointer;
     }
     #shopify-section-{{ section.id }} .winter-apres__dot[aria-current='true'] { background: #b93205; }
@@ -210,12 +210,8 @@
     {%- if shown_count > 3 -%}
       <button type="button" class="winter-apres__arrow winter-apres__arrow--prev" data-prev aria-label="Previous products" hidden><span aria-hidden="true">‹</span></button>
       <button type="button" class="winter-apres__arrow winter-apres__arrow--next" data-next aria-label="Next products" hidden><span aria-hidden="true">›</span></button>
-    {%- elsif shown_count == 3 -%}
-      <div class="winter-apres__dots" aria-label="Product carousel pages">
-        <button class="winter-apres__dot" type="button" aria-label="Products 1 and 2" aria-current="true" data-page="0"></button>
-        <button class="winter-apres__dot" type="button" aria-label="Product 3" aria-current="false" data-page="1"></button>
-      </div>
     {%- endif -%}
+    <div class="winter-apres__dots" data-dots aria-label="Product carousel pages"></div>
   </div>
 </winter-apres-ski>
 <script src="{{ 'winter-apres-ski.js' | asset_url }}" defer></script>
