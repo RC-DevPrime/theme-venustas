@@ -129,7 +129,7 @@
   }
 {% endstyle %}
 
-<section class="winter-why{% unless has_image %} winter-why--no-image{% endunless %}" id="winter-why-{{ section.id }}">
+<section class="winter-why{% unless has_image %} winter-why--no-image{% endunless %}" id="{% if section.settings.anchor_id != blank %}{{ section.settings.anchor_id | strip | escape }}{% else %}winter-why-{{ section.id }}{% endif %}">
   {%- if has_image -%}
     <div class="winter-why__media">
       {%- if desktop_image != blank -%}
@@ -171,6 +171,7 @@
   "name": "Winter Why Venustas",
   "max_blocks": 4,
   "settings": [
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Optional target for page navigation. Enter without #." },
     { "type": "image_picker", "id": "desktop_image", "label": "Desktop image" },
     { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Leave blank to use the desktop image." },
     { "type": "text", "id": "title", "label": "Title", "default": "Why Choose VENUSTAS?" },

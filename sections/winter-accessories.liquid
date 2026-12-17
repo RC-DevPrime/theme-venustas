@@ -118,7 +118,7 @@
   }
 {% endstyle %}
 
-<winter-accessories class="winter-accessories" id="winter-accessories-{{ section.id }}">
+<winter-accessories class="winter-accessories" id="{% if section.settings.anchor_id != blank %}{{ section.settings.anchor_id | strip | escape }}{% else %}winter-accessories-{{ section.id }}{% endif %}">
   <div class="winter-accessories__inner">
     {%- if section.settings.title != blank or section.settings.description != blank -%}
       <header class="winter-accessories__header">
@@ -168,6 +168,7 @@
 {
   "name": "Winter Accessories",
   "settings": [
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Optional target for page navigation. Enter without #." },
     { "type": "text", "id": "title", "label": "Title", "default": "Hands & feet freeze first. Not anymore." },
     { "type": "textarea", "id": "description", "label": "Description", "default": "Complete your winter setup with heated accessories designed for reliable warmth, comfort, and protection." },
     { "type": "collection", "id": "collection", "label": "Product collection" },

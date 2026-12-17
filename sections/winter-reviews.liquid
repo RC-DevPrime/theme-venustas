@@ -135,7 +135,7 @@
   }
 {% endstyle %}
 
-<section class="winter-reviews" id="winter-reviews-{{ section.id }}">
+<section class="winter-reviews" id="{% if section.settings.anchor_id != blank %}{{ section.settings.anchor_id | strip | escape }}{% else %}winter-reviews-{{ section.id }}{% endif %}">
   <div class="winter-reviews__inner">
     {%- if section.settings.title != blank -%}<h2 class="winter-reviews__title">{{ section.settings.title | escape }}</h2>{%- endif -%}
     {%- if section.blocks.size > 0 -%}
@@ -173,6 +173,7 @@
 {
   "name": "Winter Reviews",
   "settings": [
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Optional target for page navigation. Enter without #." },
     { "type": "text", "id": "title", "label": "Title", "default": "Loved by Winter Adventurers" }
   ],
   "blocks": [

@@ -138,8 +138,8 @@
 
   @media (max-width: 767px) {
     #shopify-section-{{ section.id }} .winter-series { padding: 32px 0; }
-    #shopify-section-{{ section.id }} .winter-series__tabs { gap: 24px; margin-bottom: 20px; }
-    #shopify-section-{{ section.id }} .winter-series__tab { padding-bottom: 12px; font-size: 16px; }
+    #shopify-section-{{ section.id }} .winter-series__tabs { display: none; }
+    #shopify-section-{{ section.id }} .winter-series__panel + .winter-series__panel { margin-top: 24px; }
     #shopify-section-{{ section.id }} .winter-series__grid { gap: 14px 4px; }
     #shopify-section-{{ section.id }} .winter-series__feature {
       display: block;
@@ -181,10 +181,6 @@
 
     {%- for block in section.blocks -%}
       {%- liquid
-        assign product_limit = 2
-        if forloop.index == 3
-          assign product_limit = 6
-        endif
         assign desktop_image = block.settings.desktop_image
         assign mobile_image = block.settings.mobile_image | default: desktop_image
       -%}
@@ -235,10 +231,9 @@
                   <div class="winter-series__product">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1199px) 50vw, 25vw' %}</div>
                   {%- assign shown_count = shown_count | plus: 1 -%}
                 {%- endif -%}
-                {%- if shown_count >= product_limit -%}{%- break -%}{%- endif -%}
               {%- endfor -%}
             {%- else -%}
-              {%- for product in selected_collection.products limit: product_limit -%}
+              {%- for product in selected_collection.products -%}
                 <div class="winter-series__product">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1199px) 50vw, 25vw' %}</div>
                 {%- assign shown_count = shown_count | plus: 1 -%}
               {%- endfor -%}
@@ -265,7 +260,7 @@
     {
       "type": "series",
       "name": "Series tab",
-      "limit": 3,
+      "limit": 5,
       "settings": [
         { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Series" },
         { "type": "image_picker", "id": "desktop_image", "label": "Desktop feature image" },
@@ -276,7 +271,7 @@
         { "type": "text", "id": "feature_2", "label": "Feature 2" },
         { "type": "text", "id": "feature_3", "label": "Feature 3" },
         { "type": "text", "id": "feature_4", "label": "Feature 4" },
-        { "type": "product_list", "id": "products", "label": "Selected products", "limit": 6, "info": "Choose products from the section collection. First two tabs show up to 2; third tab shows up to 6. Empty uses collection order." }
+        { "type": "product_list", "id": "products", "label": "Selected products", "info": "Choose products from the section collection. Empty uses collection order." }
       ]
     }
   ],

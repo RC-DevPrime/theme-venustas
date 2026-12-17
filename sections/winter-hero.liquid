@@ -103,7 +103,7 @@
   }
 {% endstyle %}
 
-<section class="winter-hero" id="winter-hero-{{ section.id }}">
+<section class="winter-hero" id="{% if section.settings.anchor_id != blank %}{{ section.settings.anchor_id | strip | escape }}{% else %}winter-hero-{{ section.id }}{% endif %}">
   <div class="winter-hero__media" aria-hidden="true">
     {%- if desktop_image != blank -%}
       {%- if section.settings.mobile_image != blank -%}
@@ -138,6 +138,7 @@
 {
   "name": "Winter Hero",
   "settings": [
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Optional target for page navigation. Enter without #." },
     { "type": "image_picker", "id": "desktop_image", "label": "Desktop image" },
     { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Leave blank to use the desktop image." },
     { "type": "text", "id": "title_line_1", "label": "Title line 1", "default": "Built for the cold." },

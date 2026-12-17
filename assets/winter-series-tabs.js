@@ -5,6 +5,10 @@ if (!customElements.get('winter-series-tabs')) {
       this.panels = [...this.querySelectorAll('[role="tabpanel"]')];
       this.controller = new AbortController();
       const { signal } = this.controller;
+      this.mobile = window.matchMedia('(max-width: 767px)');
+      this.activeIndex = Math.max(0, this.tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+      this.syncPanels();
+      this.mobile.addEventListener('change', () => this.syncPanels(), { signal });
 
       this.addEventListener('click', (event) => {
         const tab = event.target.closest('[role="tab"]');
@@ -34,11 +38,28 @@ if (!customElements.get('winter-series-tabs')) {
     }
 
     selectTab(index) {
+      this.activeIndex = index;
       this.tabs.forEach((tab, tabIndex) => {
         const selected = index === tabIndex;
         tab.setAttribute('aria-selected', String(selected));
         tab.tabIndex = selected ? 0 : -1;
-        this.panels[tabIndex].hidden = !selected;
+      });
+      this.syncPanels();
+    }
+
+    syncPanels() {
+      this.panels.forEach((panel, index) => {
+        if (this.mobile.matches) {
+          panel.hidden = false;
+          panel.setAttribute('role', 'region');
+          panel.removeAttribute('aria-labelledby');
+          panel.setAttribute('aria-label', this.tabs[index].textContent.trim());
+        } else {
+          panel.hidden = index !== this.activeIndex;
+          panel.setAttribute('role', 'tabpanel');
+          panel.removeAttribute('aria-label');
+          panel.setAttribute('aria-labelledby', this.tabs[index].id);
+        }
       });
     }
 
