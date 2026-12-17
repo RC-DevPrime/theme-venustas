@@ -77,6 +77,11 @@
     margin: -339px auto 0;
   }
 
+  #shopify-section-{{ section.id }} .winter-apres__carousel {
+    position: relative;
+    width: min(100%, 1004px);
+  }
+
   #shopify-section-{{ section.id }} .winter-apres__track {
     display: flex;
   }
@@ -87,11 +92,11 @@
     gap: 10px;
   }
 
-  #shopify-section-{{ section.id }} .winter-apres__track--centered { justify-content: center; }
-
   #shopify-section-{{ section.id }} .winter-apres__slide {
-    flex: 0 0 calc((100% - 20px) / 3);
+    flex: 0 0 328px;
+    width: 328px;
     min-width: 0;
+    height: auto;
   }
 
   #shopify-section-{{ section.id }} .winter-apres__slide .product-card__title-text { font-size: 18px; }
@@ -99,7 +104,7 @@
   #shopify-section-{{ section.id }} .winter-apres__arrow {
     position: absolute;
     z-index: 2;
-    top: 250px;
+    top: 213px;
     display: grid;
     width: 32px;
     height: 32px;
@@ -120,6 +125,14 @@
   #shopify-section-{{ section.id }} .winter-apres__arrow:focus-visible { outline: 2px solid #b93205; outline-offset: 3px; }
   #shopify-section-{{ section.id }} .winter-apres__dots { display: none; }
   #shopify-section-{{ section.id }} .winter-apres__empty { margin: 0; }
+
+  @media (min-width: 768px) and (max-width: 1043px) {
+    #shopify-section-{{ section.id }} .winter-apres__slide {
+      flex-basis: calc((100% - 20px) / 3);
+      width: calc((100% - 20px) / 3);
+    }
+    #shopify-section-{{ section.id }} .winter-apres__arrow { top: calc((100vw - 60px) * 0.2166667); }
+  }
 
   @media (max-width: 767px) {
     #shopify-section-{{ section.id }} .winter-apres { padding-bottom: 32px; }
@@ -143,7 +156,8 @@
     #shopify-section-{{ section.id }} .winter-apres__description { margin-top: 14px; }
     #shopify-section-{{ section.id }} .winter-apres__products { margin-top: 12px; }
     #shopify-section-{{ section.id }} .winter-apres__viewport:not(.swiper-initialized) .winter-apres__track { gap: 4px; }
-    #shopify-section-{{ section.id }} .winter-apres__slide { flex-basis: calc((100% - 4px) / 2); }
+    #shopify-section-{{ section.id }} .winter-apres__track--centered { justify-content: center; }
+    #shopify-section-{{ section.id }} .winter-apres__slide { flex-basis: calc((100% - 4px) / 2); width: calc((100% - 4px) / 2); }
     #shopify-section-{{ section.id }} .winter-apres__arrow { display: none; }
     #shopify-section-{{ section.id }} .winter-apres__slide .product-card__title-text { font-size: 14px; }
     #shopify-section-{{ section.id }} .winter-apres__slide .product-card-media .product-image { margin-bottom: 12px; }
@@ -190,27 +204,29 @@
   </div>
 
   <div class="winter-apres__products">
-    <div class="winter-apres__viewport swiper" data-viewport>
-      <div class="winter-apres__track swiper-wrapper{% if product_count > 0 and product_count < 3 %} winter-apres__track--centered{% endif %}">
-        {%- assign shown_count = 0 -%}
-        {%- if selected_products != blank -%}
-          {%- for product in selected_products -%}
-            <div class="winter-apres__slide swiper-slide">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), 33vw' %}</div>
-            {%- assign shown_count = shown_count | plus: 1 -%}
-          {%- endfor -%}
-        {%- elsif selected_collection != blank -%}
-          {%- for product in selected_collection.products limit: 3 -%}
-            <div class="winter-apres__slide swiper-slide">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), 33vw' %}</div>
-            {%- assign shown_count = shown_count | plus: 1 -%}
-          {%- endfor -%}
-        {%- endif -%}
+    <div class="winter-apres__carousel">
+      <div class="winter-apres__viewport swiper" data-viewport>
+        <div class="winter-apres__track swiper-wrapper{% if product_count > 0 and product_count < 3 %} winter-apres__track--centered{% endif %}">
+          {%- assign shown_count = 0 -%}
+          {%- if selected_products != blank -%}
+            {%- for product in selected_products -%}
+              <div class="winter-apres__slide swiper-slide">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1043px) calc((100vw - 60px) / 3), 328px' %}</div>
+              {%- assign shown_count = shown_count | plus: 1 -%}
+            {%- endfor -%}
+          {%- elsif selected_collection != blank -%}
+            {%- for product in selected_collection.products limit: 3 -%}
+              <div class="winter-apres__slide swiper-slide">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1043px) calc((100vw - 60px) / 3), 328px' %}</div>
+              {%- assign shown_count = shown_count | plus: 1 -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
       </div>
+      {%- if shown_count > 3 -%}
+        <button type="button" class="winter-apres__arrow winter-apres__arrow--prev" data-prev aria-label="Previous products" hidden><span aria-hidden="true">‹</span></button>
+        <button type="button" class="winter-apres__arrow winter-apres__arrow--next" data-next aria-label="Next products" hidden><span aria-hidden="true">›</span></button>
+      {%- endif -%}
     </div>
     {%- if shown_count == 0 -%}<p class="winter-apres__empty">{{ section.settings.empty_text | escape }}</p>{%- endif -%}
-    {%- if shown_count > 3 -%}
-      <button type="button" class="winter-apres__arrow winter-apres__arrow--prev" data-prev aria-label="Previous products" hidden><span aria-hidden="true">‹</span></button>
-      <button type="button" class="winter-apres__arrow winter-apres__arrow--next" data-next aria-label="Next products" hidden><span aria-hidden="true">›</span></button>
-    {%- endif -%}
     <div class="winter-apres__dots" data-dots aria-label="Product carousel pages"></div>
   </div>
 </winter-apres-ski>

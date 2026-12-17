@@ -40,7 +40,7 @@ if (!customElements.get('winter-apres-ski')) {
       this.sliderMobile = mobile;
       this.group = mobile && this.slides.length === 3 ? 2 : 1;
       this.slider = new window.Swiper(this.viewport, {
-        slidesPerView: mobile ? 2 : 3,
+        slidesPerView: mobile ? 2 : 'auto',
         slidesPerGroup: this.group,
         spaceBetween: mobile ? 4 : 10,
         loop: this.slides.length > 3,

@@ -6,41 +6,40 @@
 {% style %}
   #shopify-section-{{ section.id }} .winter-hero {
     position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 380px;
-    aspect-ratio: 1920 / 765;
-    overflow: hidden;
+    display: grid;
     background: #07527c;
     color: #fff;
     font-family: var(--font-primary, 'Montserrat', sans-serif);
   }
 
-  #shopify-section-{{ section.id }} .winter-hero__media,
+  #shopify-section-{{ section.id }} .winter-hero__media {
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
   #shopify-section-{{ section.id }} .winter-hero__shade {
     position: absolute;
     inset: 0;
+    background: linear-gradient(90deg, rgba(0, 17, 58, .24) 31%, rgba(143, 244, 255, 0) 80%);
   }
 
   #shopify-section-{{ section.id }} .winter-hero__image {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
+    height: auto;
   }
 
   #shopify-section-{{ section.id }} .winter-hero__image--mobile {
     display: none;
   }
 
-  #shopify-section-{{ section.id }} .winter-hero__shade {
-    background: linear-gradient(90deg, rgba(0, 17, 58, .24) 31%, rgba(143, 244, 255, 0) 80%);
-  }
-
   #shopify-section-{{ section.id }} .winter-hero__inner {
     position: relative;
     z-index: 1;
+    grid-area: 1 / 1;
+    align-self: center;
+    min-width: 0;
     width: min(100% - 40px, 1340px);
     margin: 0 auto;
   }
@@ -64,16 +63,6 @@
   }
 
   @media (max-width: 767px) {
-    #shopify-section-{{ section.id }} .winter-hero {
-      align-items: flex-end;
-      min-height: 421px;
-      aspect-ratio: 390 / 421;
-    }
-
-    #shopify-section-{{ section.id }} .winter-hero__image {
-      object-position: center;
-    }
-
     #shopify-section-{{ section.id }} .winter-hero__image--desktop {
       display: none;
     }
@@ -87,6 +76,7 @@
     }
 
     #shopify-section-{{ section.id }} .winter-hero__inner {
+      align-self: end;
       padding-bottom: 40px;
     }
 
