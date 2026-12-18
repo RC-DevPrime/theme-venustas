@@ -142,16 +142,16 @@
       rgb(255 255 255 / 0%) 48%,
       rgb(255 255 255 / 0%) 64%,
       rgb(255 255 255 / 58%) 100%
-  );
+    );
+    /* 挖掉中间，只留下 1px 的渐变边缘 */
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
   #shopify-section-{{ section.id }} .winter-series__features li:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
-  }
-  /* 挖掉中间，只留下 1px 的渐变边缘 */
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
   }
   #shopify-section-{{ section.id }} .winter-series__product { min-width: 0; }
   #shopify-section-{{ section.id }} .winter-series__product .product-card__title-text { font-size: 18px; }
