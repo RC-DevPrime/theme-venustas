@@ -1747,12 +1747,12 @@ $(function () {
     // ======================================================
     function initPopupItem($item, variants, $popup) {
       $item.off('.popupItem');
-      $item.addClass('has-remove');
+      $item.toggleClass('has-remove', !isOriginal);
 
-      let $removeBtn = $item.find('.btn-remove-item');
-      if (!$removeBtn.length) {
-        $removeBtn = $('<button type="button" class="btn-remove-item"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Remove</span></button>');
-        $item.append($removeBtn);
+      if (isOriginal) {
+        $item.find('.btn-remove-item').remove();
+      } else if (!$item.find('.btn-remove-item').length) {
+        $item.append('<button type="button" class="btn-remove-item"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Remove</span></button>');
       }
 
       $item.on('click.popupItem', '.nav-variants-selector', function () {
@@ -1907,16 +1907,10 @@ $(function () {
     // REMOVE ITEM
     // ======================================================
     $(document).on('click', `${CART_SCOPE} .btn-remove-item`, function () {
-      const $popup = $(this).closest('.product-update.popup-modal');
-      const $items = $popup.find('.product-update-item');
       const $item = $(this).closest('.product-update-item');
-
-      if ($item.is($items.first())) {
-        $item.addClass('is-removed').hide();
-        if ($items.length === 1) $popup.find('.btn-main').trigger('click');
-      } else {
-        $item.remove();
-      }
+      const $popup = $item.closest('.product-update.popup-modal');
+      if ($item.is($popup.find('.product-update-item').first())) return;
+      $item.remove();
     });
 
 
