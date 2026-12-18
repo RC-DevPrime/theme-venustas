@@ -119,13 +119,40 @@
   #shopify-section-{{ section.id }} .winter-series__features li {
     max-width: 100%;
     padding: 8px 20px;
-    border-radius: 100px;
-    background: #10101033;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.3;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(125 130 135 / 18%)
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    color: #fff;
+    font: 500 14px/17px system-ui, sans-serif;
+    cursor: pointer;
   }
-
+  #shopify-section-{{ section.id }} .winter-series__features li::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px; /* 高光边缘的宽度 */
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%) 0%,
+      rgb(255 255 255 / 24%) 26%,
+      rgb(255 255 255 / 0%) 48%,
+      rgb(255 255 255 / 0%) 64%,
+      rgb(255 255 255 / 58%) 100%
+  );
+  #shopify-section-{{ section.id }} .winter-series__features li:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  /* 挖掉中间，只留下 1px 的渐变边缘 */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  }
   #shopify-section-{{ section.id }} .winter-series__product { min-width: 0; }
   #shopify-section-{{ section.id }} .winter-series__product .product-card__title-text { font-size: 18px; }
   #shopify-section-{{ section.id }} .winter-series__product .product-card-media .product-image { margin-bottom: 16px; }

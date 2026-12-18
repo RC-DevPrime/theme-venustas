@@ -34,7 +34,11 @@
     line-height: 24px;
   }
 
-  #shopify-section-{{ section.id }} .winter-accessories__carousel { position: relative; }
+  #shopify-section-{{ section.id }} .winter-accessories__carousel {
+    position: relative;
+    padding: 0 48px;
+    box-sizing: border-box;
+  }
   #shopify-section-{{ section.id }} .winter-accessories__viewport { overflow: hidden; }
   #shopify-section-{{ section.id }} .winter-accessories__track { display: flex; }
   #shopify-section-{{ section.id }} .winter-accessories__viewport:not(.swiper-initialized) .winter-accessories__track { gap: 10px; }
@@ -52,24 +56,25 @@
   #shopify-section-{{ section.id }} .winter-accessories__arrow {
     position: absolute;
     z-index: 2;
-    top: 250px;
+    top: calc((min(calc(100vw - 40px), 1340px) - 126px) * 0.1625);
     display: grid;
-    width: 28px;
-    height: 28px;
+    width: 38px;
+    height: 38px;
     padding: 0;
-    border: 1px solid #d9dde4;
+    border: 1px solid #dddddd;
     border-radius: 50%;
-    background: #f4f8fe;
-    color: #1a1a1a;
-    font-size: 21px;
-    line-height: 1;
+    background: rgba(219, 219, 219, 0.28);
+    color: #1e1e1e;
     place-items: center;
     cursor: pointer;
     transform: translateY(-50%);
   }
 
-  #shopify-section-{{ section.id }} .winter-accessories__arrow--prev { left: -32px; }
-  #shopify-section-{{ section.id }} .winter-accessories__arrow--next { right: -32px; }
+  #shopify-section-{{ section.id }} .winter-accessories__arrow--prev { left: 0; }
+  #shopify-section-{{ section.id }} .winter-accessories__arrow--next { right: 0; }
+  #shopify-section-{{ section.id }} .winter-accessories__arrow-icon { display: block; width: 9px; height: 13px; }
+  #shopify-section-{{ section.id }} .winter-accessories__arrow-icon svg { display: block; width: 100%; height: 100%; }
+  #shopify-section-{{ section.id }} .winter-accessories__arrow--next .winter-accessories__arrow-icon { transform: rotate(180deg); }
   #shopify-section-{{ section.id }} .winter-accessories__arrow[hidden] { display: none; }
   #shopify-section-{{ section.id }} .winter-accessories__arrow:focus-visible,
   #shopify-section-{{ section.id }} .winter-accessories__dot:focus-visible {
@@ -80,17 +85,14 @@
   #shopify-section-{{ section.id }} .winter-accessories__dots { display: none; }
   #shopify-section-{{ section.id }} .winter-accessories__empty { margin: 0; }
 
-  @media (max-width: 1399px) {
-    #shopify-section-{{ section.id }} .winter-accessories__arrow--prev { left: 0; }
-    #shopify-section-{{ section.id }} .winter-accessories__arrow--next { right: 0; }
-  }
-
   @media (max-width: 1199px) and (min-width: 768px) {
     #shopify-section-{{ section.id }} .winter-accessories__slide { flex-basis: calc((100% - 20px) / 3); }
+    #shopify-section-{{ section.id }} .winter-accessories__arrow { top: calc((100vw - 156px) * 0.2166667); }
   }
 
   @media (max-width: 767px) {
     #shopify-section-{{ section.id }} .winter-accessories { padding: 32px 0; }
+    #shopify-section-{{ section.id }} .winter-accessories__carousel { padding: 0; }
     #shopify-section-{{ section.id }} .winter-accessories__header { margin-bottom: 14px; }
     #shopify-section-{{ section.id }} .winter-accessories__title { font-size: 24px; line-height: 32px; }
     #shopify-section-{{ section.id }} .winter-accessories__description { margin-top: 14px; }
@@ -154,8 +156,8 @@
       </div>
 
       {%- if shown_count > 1 -%}
-        <button type="button" class="winter-accessories__arrow winter-accessories__arrow--prev" data-prev aria-label="Previous products"><span aria-hidden="true">‹</span></button>
-        <button type="button" class="winter-accessories__arrow winter-accessories__arrow--next" data-next aria-label="Next products"><span aria-hidden="true">›</span></button>
+        <button type="button" class="winter-accessories__arrow winter-accessories__arrow--prev" data-prev aria-label="Previous products"><span class="winter-accessories__arrow-icon">{% render 'heating-icons', icon: 'winter-carousel-arrow' %}</span></button>
+        <button type="button" class="winter-accessories__arrow winter-accessories__arrow--next" data-next aria-label="Next products"><span class="winter-accessories__arrow-icon">{% render 'heating-icons', icon: 'winter-carousel-arrow' %}</span></button>
       {%- endif -%}
       {%- if shown_count == 0 -%}<p class="winter-accessories__empty">{{ section.settings.empty_text | escape }}</p>{%- endif -%}
       <div class="winter-accessories__dots" data-dots aria-label="Product carousel pages"></div>
