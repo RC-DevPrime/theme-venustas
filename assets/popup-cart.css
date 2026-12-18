@@ -231,31 +231,6 @@
     animation: spin .6s linear infinite;
 }
 
-.main-cart .variant-type-toggle,
-#popup-cart .variant-type-toggle,
-.popup-container .variant-type-toggle{
-    display:flex;
-    gap:10px;
-    margin-bottom:12px;
-}
-.main-cart .variant-type-toggle button,
-#popup-cart .variant-type-toggle button,
-.popup-container .variant-type-toggle button{
-    width:130px;
-    height:40px;
-    background:#FFF;
-    text-align:center;
-    padding:8px 20px;
-    border:1px solid #dddddd;
-}
-
-.main-cart .variant-type-toggle button.active,
-#popup-cart .variant-type-toggle button.active,
-.popup-container  .variant-type-toggle button.active{
-    background:#000;
-    color:#FFF;
-    border-color:#000;
-}
 .main-cart .product-price ,
 #popup-cart .product-price ,
 .popup-container  .product-price{
@@ -1757,115 +1732,10 @@
     #popup-cart .variants fieldset{
         margin-bottom:15px;
     }
-    .main-cart .variants .variant .variant-name,
-    #popup-cart .variants .variant .variant-name,
-    .popup-container  .variants .variant .variant-name{
-        font-family: var(--font-primary);
-        font-size: 18px;
-        font-weight: 700;
-        margin-bottom: 10px;
-        color: #161616;
-        line-height: normal;
-    }
-    .main-cart .variant .nav-variants-selector.color,
-    #popup-cart .variant .nav-variants-selector.color,
-    .popup-container .variant .nav-variants-selector.color{
-        border-radius: 50%;
-        border-color: transparent;
-        border: none !important;
-        margin-right: 8px;
-        outline: 1px solid #00000047;
-        outline-offset: 2px;
-    }
-    .main-cart .variant .nav-variants-selector.color.selected,
-    #popup-cart .variant .nav-variants-selector.color.selected,
-    .popup-container  .variant .nav-variants-selector.color.selected{
-        outline: 1px solid #161616;
-    }
-    .main-cart .variant.color-variant .nav-variants-selector,
-    #popup-cart .variant.color-variant .nav-variants-selector,
-    .popup-container .variant.color-variant .nav-variants-selector{
-        border: 1px solid black;
-    }
-    .main-cart .variant .nav-variants-selector,
-    #popup-cart .variant .nav-variants-selector,
-    .popup-container .variant .nav-variants-selector{
-        font-family: var(--font-primary);
-        font-weight: 500;
-        font-size: 16px;
-        border: 1px solid #DEDEDE;
-        display: inline-block;
-        cursor: pointer;
-        position: relative;
-        overflow: hidden;
-        margin: 0;
-        padding:6px 10px;
-    }
-    .main-cart .variant .nav-variants-selector.color,
-    #popup-cart .variant .nav-variants-selector.color,
-    .popup-container .variant .nav-variants-selector.color{
-        padding:0;
-    }
-    .main-cart .variant .nav-variants-selector.disabled,
-    #popup-cart .variant .nav-variants-selector.disabled,
-    .popup-container .variant .nav-variants-selector.disabled{
-        color: #ccc !important;
-    }
-    .main-cart  .variant .nav-variants-selector.disabled:before,
-    #popup-cart  .variant .nav-variants-selector.disabled:before,
-    .popup-container .variant .nav-variants-selector.disabled:before{
-        content: "";
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 150%;
-        height: 1px;
-        background-color: #dedede;
-        transform-origin: top right;
-        transform: rotate(-38deg);
-    }
-    .main-cart .variant .nav-variants-selector.color.disabled:before,
-    #popup-cart .variant .nav-variants-selector.color.disabled:before,
-    .popup-container .variant .nav-variants-selector.color.disabled:before{
-        content: "";
-        position: absolute;
-        top: 20%;
-        left: 30%;
-        width: 100%;
-        height: 2px;
-        transform: translate(-50%, -50%) rotate(-45deg);
-        background: #d1d1d1;
-    }
-    .main-cart .variant .nav-variants-selector.color .color-swatch,
-    #popup-cart .variant .nav-variants-selector.color .color-swatch,
-    .popup-container  .variant .nav-variants-selector.color .color-swatch{
-        width: 28px;
-        height: 28px;
-        border-radius: inherit;
-        display: block;
-    }
     .main-cart .nav-variants-option input,
     #popup-cart .nav-variants-option input,
-    .popup-container .nav-variants-option input{
-        display:none;
-    }
-
-    .main-cart .variant.variant-size .nav-variants-selector,
-    #popup-cart .variant.variant-size .nav-variants-selector,
-    .popup-container .variant.variant-size .nav-variants-selector{
-        height: 40px;
-        width: fit-content;
-        min-width:40px;
-        padding: 0;
-        text-align: center;
-        line-height: 40px;
-    }
-    .main-cart .variant .nav-variants-selector.default.selected,
-    #popup-cart .variant .nav-variants-selector.default.selected,
-    .popup-container .variant .nav-variants-selector.default.selected{
-        border-color: #000;
-        color: #fff;
-        background: #000;
+    .popup-container .nav-variants-option input {
+        display: none;
     }
 
     .main-cart .quantity,

@@ -1066,7 +1066,7 @@ $(function () {
     if (!$fieldset.find('.variant-type-toggle').length) {
       $fieldset.find('legend').after(`
         <div class="variant-type-toggle">
-          <button type="button" class="variant-type-btn active" data-type="standard">Standard</button>
+          <button type="button" class="variant-type-btn active" data-type="standard">Regular</button>
           <button type="button" class="variant-type-btn" data-type="tall">Tall</button>
         </div>
       `);
@@ -1686,7 +1686,7 @@ $(function () {
       if (!$fieldset.find('.variant-type-toggle').length) {
         $fieldset.find('legend').after(`
           <div class="variant-type-toggle">
-            <button type="button" class="variant-type-btn active" data-type="standard">Standard</button>
+            <button type="button" class="variant-type-btn active" data-type="standard">Regular</button>
             <button type="button" class="variant-type-btn" data-type="tall">Tall</button>
           </div>
         `);
@@ -1747,16 +1747,12 @@ $(function () {
     // ======================================================
     function initPopupItem($item, variants, $popup, isOriginal) {
       $item.off('.popupItem');
+      $item.toggleClass('has-remove', !isOriginal);
 
-      let $removeBtn = $item.find('.btn-remove-item');
-      if (!isOriginal) {
-        if (!$removeBtn.length) {
-          $removeBtn = $('<button type="button" class="btn-remove-item">Remove</button>');
-          $item.append($removeBtn);
-        }
-        $removeBtn.show();
-      } else if ($removeBtn.length) {
-        $removeBtn.hide();
+      if (isOriginal) {
+        $item.find('.btn-remove-item').remove();
+      } else if (!$item.find('.btn-remove-item').length) {
+        $item.append('<button type="button" class="btn-remove-item"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Remove</span></button>');
       }
 
       $item.on('click.popupItem', '.nav-variants-selector', function () {
@@ -1858,6 +1854,7 @@ $(function () {
     // ======================================================
     $(document).on('click', `${CART_SCOPE} .btn-add-more`, function () {
       const $popup = $(this).closest('.product-update.popup-modal');
+      if ($popup.hasClass('is-loading')) return;
       const variants = getPopupVariants($popup);
 
       const $items = $popup.find('.product-update-item');
@@ -1870,6 +1867,7 @@ $(function () {
 
       const $template = $items.last();
       const $clone = $template.clone(false);
+      $clone.find('.btn-remove-item').remove();
 
       $clone.find('.nav-quantity__input').val(1);
       $clone.find('.variant-info').text('');
@@ -1898,7 +1896,6 @@ $(function () {
         });
       });
 
-      $clone.append('<button type="button" class="btn-remove-item">Remove</button>');
       $template.after($clone);
 
       initPopupItem($clone, variants, $popup, false);
@@ -1909,11 +1906,10 @@ $(function () {
     // REMOVE ITEM
     // ======================================================
     $(document).on('click', `${CART_SCOPE} .btn-remove-item`, function () {
-      const $popup = $(this).closest('.product-update.popup-modal');
-      const $items = $popup.find('.product-update-item');
-
-      if ($items.length <= 1) return;
-      $(this).closest('.product-update-item').remove();
+      const $item = $(this).closest('.product-update-item');
+      const $popup = $item.closest('.product-update.popup-modal');
+      if ($item.is($popup.find('.product-update-item').first())) return;
+      $item.remove();
     });
 
 

@@ -4,9 +4,10 @@
   assign variants_option2_arr = product.variants | map: 'option2'
   assign variants_option3_arr = product.variants | map: 'option3'
   assign variant_for_options = selected_variant | default: product.selected_or_first_available_variant
+  assign color_is_detail_lc = product.metafields.custom.color_is_detail.value | downcase
 %}
 
-<div class="nav-variants variants">
+<div class="nav-variants variants variant-visual">
   <div class="no-js-hidden variants">
     {% for option in product.options_with_values %}
       {% assign selected_option_value = variant_for_options.options[forloop.index0] %}
@@ -17,7 +18,7 @@
           data-option-position="{{ option.position }}"
           data-option-name-handle="{{ option.name | handleize }}"
         >
-          <legend class="variant-name">
+          <legend class="variant-name variant-visual__label">
             {{ option.name }}
             <span class="variant-info variant--{{ option.name | handleize }}"> : {{ selected_option_value }}</span>
           </legend>
@@ -49,7 +50,7 @@
             %}
 
             <span
-              class="nav-variants-selector default {% if selected_option_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
+              class="nav-variants-selector default variant-visual__option {% if option.name == 'Size' %}variant-visual__option--size{% endif %} {% if selected_option_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
               data-id="nav-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}"
               data-option-value="{{ value | escape }}"
             >
@@ -75,7 +76,7 @@
           data-option-position="{{ option.position }}"
           data-option-name-handle="{{ option.name | handleize }}"
         >
-          <legend class="variant-name">
+          <legend class="variant-name variant-visual__label">
             {{ option.name }}
             <span class="variant-info variant--{{ option.name | handleize }}"> : {{ selected_option_value }}</span>
           </legend>
@@ -158,20 +159,30 @@
             {% endif %}
 
             {% assign swatch_file_url = color_value_raw | handle | append: '.png' | file_url %}
+            {% assign is_new_color = false %}
+            {% if color_is_detail_lc != blank %}
+              {% assign color_is_new_needle = '"' | append: color_value_raw | append: '": "new"' %}
+              {% if color_is_detail_lc contains color_is_new_needle %}
+                {% assign is_new_color = true %}
+              {% endif %}
+            {% endif %}
 
             <span
-              class="nav-variants-selector color {% if selected_option_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
+              class="nav-variants-selector color variant-visual__option variant-visual__option--color {% if is_new_color %}has-new{% endif %} {% if selected_option_value == value %}selected{% endif %} {% if option_disabled %}disabled{% endif %}"
               data-id="nav-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}"
               data-option-value="{{ value | escape }}"
             >
               <div
-                class="color-swatch"
+                class="color-swatch variant-visual__swatch"
                 style="
                   background-color: {% if metaobject_color_value != blank %}{{ metaobject_color_value }}{% else %}{{ base_color }}{% endif %};
                   background-image: url({% if color_image_url != blank %}{{ color_image_url }}{% elsif metaobject_color_image_url != blank %}{{ metaobject_color_image_url }}{% else %}{{ swatch_file_url }}{% endif %});
                   background-size: cover;
                 "
               ></div>
+              {% if is_new_color %}
+                <span class="color-new-tag variant-visual__new" aria-hidden="true">New</span>
+              {% endif %}
             </span>
             <span class="nav-variants-option">
               <input
