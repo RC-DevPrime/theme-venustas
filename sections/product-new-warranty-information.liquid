@@ -9,7 +9,6 @@
     #shopify-section-{{ section.id }} .product-new-warranty-information__grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      width: min(100% - 40px, 1340px);
       margin: 0 auto;
       border-radius: 12px;
       overflow: hidden;
@@ -21,12 +20,6 @@
       gap: 12px;
       min-width: 0;
       padding: 28px 12px;
-    }
-
-    #shopify-section-{{ section.id }} .product-new-warranty-information__item:nth-child(2),
-    #shopify-section-{{ section.id }} .product-new-warranty-information__item:nth-child(4) {
-      border-right: 1px solid #e5e7eb;
-      border-left: 1px solid #e5e7eb;
     }
 
     #shopify-section-{{ section.id }} .product-new-warranty-information__icon {
@@ -76,12 +69,13 @@
       #shopify-section-{{ section.id }} .product-new-warranty-information__grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
-        gap: 12px;
+        gap: 10px;
         border-radius: 0;
         overflow: visible;
       }
 
       #shopify-section-{{ section.id }} .product-new-warranty-information__item {
+        flex-direction:column;
         min-height: 112px;
         padding: 20px 16px;
         border: 0;
@@ -114,7 +108,7 @@
   {% endstyle %}
 
   <section class="product-new-warranty-information" aria-label="Warranty information">
-    <div class="product-new-warranty-information__grid">
+    <div class="product-new-warranty-information__grid container section-content pb-0 pt-0">
       {%- for block in section.blocks -%}
         <article class="product-new-warranty-information__item" data-icon="{{ block.settings.icon | escape }}" {{ block.shopify_attributes }}>
           <span class="product-new-warranty-information__icon" aria-hidden="true">

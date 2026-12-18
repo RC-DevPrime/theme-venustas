@@ -1,0 +1,316 @@
+{%- assign selected_collection = section.settings.collection -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .winter-series {
+    display: block;
+    padding: 80px 0;
+    background: #f4f8fe;
+    color: #1a1a1a;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__inner {
+    width: min(100% - 40px, 1340px);
+    margin: 0 auto;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__tabs {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #ddd;
+    overflow-x: auto;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__tab {
+    flex: 0 0 auto;
+    padding: 0 0 16px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 20px;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__tab[aria-selected='true'] {
+    border-bottom-color: #b93205;
+    color: #b93205;
+    font-weight: 700;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__tab:focus-visible {
+    outline: 2px solid #b93205;
+    outline-offset: 3px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__panel[hidden] { display: none; }
+
+  #shopify-section-{{ section.id }} .winter-series__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 10px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__feature {
+    position: relative;
+    display: flex;
+    grid-column: span 2;
+    align-items: flex-end;
+    min-height: 680px;
+    overflow: hidden;
+    background: #1a1f32;
+    color: #fff;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__feature-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__feature-image--mobile { display: none; }
+
+  #shopify-section-{{ section.id }} .winter-series__feature::before {
+    position: absolute;
+    z-index: 1;
+    inset: 35% 0 0;
+    background: linear-gradient(transparent, rgba(5, 26, 47, .83));
+    content: '';
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__feature-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 28px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__title {
+    margin: 0;
+    color: inherit;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__description {
+    margin: 12px 0 0;
+    color: #ffffffe6;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__features {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 8px 20px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .winter-series__features li {
+    max-width: 100%;
+    padding: 8px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(125 130 135 / 18%)
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    color: #fff;
+    font: 500 14px/17px system-ui, sans-serif;
+    cursor: pointer;
+  }
+  #shopify-section-{{ section.id }} .winter-series__features li::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px; /* 高光边缘的宽度 */
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%) 0%,
+      rgb(255 255 255 / 24%) 26%,
+      rgb(255 255 255 / 0%) 48%,
+      rgb(255 255 255 / 0%) 64%,
+      rgb(255 255 255 / 58%) 100%
+    );
+    /* 挖掉中间，只留下 1px 的渐变边缘 */
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  #shopify-section-{{ section.id }} .winter-series__features li:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  #shopify-section-{{ section.id }} .winter-series__product { min-width: 0; }
+  #shopify-section-{{ section.id }} .winter-series__product .product-card__title-text { font-size: 18px; }
+  #shopify-section-{{ section.id }} .winter-series__product .product-card-media .product-image { margin-bottom: 16px; }
+  #shopify-section-{{ section.id }} .winter-series__empty { grid-column: span 2; margin: 0; }
+
+  @media (max-width: 1199px) {
+    #shopify-section-{{ section.id }} .winter-series__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #shopify-section-{{ section.id }} .winter-series__feature { grid-column: span 2; min-height: 560px; }
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .winter-series { padding: 32px 0; }
+    #shopify-section-{{ section.id }} .winter-series__tabs { display: none; }
+    #shopify-section-{{ section.id }} .winter-series__panel + .winter-series__panel { margin-top: 24px; }
+    #shopify-section-{{ section.id }} .winter-series__grid { gap: 14px 4px; }
+    #shopify-section-{{ section.id }} .winter-series__feature {
+      display: block;
+      min-height: 0;
+    }
+    #shopify-section-{{ section.id }} .winter-series__feature-media {
+      position: relative;
+      aspect-ratio: 350 / 250;
+    }
+    #shopify-section-{{ section.id }} .winter-series__feature-image--desktop { display: none; }
+    #shopify-section-{{ section.id }} .winter-series__feature-image--mobile { display: block; }
+    #shopify-section-{{ section.id }} .winter-series__feature::before { display: none; }
+    #shopify-section-{{ section.id }} .winter-series__feature-content { padding: 16px 14px 20px; }
+    #shopify-section-{{ section.id }} .winter-series__title { font-size: 22px; line-height: 29px; }
+    #shopify-section-{{ section.id }} .winter-series__description { margin-top: 10px; }
+    #shopify-section-{{ section.id }} .winter-series__features {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    #shopify-section-{{ section.id }} .winter-series__features li {
+      padding: 7px 8px;
+      background: #6c57b633;
+      font-weight: 500;
+      text-align: center;
+    }
+    #shopify-section-{{ section.id }} .winter-series__product .product-card__title-text { font-size: 14px; }
+    #shopify-section-{{ section.id }} .winter-series__product .product-card-media .product-image { margin-bottom: 12px; }
+  }
+{% endstyle %}
+
+<winter-series-tabs class="winter-series" id="winter-series-{{ section.id }}">
+  <div class="winter-series__inner">
+    <div class="winter-series__tabs" role="tablist" aria-label="{{ section.settings.tabs_label | escape }}">
+      {%- for block in section.blocks -%}
+        <button type="button" class="winter-series__tab" id="winter-tab-{{ section.id }}-{{ block.id }}" role="tab" aria-controls="winter-panel-{{ section.id }}-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>{{ block.settings.tab_label | default: block.settings.title | escape }}</button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign desktop_image = block.settings.desktop_image
+        assign mobile_image = block.settings.mobile_image | default: desktop_image
+      -%}
+      <div class="winter-series__panel" id="winter-panel-{{ section.id }}-{{ block.id }}" role="tabpanel" aria-labelledby="winter-tab-{{ section.id }}-{{ block.id }}" tabindex="0" {% unless forloop.first %}hidden{% endunless %}>
+        <div class="winter-series__grid">
+          <div class="winter-series__feature">
+            {%- if desktop_image != blank or mobile_image != blank -%}
+              <div class="winter-series__feature-media">
+                {%- if desktop_image != blank -%}
+                  {%- if block.settings.mobile_image != blank -%}
+                    {{ desktop_image | image_url: width: 1400 | image_tag: class: 'winter-series__feature-image winter-series__feature-image--desktop', loading: 'lazy', widths: '650, 900, 1200, 1400', sizes: '(max-width: 767px) calc(100vw - 40px), 50vw', alt: '' }}
+                  {%- else -%}
+                    {{ desktop_image | image_url: width: 1400 | image_tag: class: 'winter-series__feature-image', loading: 'lazy', widths: '390, 600, 750, 900, 1200, 1400', sizes: '(max-width: 767px) calc(100vw - 40px), 50vw', alt: '' }}
+                  {%- endif -%}
+                {%- endif -%}
+                {%- if block.settings.mobile_image != blank -%}
+                  {%- if desktop_image != blank -%}
+                    {{ mobile_image | image_url: width: 900 | image_tag: class: 'winter-series__feature-image winter-series__feature-image--mobile', loading: 'lazy', widths: '390, 600, 750, 900', sizes: '(max-width: 767px) calc(100vw - 40px), 50vw', alt: '' }}
+                  {%- else -%}
+                    {{ mobile_image | image_url: width: 900 | image_tag: class: 'winter-series__feature-image', loading: 'lazy', widths: '390, 600, 750, 900', sizes: '(max-width: 767px) calc(100vw - 40px), 50vw', alt: '' }}
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            <div class="winter-series__feature-content">
+              {%- if block.settings.title != blank -%}<h2 class="winter-series__title">{{ block.settings.title | escape }}</h2>{%- endif -%}
+              {%- if block.settings.description != blank -%}<p class="winter-series__description">{{ block.settings.description | escape }}</p>{%- endif -%}
+              {%- assign features = 'feature_1,feature_2,feature_3,feature_4' | split: ',' -%}
+              {%- assign has_features = false -%}
+              {%- for key in features -%}{%- if block.settings[key] != blank -%}{%- assign has_features = true -%}{%- endif -%}{%- endfor -%}
+              {%- if has_features -%}
+                <ul class="winter-series__features">
+                  {%- for key in features -%}{%- if block.settings[key] != blank -%}<li>{{ block.settings[key] | escape }}</li>{%- endif -%}{%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- assign shown_count = 0 -%}
+          {%- if selected_collection != blank -%}
+            {%- if block.settings.products != blank -%}
+              {%- for product in block.settings.products -%}
+                {%- assign in_collection = false -%}
+                {%- for product_collection in product.collections -%}
+                  {%- if product_collection.id == selected_collection.id -%}{%- assign in_collection = true -%}{%- break -%}{%- endif -%}
+                {%- endfor -%}
+                {%- if in_collection -%}
+                  <div class="winter-series__product">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1199px) 50vw, 25vw' %}</div>
+                  {%- assign shown_count = shown_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for product in selected_collection.products -%}
+                <div class="winter-series__product">{% render 'product-item', product: product, image_loading: 'lazy', image_sizes: '(max-width: 767px) calc((100vw - 44px) / 2), (max-width: 1199px) 50vw, 25vw' %}</div>
+                {%- assign shown_count = shown_count | plus: 1 -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
+          {%- if shown_count == 0 -%}<p class="winter-series__empty">{{ section.settings.empty_text | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</winter-series-tabs>
+<script src="{{ 'winter-series-tabs.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Winter Series Tabs",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Product collection" },
+    { "type": "text", "id": "tabs_label", "label": "Tabs accessibility label", "default": "Winter sport series" },
+    { "type": "text", "id": "empty_text", "label": "Empty state text", "default": "Select a collection and products to show this series." }
+  ],
+  "blocks": [
+    {
+      "type": "series",
+      "name": "Series tab",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Series" },
+        { "type": "image_picker", "id": "desktop_image", "label": "Desktop feature image" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile feature image", "info": "Leave blank to use the desktop image." },
+        { "type": "text", "id": "title", "label": "Feature title", "default": "Series" },
+        { "type": "textarea", "id": "description", "label": "Feature description" },
+        { "type": "text", "id": "feature_1", "label": "Feature 1" },
+        { "type": "text", "id": "feature_2", "label": "Feature 2" },
+        { "type": "text", "id": "feature_3", "label": "Feature 3" },
+        { "type": "text", "id": "feature_4", "label": "Feature 4" },
+        { "type": "product_list", "id": "products", "label": "Selected products", "info": "Choose products from the section collection. Empty uses collection order." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Winter Series Tabs",
+      "blocks": [
+        { "type": "series", "settings": { "tab_label": "Pro Series", "title": "Pro Series", "description": "Professional Heated Ski Jacket. Maximum Protection. Built for Extreme Conditions", "feature_1": "20,000 mm waterproof", "feature_2": "8,000 g/m² breathability", "feature_3": "12V maximum warmth", "feature_4": "3 large heating zones" } },
+        { "type": "series", "settings": { "tab_label": "Classic Series", "title": "Classic Series", "description": "Classic Heated Ski Jacket. Balanced Warmth. Freedom to Move.", "feature_1": "Heat-Retaining Insulation", "feature_2": "Powerful 12V Heating", "feature_3": "Wind & Water Resistant", "feature_4": "5,000 g/m²/24h Breathability" } },
+        { "type": "series", "settings": { "tab_label": "All-Weather", "title": "All-Weather Series", "description": "Best-seller Heated Jacket - Everyday Warmth - Built for All Weather.", "feature_1": "Enhanced water-repellent Protection", "feature_2": "Warm Insulated Construction", "feature_3": "Abrasion-Resistant Shell", "feature_4": "Flexible Choices" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

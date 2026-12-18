@@ -1,0 +1,218 @@
+{% style %}
+  #shopify-section-{{ section.id }} .winter-reviews {
+    padding: 80px 0;
+    background: #f4f8fe;
+    color: #1a1a1a;
+    font-family: var(--font-primary, 'Montserrat', sans-serif);
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__inner {
+    width: min(100% - 40px, 1340px);
+    margin: 0 auto;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__title {
+    margin: 0 0 40px;
+    color: inherit;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 24px;
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__card-top,
+  #shopify-section-{{ section.id }} .winter-reviews__author {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__card-top {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__author {
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__avatar {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__name,
+  #shopify-section-{{ section.id }} .winter-reviews__product {
+    display: block;
+    margin: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__name { font-size: 14px; font-weight: 600; }
+  #shopify-section-{{ section.id }} .winter-reviews__product { color: #8a8a8a; font-size: 12px; font-weight: 500; }
+
+  #shopify-section-{{ section.id }} .winter-reviews__stars {
+    flex: 0 0 auto;
+    color: #b93205;
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__quote {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 388 / 180;
+    margin-top: auto;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .winter-reviews__photo-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .winter-reviews { padding: 24px 0; }
+    #shopify-section-{{ section.id }} .winter-reviews__title {
+      margin-bottom: 14px;
+      color: #19242f;
+      font-size: 24px;
+      line-height: 33px;
+    }
+    #shopify-section-{{ section.id }} .winter-reviews__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    #shopify-section-{{ section.id }} .winter-reviews__card {
+      gap: 10px;
+      padding: 12px 10px;
+      border-radius: 8px;
+    }
+    #shopify-section-{{ section.id }} .winter-reviews__card-top { display: block; }
+    #shopify-section-{{ section.id }} .winter-reviews__author { gap: 6px; }
+    #shopify-section-{{ section.id }} .winter-reviews__name { color: #19242f; font-size: 11px; font-weight: 700; }
+    #shopify-section-{{ section.id }} .winter-reviews__product { color: #46586a; font-size: 11px; }
+    #shopify-section-{{ section.id }} .winter-reviews__stars {
+      display: block;
+      margin-top: 10px;
+      color: #a34319;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    #shopify-section-{{ section.id }} .winter-reviews__quote {
+      color: #19242f;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    #shopify-section-{{ section.id }} .winter-reviews__photo { aspect-ratio: 151 / 118; }
+  }
+{% endstyle %}
+
+<section class="winter-reviews" id="{% if section.settings.anchor_id != blank %}{{ section.settings.anchor_id | strip | escape }}{% else %}winter-reviews-{{ section.id }}{% endif %}">
+  <div class="winter-reviews__inner">
+    {%- if section.settings.title != blank -%}<h2 class="winter-reviews__title">{{ section.settings.title | escape }}</h2>{%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="winter-reviews__grid">
+        {%- for block in section.blocks -%}
+          {%- assign stars = block.settings.stars | default: '5' | plus: 0 -%}
+          {%- assign photo_alt = block.settings.photo_alt | default: block.settings.name -%}
+          <article class="winter-reviews__card" {{ block.shopify_attributes }}>
+            <div class="winter-reviews__card-top">
+              <div class="winter-reviews__author">
+                {%- if block.settings.avatar != blank -%}
+                  {{ block.settings.avatar | image_url: width: 80 | image_tag: class: 'winter-reviews__avatar', loading: 'lazy', widths: '34, 68, 80', sizes: '34px', alt: '' }}
+                {%- endif -%}
+                <div>
+                  {%- if block.settings.name != blank -%}<span class="winter-reviews__name">{{ block.settings.name | escape }}</span>{%- endif -%}
+                  {%- if block.settings.product_label != blank -%}<span class="winter-reviews__product">{{ block.settings.product_label | escape }}</span>{%- endif -%}
+                </div>
+              </div>
+              <span class="winter-reviews__stars" role="img" aria-label="{{ stars }} out of 5 stars">
+                {%- for index in (1..5) -%}{%- if index <= stars -%}★{%- else -%}☆{%- endif -%}{%- endfor -%}
+              </span>
+            </div>
+            {%- if block.settings.quote != blank -%}<p class="winter-reviews__quote">{{ block.settings.quote | escape }}</p>{%- endif -%}
+            {%- if block.settings.photo != blank -%}
+              <div class="winter-reviews__photo">
+                {{ block.settings.photo | image_url: width: 800 | image_tag: class: 'winter-reviews__photo-image', loading: 'lazy', widths: '320, 440, 600, 800', sizes: '(max-width: 767px) calc((100vw - 48px) / 2), (max-width: 1199px) 33vw, 31vw', alt: photo_alt }}
+              </div>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Winter Reviews",
+  "settings": [
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Optional target for page navigation. Enter without #." },
+    { "type": "text", "id": "title", "label": "Title", "default": "Loved by Winter Adventurers" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer review",
+      "settings": [
+        { "type": "image_picker", "id": "avatar", "label": "Reviewer avatar" },
+        { "type": "text", "id": "name", "label": "Reviewer name", "default": "Customer" },
+        { "type": "text", "id": "product_label", "label": "Wearing label" },
+        { "type": "select", "id": "stars", "label": "Rating", "options": [
+          { "value": "5", "label": "5 stars" },
+          { "value": "4", "label": "4 stars" }
+        ], "default": "5" },
+        { "type": "textarea", "id": "quote", "label": "Review text", "default": "Great for winter adventures." },
+        { "type": "image_picker", "id": "photo", "label": "Review photo" },
+        { "type": "text", "id": "photo_alt", "label": "Photo alt text" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Winter Reviews", "blocks": [
+      { "type": "review", "settings": { "name": "Jason R.", "product_label": "Wearing M43", "stars": "5", "quote": "\"Stayed warm through a full day on the slopes.\"" } },
+      { "type": "review", "settings": { "name": "Emily T.", "product_label": "Wearing EW72", "stars": "5", "quote": "\"Perfect for watching my daughter's ski race.\"" } },
+      { "type": "review", "settings": { "name": "Michael S.", "product_label": "Wearing M19", "stars": "5", "quote": "\"The extra warmth made chairlift rides much easier.\"" } },
+      { "type": "review", "settings": { "name": "Terry L.", "product_label": "Wearing M2118", "stars": "5", "quote": "\"Lightweight, comfortable, and ideal for winter travel.\"" } },
+      { "type": "review", "settings": { "name": "David K.", "product_label": "Wearing M2168", "stars": "4", "quote": "\"The battery lasted all day and charged quickly.\"" } }
+    ] }
+  ]
+}
+{% endschema %}
