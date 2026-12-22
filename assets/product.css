@@ -884,6 +884,20 @@ body.product-media-lightbox-open {
 .product .highlights-accordion .accordion-content{
     font-weight: 500;
     font-size: 16px;
+    max-height: 330px;
+    overflow-y: auto !important;
+    scrollbar-color: #999 #f7f7f7;
+    scrollbar-width: thin;
+}
+.product .highlights-accordion .accordion-content::-webkit-scrollbar{
+    width: 6px;
+}
+.product .highlights-accordion .accordion-content::-webkit-scrollbar-track{
+    background: #f7f7f7;
+}
+.product .highlights-accordion .accordion-content::-webkit-scrollbar-thumb{
+    background: #999;
+    border-radius: 3px;
 }
 .product .highlights-accordion .accordion-content ul{
     padding-top:12px;
