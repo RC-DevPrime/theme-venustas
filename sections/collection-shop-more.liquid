@@ -1,5 +1,5 @@
 {%- if section.blocks.size > 0 -%}
-  <section id="collection-shop-more-{{ section.id }}" class="collection-shop-more" aria-labelledby="collection-shop-more-title-{{ section.id }}">
+  <section id="collection-shop-more-{{ section.id }}" class="collection-shop-more{% if template.suffix == 'men-s-collection' %} container main-collection section-content collection-page{% endif %}" aria-labelledby="collection-shop-more-title-{{ section.id }}">
     <div class="collection-shop-more__inner">
       <h2 id="collection-shop-more-title-{{ section.id }}" class="collection-shop-more__title">{{ section.settings.heading | escape }}</h2>
 
@@ -26,7 +26,6 @@
     }
 
     #collection-shop-more-{{ section.id }} .collection-shop-more__inner {
-      width: min(100%, 1340px);
       margin: 0 auto;
     }
 

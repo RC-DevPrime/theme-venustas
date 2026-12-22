@@ -1,5 +1,5 @@
 {%- if section.blocks.size > 0 -%}
-  <section id="collection-gear-comparison-{{ section.id }}" class="collection-gear-comparison" style="--collection-gear-comparison-columns: {{ section.blocks.size | plus: 1 }};" aria-labelledby="collection-gear-comparison-title-{{ section.id }}">
+  <section id="collection-gear-comparison-{{ section.id }}" class="collection-gear-comparison{% if template.suffix == 'men-s-collection' %} container main-collection section-content collection-page{% endif %}" style="--collection-gear-comparison-columns: {{ section.blocks.size | plus: 1 }};" aria-labelledby="collection-gear-comparison-title-{{ section.id }}">
     <div class="collection-gear-comparison__inner">
       {%- if section.settings.heading != blank or section.settings.description != blank -%}
         <header class="collection-gear-comparison__intro">
@@ -100,7 +100,6 @@
     }
 
     #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__inner {
-      width: min(100%, 1340px);
       margin: 0 auto;
     }
 

@@ -319,6 +319,17 @@
       const panelTop = Math.max(stickyTop, panel.getBoundingClientRect().top);
       page.style.setProperty('--collection-panel-height', `${Math.max(0, window.innerHeight - panelTop - 24)}px`);
     }
+
+    const lastModule = document.querySelector('[id$="__heating_prelaunch_faq_4eGgH6"]');
+    const extend = !isMobile() && page.classList.contains('is-filter-open') && panel && lastModule &&
+      page.getBoundingClientRect().bottom <= stickyTop + panel.offsetHeight;
+    page.classList.toggle('is-extended-sticky', Boolean(extend));
+    if (extend) {
+      const body = page.querySelector('.collection-page__body');
+      if (!body) return;
+      page.style.setProperty('--collection-extended-left', `${body.getBoundingClientRect().left}px`);
+      page.style.setProperty('--collection-extended-top', `${Math.min(stickyTop, lastModule.getBoundingClientRect().bottom - panel.offsetHeight)}px`);
+    }
   }
 
   function bindFilterScrollbar(page) {

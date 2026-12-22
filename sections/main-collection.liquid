@@ -1,6 +1,59 @@
 {% assign collection_count = collection.products_count %}
 
 {% style %}
+    {% if template.suffix == 'men-s-collection' %}
+    .shopify-section-group-footer-group {
+        position: relative;
+        z-index: 11;
+    }
+
+    #shopify-section-{{ section.id }} ~ [id$="__collection_shop_more_i8DPja"] .collection-shop-more,
+    #shopify-section-{{ section.id }} ~ [id$="__collection_gear_comparison_aRGYrd"] .collection-gear-comparison,
+    #shopify-section-{{ section.id }} ~ [id$="__collection_editorial_description_8AiT88"] .collection-editorial-description {
+        padding-right: 50px;
+        padding-left: 50px;
+    }
+
+    #shopify-section-{{ section.id }} ~ [id$="__heating_prelaunch_faq_4eGgH6"] .heating-prelaunch-faq {
+        padding-right: 50px;
+        padding-left: 50px;
+    }
+
+    #shopify-section-{{ section.id }} ~ [id$="__collection_shop_more_i8DPja"] .collection-shop-more__inner,
+    #shopify-section-{{ section.id }} ~ [id$="__collection_gear_comparison_aRGYrd"] .collection-gear-comparison__inner,
+    #shopify-section-{{ section.id }} ~ [id$="__collection_editorial_description_8AiT88"] .collection-editorial-description__inner,
+    #shopify-section-{{ section.id }} ~ [id$="__heating_prelaunch_faq_4eGgH6"] .heating-prelaunch-faq__inner {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 899px) {
+        #shopify-section-{{ section.id }} ~ [id$="__collection_shop_more_i8DPja"] .collection-shop-more,
+        #shopify-section-{{ section.id }} ~ [id$="__collection_gear_comparison_aRGYrd"] .collection-gear-comparison,
+        #shopify-section-{{ section.id }} ~ [id$="__collection_editorial_description_8AiT88"] .collection-editorial-description,
+        #shopify-section-{{ section.id }} ~ [id$="__heating_prelaunch_faq_4eGgH6"] .heating-prelaunch-faq {
+            padding-right: 20px;
+            padding-left: 20px;
+        }
+    }
+
+    @media (min-width: 900px) {
+        #shopify-section-{{ section.id }} .collection-page.is-filter-open.is-extended-sticky .collection-filter-panel {
+            position: fixed;
+            top: var(--collection-extended-top);
+            left: var(--collection-extended-left);
+            width: var(--collection-panel-width);
+            z-index: 10;
+        }
+
+        #shopify-section-{{ section.id }}:has(.main-collection.is-filter-open) ~ [id$="__collection_shop_more_i8DPja"] .collection-shop-more__inner,
+        #shopify-section-{{ section.id }}:has(.main-collection.is-filter-open) ~ [id$="__collection_gear_comparison_aRGYrd"] .collection-gear-comparison__inner,
+        #shopify-section-{{ section.id }}:has(.main-collection.is-filter-open) ~ [id$="__collection_editorial_description_8AiT88"] .collection-editorial-description__inner,
+        #shopify-section-{{ section.id }}:has(.main-collection.is-filter-open) ~ [id$="__heating_prelaunch_faq_4eGgH6"] .heating-prelaunch-faq__inner {
+            padding-left: calc(var(--collection-panel-width) + 32px);
+        }
+    }
+    {% endif %}
     .grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);

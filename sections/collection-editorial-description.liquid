@@ -1,4 +1,4 @@
-<section id="collection-editorial-description-{{ section.id }}" class="collection-editorial-description">
+<section id="collection-editorial-description-{{ section.id }}" class="collection-editorial-description{% if template.suffix == 'men-s-collection' %} container main-collection section-content collection-page{% endif %}">
   <div class="collection-editorial-description__inner">
     {%- if section.settings.heading != blank -%}
       <h2 class="collection-editorial-description__title">{{ section.settings.heading | escape }}</h2>
