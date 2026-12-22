@@ -1,0 +1,171 @@
+<section id="collection-editorial-description-{{ section.id }}" class="collection-editorial-description">
+  <div class="collection-editorial-description__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="collection-editorial-description__title">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.intro != blank -%}
+      <div class="collection-editorial-description__intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <details class="collection-editorial-description__details">
+        <summary class="collection-editorial-description__toggle">
+          <span class="collection-editorial-description__more">Read more</span>
+          <span class="collection-editorial-description__less">Read less</span>
+        </summary>
+        <div class="collection-editorial-description__blocks">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.heading != blank or block.settings.description != blank -%}
+              <div class="collection-editorial-description__block" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="collection-editorial-description__subtitle">{{ block.settings.heading | escape }}</h3>
+                {%- endif -%}
+                {%- if block.settings.description != blank -%}
+                  <div class="collection-editorial-description__description rte">{{ block.settings.description }}</div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </details>
+    {%- endif -%}
+  </div>
+</section>
+
+{% style %}
+  #collection-editorial-description-{{ section.id }} {
+    padding: 40px 20px;
+    color: #141414;
+    background: #fff;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__inner {
+    width: min(100%, 1340px);
+    margin: 0 auto;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__title {
+    margin: 0 0 16px;
+    font-size: 22px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__intro,
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__description {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  #collection-editorial-description-{{ section.id }} .rte p {
+    margin: 0 0 12px;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__toggle {
+    width: fit-content;
+    margin-top: 8px;
+    color: #141414;
+    font-size: 16px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__toggle::marker {
+    content: '';
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__less,
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__details[open] .collection-editorial-description__more {
+    display: none;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__details[open] .collection-editorial-description__less {
+    display: inline;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__blocks {
+    padding-top: 16px;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__block + .collection-editorial-description__block {
+    margin-top: 20px;
+  }
+
+  #collection-editorial-description-{{ section.id }} .collection-editorial-description__subtitle {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  @media screen and (max-width: 767px) {
+    #collection-editorial-description-{{ section.id }} {
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+
+    #collection-editorial-description-{{ section.id }} .collection-editorial-description__title {
+      font-size: 20px;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Collection Description",
+  "templates": ["collection"],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Men's Heated Vests & Jackets"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Opening paragraph",
+      "default": "<p>Venustas heated apparel brings adjustable warmth to everyday outdoor wear. Our men's heated vests and jackets are designed for commuters, travelers, and anyone who spends time in the cold. Choose a vest for easy layering or a jacket for fuller coverage, then set the heat to suit changing conditions. Explore comfortable styles made for workdays, weekends, and winter adventures.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content",
+      "name": "Heading and description",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "H3 heading"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Description",
+      "blocks": [
+        { "type": "content", "settings": { "heading": "1. Styles and Fit" } },
+        { "type": "content", "settings": { "heading": "2. Lightweight and Versatility" } },
+        { "type": "content", "settings": { "heading": "3. Multiple Functionality" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
