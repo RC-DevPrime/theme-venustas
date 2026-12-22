@@ -135,7 +135,7 @@
                                 {% endfor %}
                                 {% for product in collection.products %}
 
-                                    <div class="g-col-1 products" style="--collection-product-order: {{ forloop.index | times: 2 }};">
+                                    <div class="g-col-1 products" style="--collection-product-order: {{ forloop.index }};">
                                         {% render 'product-item', product: product, image_sizes: '(max-width: 1279px) 50vw, 33vw' %}
                                     </div>
                     
