@@ -133,9 +133,41 @@
       line-height: 1.5;
     }
   }
+  {% if template.name == 'collection' %}
+  #shopify-section-{{ section.id }} .heating-prelaunch-faq {
+    padding-right: 50px;
+    padding-left: 50px;
+  }
+
+  #shopify-section-{{ section.id }} .heating-prelaunch-faq__inner {
+    padding-top:0;
+    padding-bottom:40px;
+    width: 100%;
+    max-width: none;
+  }
+
+  @media only screen and (min-width: 900px) {
+    body:has(.main-collection[data-collection-page].is-filter-open) #shopify-section-{{ section.id }} .heating-prelaunch-faq {
+      padding-left: calc(50px + var(--collection-panel-width) + 32px);
+    }
+  }
+
+  @media only screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .heating-prelaunch-faq {
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+  }
+  @media only screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .heating-prelaunch-faq__inner {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+  {% endif %}
 {% endstyle %}
 
-<section class="heating-prelaunch-faq" id="heating-faq">
+<section class="heating-prelaunch-faq{% if template.name == 'collection' %} container main-collection section-content collection-page{% endif %}" id="heating-faq">
   <div class="heating-prelaunch-faq__inner">
     {%- if section.settings.eyebrow != blank -%}
       <p class="heating-prelaunch-faq__eyebrow">{{ section.settings.eyebrow }}</p>

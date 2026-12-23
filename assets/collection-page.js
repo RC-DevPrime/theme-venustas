@@ -319,6 +319,22 @@
       const panelTop = Math.max(stickyTop, panel.getBoundingClientRect().top);
       page.style.setProperty('--collection-panel-height', `${Math.max(0, window.innerHeight - panelTop - 24)}px`);
     }
+
+    const section = page.closest('.shopify-section');
+    const moduleSelector = '.collection-shop-more, .collection-gear-comparison, .collection-editorial-description, .heating-prelaunch-faq';
+    let lastModule = null;
+    for (let sibling = section && section.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
+      if (sibling.querySelector(moduleSelector)) lastModule = sibling;
+    }
+    const extend = !isMobile() && page.classList.contains('is-filter-open') && panel && lastModule &&
+      page.getBoundingClientRect().bottom <= stickyTop + panel.offsetHeight;
+    page.classList.toggle('is-extended-sticky', Boolean(extend));
+    if (extend) {
+      const body = page.querySelector('.collection-page__body');
+      if (!body) return;
+      page.style.setProperty('--collection-extended-left', `${body.getBoundingClientRect().left}px`);
+      page.style.setProperty('--collection-extended-top', `${Math.min(stickyTop, lastModule.getBoundingClientRect().bottom - panel.offsetHeight)}px`);
+    }
   }
 
   function bindFilterScrollbar(page) {
@@ -605,5 +621,8 @@
   init();
   document.addEventListener('shopify:section:load', (event) => {
     if (event.target && event.target.querySelector && event.target.querySelector(PAGE_SELECTOR)) init();
+    else schedulePanelOffset();
   });
+  document.addEventListener('shopify:section:unload', schedulePanelOffset);
+  document.addEventListener('shopify:section:reorder', schedulePanelOffset);
 })();

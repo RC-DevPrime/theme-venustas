@@ -1,5 +1,5 @@
 {%- if section.blocks.size > 0 -%}
-  <section id="collection-gear-comparison-{{ section.id }}" class="collection-gear-comparison" style="--collection-gear-comparison-columns: {{ section.blocks.size | plus: 1 }};" aria-labelledby="collection-gear-comparison-title-{{ section.id }}">
+  <section id="collection-gear-comparison-{{ section.id }}" class="collection-gear-comparison{% if template.name == 'collection' %} container main-collection section-content collection-page{% endif %}" style="--collection-gear-comparison-columns: {{ section.blocks.size | plus: 1 }};" aria-labelledby="collection-gear-comparison-title-{{ section.id }}">
     <div class="collection-gear-comparison__inner">
       {%- if section.settings.heading != blank or section.settings.description != blank -%}
         <header class="collection-gear-comparison__intro">
@@ -100,7 +100,6 @@
     }
 
     #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__inner {
-      width: min(100%, 1340px);
       margin: 0 auto;
     }
 
@@ -281,7 +280,31 @@
         color: #fff;
       }
     }
-  {% endstyle %}
+    {% if template.name == 'collection' %}
+  #collection-gear-comparison-{{ section.id }} {
+    padding-right: 50px;
+    padding-left: 50px;
+  }
+
+  #collection-gear-comparison-{{ section.id }} .collection-gear-comparison__inner {
+    width: 100%;
+    max-width: none;
+  }
+
+  @media only screen and (min-width: 900px) {
+    body:has(.main-collection[data-collection-page].is-filter-open) #collection-gear-comparison-{{ section.id }} {
+      padding-left: calc(50px + var(--collection-panel-width) + 32px);
+    }
+  }
+
+  @media only screen and (max-width: 767px) {
+    #collection-gear-comparison-{{ section.id }} {
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+  }
+  {% endif %}
+{% endstyle %}
 {%- endif -%}
 
 {% schema %}
