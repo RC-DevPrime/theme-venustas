@@ -160,7 +160,6 @@
   }
 
   #shopify-section-{{ section.id }} .product-new-compare__footer {
-    grid-row: 9;
     border-top: 1px solid #ececec;
     border-radius: 0 0 12px 12px;
   }
@@ -332,9 +331,13 @@
       <div class="product-new-compare__viewport" data-track tabindex="0" aria-label="{{ section.settings.heading | default: 'Product comparison' | escape }}">
         <div class="product-new-compare__grid">
           <div class="product-new-compare__labels" aria-hidden="true">
+            {%- assign visible_row_count = 0 -%}
             {%- for index in (1..7) -%}
               {%- assign label_key = 'row_label_' | append: index -%}
-              <div class="product-new-compare__row-label" style="grid-row: {{ index | plus: 1 }};">{{ section.settings[label_key] | escape }}</div>
+              {%- if section.settings[label_key] != blank -%}
+                {%- assign visible_row_count = visible_row_count | plus: 1 -%}
+                <div class="product-new-compare__row-label" style="grid-row: {{ visible_row_count | plus: 1 }};">{{ section.settings[label_key] | escape }}</div>
+              {%- endif -%}
             {%- endfor -%}
           </div>
           {%- for block in section.blocks -%}
@@ -363,15 +366,19 @@
                   {%- endif -%}
                 </div>
               {%- endif -%}
+              {%- assign feature_row = 1 -%}
               {%- for index in (1..7) -%}
                 {%- assign label_key = 'row_label_' | append: index -%}
                 {%- assign value_key = 'value_' | append: index -%}
-                <div class="product-new-compare__feature" style="grid-row: {{ index | plus: 1 }};">
-                  {%- if section.settings[label_key] != blank -%}<span class="product-new-compare__mobile-label">{{ section.settings[label_key] | escape }}</span>{%- endif -%}
-                  {%- if block.settings[value_key] != blank -%}<p>{{ block.settings[value_key] | escape | newline_to_br }}</p>{%- endif -%}
-                </div>
+                {%- if section.settings[label_key] != blank -%}
+                  {%- assign feature_row = feature_row | plus: 1 -%}
+                  <div class="product-new-compare__feature" style="grid-row: {{ feature_row }};">
+                    <span class="product-new-compare__mobile-label">{{ section.settings[label_key] | escape }}</span>
+                    {%- if block.settings[value_key] != blank -%}<p>{{ block.settings[value_key] | escape | newline_to_br }}</p>{%- endif -%}
+                  </div>
+                {%- endif -%}
               {%- endfor -%}
-              <div class="product-new-compare__footer">
+              <div class="product-new-compare__footer" style="grid-row: {{ visible_row_count | plus: 2 }};">
                 {%- if forloop.first -%}
                   <span class="product-new-compare__current">You're viewing this</span>
                 {%- elsif chosen_product != blank and block.settings.button_label != blank -%}
