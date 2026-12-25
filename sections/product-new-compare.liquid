@@ -119,6 +119,42 @@
     font-weight: 600;
     line-height: 1.25;
   }
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion-label {
+    display: block;
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion-icon {
+    display: inline-flex;
+    float: left;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+  }
+
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .money {
+    display: inline-block;
+    padding: 2px 4px;
+    color: #fff;
+    background: #ea5514;
+    border-radius: 2px;
+  }
 
   #shopify-section-{{ section.id }} .product-new-compare__price {
     display: flex;
@@ -199,6 +235,15 @@
   }
 
   @media only screen and (max-width: 899px) {
+    #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion {
+      font-size: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion-icon {
+      width: 16px;
+      height: 16px;
+    }
+
     #shopify-section-{{ section.id }} .product-new-compare__heading {
       font-size: 24px;
     }
@@ -361,6 +406,10 @@
                       {%- if card_title != blank -%}<h3 class="product-new-compare__title">{{ card_title | escape }}</h3>{%- endif -%}
                       {%- if chosen_product != blank -%}
                         {%- render 'product-new-price', product: chosen_product, price_class: 'product-new-compare__price', compare_price_class: 'product-new-compare__compare-price' -%}
+                        {%- assign promotion_uid = section.id | append: '-' | append: block.id -%}
+                        {%- capture card_promotion -%}{%- render 'product-card-promotion', product: chosen_product, uid: promotion_uid -%}{%- endcapture -%}
+                        {%- assign card_promotion = card_promotion | strip -%}
+                        {%- if card_promotion != blank -%}<div class="product-new-compare__promotion">{{ card_promotion }}</div>{%- endif -%}
                       {%- endif -%}
                     </div>
                   {%- endif -%}
