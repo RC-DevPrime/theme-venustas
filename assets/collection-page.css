@@ -1046,6 +1046,19 @@ html {
 
 /* Desktop toolbar and left filter panel -------------------------------------- */
 @media only screen and (min-width: 900px) {
+  .collection-page.is-extended-sticky .collection-filter-panel {
+    position: fixed;
+    top: var(--collection-extended-top);
+    left: var(--collection-extended-left);
+    width: var(--collection-panel-width);
+    z-index: 1;
+  }
+
+  .shopify-section-group-footer-group {
+    position: relative;
+    z-index: 2;
+  }
+
   .collection-page .collection-toolbar__row {
     display: grid;
     grid-template-columns: var(--collection-panel-width) minmax(0, 1fr) auto;
@@ -1088,6 +1101,11 @@ html {
 
   .collection-page.is-filter-open .collection-page__body {
     grid-template-columns: var(--collection-panel-width) minmax(0, 1fr);
+  }
+
+  .collection-page.is-filter-open .collection-page__products {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .collection-page.is-filter-open .collection-filter-panel {

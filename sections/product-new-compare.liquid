@@ -119,6 +119,42 @@
     font-weight: 600;
     line-height: 1.25;
   }
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion-label {
+    display: block;
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion-icon {
+    display: inline-flex;
+    float: left;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+  }
+
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .product-new-compare__promotion .money {
+    display: inline-block;
+    padding: 2px 4px;
+    color: #fff;
+    background: #ea5514;
+    border-radius: 2px;
+  }
 
   #shopify-section-{{ section.id }} .product-new-compare__price {
     display: flex;
@@ -160,7 +196,6 @@
   }
 
   #shopify-section-{{ section.id }} .product-new-compare__footer {
-    grid-row: 9;
     border-top: 1px solid #ececec;
     border-radius: 0 0 12px 12px;
   }
@@ -200,6 +235,15 @@
   }
 
   @media only screen and (max-width: 899px) {
+    #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion {
+      font-size: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .product-new-compare__promotion .product-nav-new__panel-promotion-icon {
+      width: 16px;
+      height: 16px;
+    }
+
     #shopify-section-{{ section.id }} .product-new-compare__heading {
       font-size: 24px;
     }
@@ -332,9 +376,13 @@
       <div class="product-new-compare__viewport" data-track tabindex="0" aria-label="{{ section.settings.heading | default: 'Product comparison' | escape }}">
         <div class="product-new-compare__grid">
           <div class="product-new-compare__labels" aria-hidden="true">
+            {%- assign visible_row_count = 0 -%}
             {%- for index in (1..7) -%}
               {%- assign label_key = 'row_label_' | append: index -%}
-              <div class="product-new-compare__row-label" style="grid-row: {{ index | plus: 1 }};">{{ section.settings[label_key] | escape }}</div>
+              {%- if section.settings[label_key] != blank -%}
+                {%- assign visible_row_count = visible_row_count | plus: 1 -%}
+                <div class="product-new-compare__row-label" style="grid-row: {{ visible_row_count | plus: 1 }};">{{ section.settings[label_key] | escape }}</div>
+              {%- endif -%}
             {%- endfor -%}
           </div>
           {%- for block in section.blocks -%}
@@ -358,20 +406,28 @@
                       {%- if card_title != blank -%}<h3 class="product-new-compare__title">{{ card_title | escape }}</h3>{%- endif -%}
                       {%- if chosen_product != blank -%}
                         {%- render 'product-new-price', product: chosen_product, price_class: 'product-new-compare__price', compare_price_class: 'product-new-compare__compare-price' -%}
+                        {%- assign promotion_uid = section.id | append: '-' | append: block.id -%}
+                        {%- capture card_promotion -%}{%- render 'product-card-promotion', product: chosen_product, uid: promotion_uid -%}{%- endcapture -%}
+                        {%- assign card_promotion = card_promotion | strip -%}
+                        {%- if card_promotion != blank -%}<div class="product-new-compare__promotion">{{ card_promotion }}</div>{%- endif -%}
                       {%- endif -%}
                     </div>
                   {%- endif -%}
                 </div>
               {%- endif -%}
+              {%- assign feature_row = 1 -%}
               {%- for index in (1..7) -%}
                 {%- assign label_key = 'row_label_' | append: index -%}
                 {%- assign value_key = 'value_' | append: index -%}
-                <div class="product-new-compare__feature" style="grid-row: {{ index | plus: 1 }};">
-                  {%- if section.settings[label_key] != blank -%}<span class="product-new-compare__mobile-label">{{ section.settings[label_key] | escape }}</span>{%- endif -%}
-                  {%- if block.settings[value_key] != blank -%}<p>{{ block.settings[value_key] | escape | newline_to_br }}</p>{%- endif -%}
-                </div>
+                {%- if section.settings[label_key] != blank -%}
+                  {%- assign feature_row = feature_row | plus: 1 -%}
+                  <div class="product-new-compare__feature" style="grid-row: {{ feature_row }};">
+                    <span class="product-new-compare__mobile-label">{{ section.settings[label_key] | escape }}</span>
+                    {%- if block.settings[value_key] != blank -%}<p>{{ block.settings[value_key] | escape | newline_to_br }}</p>{%- endif -%}
+                  </div>
+                {%- endif -%}
               {%- endfor -%}
-              <div class="product-new-compare__footer">
+              <div class="product-new-compare__footer" style="grid-row: {{ visible_row_count | plus: 2 }};">
                 {%- if forloop.first -%}
                   <span class="product-new-compare__current">You're viewing this</span>
                 {%- elsif chosen_product != blank and block.settings.button_label != blank -%}
