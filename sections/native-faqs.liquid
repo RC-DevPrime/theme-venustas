@@ -1,0 +1,85 @@
+{% style %}
+  #shopify-section-{{ section.id }} .native-faq { width: min(100% - 40px, 1340px); margin: 0 auto; padding: 48px 0 80px; }
+  #shopify-section-{{ section.id }} .native-faq__page-title { margin: 0 0 40px; text-align: center; }
+  #shopify-section-{{ section.id }} .native-faq__group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; align-items: center; margin: 0 0 56px; }
+  #shopify-section-{{ section.id }} .native-faq__group--text-only { grid-template-columns: 1fr; }
+  #shopify-section-{{ section.id }} .native-faq__heading { margin: 0 0 24px; font-size: clamp(26px, 3vw, 40px); }
+  #shopify-section-{{ section.id }} .native-faq__image { display: block; width: 100%; height: auto; }
+  #shopify-section-{{ section.id }} .native-faq__item { border-bottom: 1px solid #ddd; }
+  #shopify-section-{{ section.id }} .native-faq__item summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; cursor: pointer; font-weight: 600; list-style: none; }
+  #shopify-section-{{ section.id }} .native-faq__item summary::-webkit-details-marker { display: none; }
+  #shopify-section-{{ section.id }} .native-faq__item summary::after { content: '+'; font-size: 24px; line-height: 1; }
+  #shopify-section-{{ section.id }} .native-faq__item[open] summary::after { content: '−'; }
+  #shopify-section-{{ section.id }} .native-faq__answer { padding: 0 0 20px; line-height: 1.6; overflow-wrap: anywhere; }
+  #shopify-section-{{ section.id }} .native-faq__answer a { color: #ed6c33; }
+  #shopify-section-{{ section.id }} .native-faq__articles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+  #shopify-section-{{ section.id }} .native-faq__article-image { display: block; width: 100%; height: auto; }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .native-faq { padding: 32px 0 56px; }
+    #shopify-section-{{ section.id }} .native-faq__group { grid-template-columns: 1fr; gap: 24px; margin-bottom: 44px; }
+    #shopify-section-{{ section.id }} .native-faq__articles { grid-template-columns: 1fr; }
+  }
+{% endstyle %}
+<div class="native-faq">
+  <h1 class="native-faq__page-title">{{ page.title | escape }}</h1>
+  {% assign group_open = false %}
+  {% assign articles_open = false %}
+  {% for block in section.blocks %}
+    {% case block.type %}
+      {% when 'group' %}
+        {% if articles_open %}</div>{% assign articles_open = false %}{% endif %}
+        {% if group_open %}</div></div></section>{% endif %}
+        <section class="native-faq__group{% if block.settings.image == blank and block.settings.image_url == blank %} native-faq__group--text-only{% endif %}" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: class: 'native-faq__image', loading: 'lazy' }}
+          {% elsif block.settings.image_url != blank %}
+            <img class="native-faq__image" src="{{ block.settings.image_url | escape }}" alt="" loading="lazy" width="650" height="390">
+          {% endif %}
+          <div class="native-faq__content">
+            {% if block.settings.heading != blank %}<h2 class="native-faq__heading">{{ block.settings.heading | escape }}</h2>{% endif %}
+            <div class="native-faq__questions">
+        {% assign group_open = true %}
+      {% when 'question' %}
+        {% if group_open and block.settings.question != blank %}
+          <details class="native-faq__item" {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question | escape }}</summary>
+            {% if block.settings.answer != blank %}<div class="native-faq__answer">{{ block.settings.answer }}</div>{% endif %}
+          </details>
+        {% endif %}
+      {% when 'article' %}
+        {% if group_open %}</div></div></section>{% assign group_open = false %}{% endif %}
+        {% unless articles_open %}<div class="native-faq__articles">{% assign articles_open = true %}{% endunless %}
+        {% assign faq_article = block.settings.article %}
+        {% if faq_article != blank %}
+          <a href="{{ faq_article.url }}" {{ block.shopify_attributes }}>
+            {% if faq_article.image %}{{ faq_article.image | image_url: width: 600 | image_tag: class: 'native-faq__article-image', loading: 'lazy' }}{% endif %}
+            <h3>{{ faq_article.title | escape }}</h3>
+          </a>
+        {% endif %}
+    {% endcase %}
+  {% endfor %}
+  {% if group_open %}</div></div></section>{% endif %}
+  {% if articles_open %}</div>{% endif %}
+</div>
+{% schema %}
+{
+  "name": "Native FAQs",
+  "settings": [],
+  "blocks": [
+    {"type": "group", "name": "FAQ category", "settings": [
+      {"type": "text", "id": "heading", "label": "Heading"},
+      {"type": "image_picker", "id": "image", "label": "Image override"},
+      {"type": "text", "id": "image_url", "label": "Original image URL"}
+    ]},
+    {"type": "question", "name": "Question", "settings": [
+      {"type": "text", "id": "question", "label": "Question"},
+      {"type": "html", "id": "answer", "label": "Answer"}
+    ]},
+    {"type": "article", "name": "Related article", "settings": [
+      {"type": "article", "id": "article", "label": "Article"}
+    ]}
+  ],
+  "max_blocks": 50,
+  "presets": [{"name": "Native FAQs"}]
+}
+{% endschema %}
