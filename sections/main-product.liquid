@@ -89,18 +89,6 @@ assign current_variant = product.selected_or_first_available_variant
                                     {{ product.title }}
                                 </h1>
                             </div>
-                        {%- when 'review' %}
-                            {% if product.metafields.proviews.totalReviewCount != 0 %}
-                                <div class="product-details product-main-review" {{ block.shopify_attributes }}>
-                                    <p tabindex="0" 
-                                        class="prorw_preview_badge_setup" 
-                                        id="prorw_preview_badge_id_{{ product.id }}" 
-                                        data-product-id="{{ product.id }}" 
-                                        data-average-ratings="{% if product.metafields.proviews.averageRatings != blank %}{{product.metafields.proviews.averageRatings}}{% else %}0{% endif %}" 
-                                        data-count="{% if product.metafields.proviews.totalReviewCount != blank %}{{product.metafields.proviews.totalReviewCount}}{% else %}0{% endif %}"> 
-                                    </p>
-                                </div>
-                            {% endif %}
                         {%- when 'price' %}
                             <div class="product-details">
                                 <div class="product-price">
@@ -421,17 +409,7 @@ assign current_variant = product.selected_or_first_available_variant
                 {% endif %}
             {% endfor %}
             <div class="upper-detail">
-                
-                <div class="d-flex align-items-center justify-content-between ">
-                    {% if product.metafields.proviews.totalReviewCount != 0 %}
-                        <p tabindex="0" 
-                            class="prorw_preview_badge_setup d-block pb-1" 
-                            id="prorw_preview_badge_id_{{ product.id }}" 
-                            data-product-id="{{ product.id }}" 
-                            data-average-ratings="{% if product.metafields.proviews.averageRatings != blank %}{{ product.metafields.proviews.averageRatings}}{% else %}0{% endif %}" 
-                            data-count="{% if product.metafields.proviews.totalReviewCount != blank %}{{ product.metafields.proviews.totalReviewCount}}{% else %}0{% endif %}"> 
-                        </p> 
-                    {% endif %}
+                <div class="d-flex align-items-center justify-content-end">
 
                     <div class="wishlist-button">
                         <!-- Swym Wishlist Plus EPI Button with default first variant -->
@@ -948,11 +926,6 @@ assign current_variant = product.selected_or_first_available_variant
             {
                 "type": "title",
                 "name": "Title",
-                "limit": 1
-            },
-            {
-                "type": "review",
-                "name": "Review",
                 "limit": 1
             },
             {
