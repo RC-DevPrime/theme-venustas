@@ -39,14 +39,14 @@ Shopify Online Store 2.0：Liquid 服务端渲染，JSON 模板／section group 
 - 全局 JS 的标签顺序：jquery → bootstrap.bundle → swiper-bundle → main → 按模板的脚本 → global → 其他按模板脚本 → popup-cart（详见 layout 实际条件）。这些外部脚本使用 defer；顺序及 ready 时机是共享依赖的一部分。
 - product 页加载 product.css、product-new-battery-runtime.css/js 和 product.js；collection/search 页加载 collection.css；仅 collection 页加载 collection.js。
 - AOS、Odometer 由 layout 对 page/product 条件加载。不能因资源存在就断言所有页面加载。
-- `layout/theme.pagefly.liquid` 单独输出 content_for_layout，不能假定它复用 theme 的 header group／全局资源；`password.liquid` 另有独立布局。
+- 2026-12-28 已删除 `layout/theme.pagefly.liquid` 和 PageFly 生成模板、section、snippet、样式；`password.liquid` 仍为独立布局。
 
 ## 公共能力和外部边界
 
 - main.js 同时包含导航／公告、共享商品交互、商品弹窗加载和色卡回退；global.js 同时包含通用 custom elements、变体渲染和 Header 国家切换。模块边界跨文件，不能按资源名直接拆分。
 - popup-cart.js 负责 Header 购物车入口、跨页面加购及购物车片段刷新，发出 `cart:updated`。
 - `product-badge`、`product-variant-colors` 等由列表／商品／推荐区复用；`product-menu-badge` 则被菜单商品卡片调用。不是所有商品卡片都使用同一个 snippet。
-- theme 输出 `content_for_header`，include `pagefly-app-header`，render `globo.preorder.custom`。main-product 和 product-review-section 有动态 app block render。
+- theme 输出 `content_for_header`，render `globo.preorder.custom`；PageFly header include 已移除。main-product 和 product-review-section 有动态 app block render。
 - settings_data 中记录了 Okendo、多地点库存、Globo、Wishlist、PageFly、Klaviyo 等 app embeds 的配置。配置存在或 disabled=false 只证明本地配置，不证明应用在线、订阅有效或运行输出。
 - 库存由应用注入，product.js 含 DOM 观察、变体请求及 iframe 回退；仅查看原始 HTML 无法代表最终库存状态。
 
