@@ -2433,19 +2433,6 @@ if ($('.product-image-location-section').length) {
 
 }
 
-    $('.prorw_preview_badge_setup').on('click', function (e) {
-        e.preventDefault();
-
-        const $target = $('.product-review-section').first();
-        if (!$target.length) return;
-
-        $('html, body').stop().animate(
-            { scrollTop: $target.offset().top - 100},
-            600
-        );
-    });
-
-
     if ($('.product-content-counter-section').length) {
 
         document.querySelectorAll('.product-content-counter-section .item-description strong').forEach(strong => {
