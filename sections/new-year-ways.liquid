@@ -272,7 +272,7 @@
               assign link_text = 'Shop ③ styles'
           endcase
         %}
-        {% if index == 2 %}<span class="newY-ways-to-save__separator">OR</span>{% elsif index == 3 %}<span class="newY-ways-to-save__separator newY-ways-to-save__separator--plus">+</span>{% endif %}
+        {% if index == 2 %}<span class="newY-ways-to-save__separator">OR</span>{% elsif index == 3 %}<span class="newY-ways-to-save__separator newY-ways-to-save__separator--plus">OR</span>{% endif %}
         {% if card_link != blank %}
           <a class="newY-ways-to-save__card newY-ways-to-save__card--{{ index }}" href="{{ card_link | escape }}">
         {% else %}
