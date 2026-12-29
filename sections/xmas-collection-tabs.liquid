@@ -139,12 +139,16 @@
 
 {%- assign anchor_id = section.settings.anchor_id | strip | remove_first: '#' -%}
 {%- if anchor_id != blank -%}<span class="xmas-anchor" id="{{ anchor_id | escape }}" aria-hidden="true"></span>{%- endif -%}
-<xmas-collection-tabs class="xmas-collection-tabs" aria-labelledby="xmas-collections-title-{{ section.id }}">
+<xmas-collection-tabs class="xmas-collection-tabs"{% if section.settings.title != blank %} aria-labelledby="xmas-collections-title-{{ section.id }}"{% endif %}>
   <div class="xmas-collection-tabs__inner">
     <header class="xmas-collection-tabs__header">
       <div class="xmas-collection-tabs__heading">
-        <h2 class="xmas-collection-tabs__title" id="xmas-collections-title-{{ section.id }}">$20 off 1 item · $50 off 2+</h2>
-        <p class="xmas-collection-tabs__intro">Mix and match any eligible styles in this section.</p>
+        {% if section.settings.title != blank %}
+          <h2 class="xmas-collection-tabs__title" id="xmas-collections-title-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+        {% endif %}
+        {% if section.settings.intro != blank %}
+          <p class="xmas-collection-tabs__intro">{{ section.settings.intro | escape }}</p>
+        {% endif %}
       </div>
       {% if section.blocks.size > 0 %}
         <div class="xmas-collection-tabs__tabs" role="tablist" aria-label="Product collections">
@@ -196,6 +200,18 @@
   "name": "xmas Collection Tabs",
   "max_blocks": 4,
   "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "$20 off 1 item · $50 off 2+"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Description",
+      "default": "Mix and match any eligible styles in this section."
+    },
     {
       "type": "text",
       "id": "anchor_id",
