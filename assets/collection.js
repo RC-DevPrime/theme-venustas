@@ -94,6 +94,10 @@ $(document).on('click', '.load-more-btn', function (e) {
       const newProducts = $data.find('.main-collection-product-list .products');
 
       if (newProducts.length > 0) {
+        const existingCount = $('.main-collection-product-list .products-row > .products').length;
+        newProducts.each(function (index) {
+          this.style.setProperty('--collection-product-order', existingCount + index + 1);
+        });
         // Append new products
         $('.main-collection-product-list .products-row').append(newProducts);
 
