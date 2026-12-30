@@ -531,6 +531,19 @@
       "name": {{ shop.name | json }}
     },
     "url": {{ shop.secure_url | append: simp_current_variant.url | json }}
+    {% if cart.currency.iso_code == 'USD' %},
+    "shippingDetails":
+      {% render 'product-schema-policy',
+        product: product,
+        mode: 'shipping'
+      %}
+    {% endif %},
+
+    "hasMerchantReturnPolicy":
+      {% render 'product-schema-policy',
+        product: product,
+        mode: 'returns'
+      %}
   }]
   {% if okendo_review_count > 0 and okendo_review_average >= 1 and okendo_review_average <= 5 %},
   "aggregateRating": {

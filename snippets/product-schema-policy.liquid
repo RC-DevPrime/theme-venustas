@@ -1,0 +1,145 @@
+{%- liquid
+  assign is_nonreturnable = false
+  assign is_accessory = false
+
+  if product.tags contains 'Final Sale' or product.tags contains 'open box'
+    assign is_nonreturnable = true
+  endif
+
+  if product.tags contains 'Accessories'
+    assign is_accessory = true
+  endif
+
+  assign us_regions = 'AL,AZ,AR,CA,CO,CT,DE,DC,FL,GA,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY' | split: ','
+
+  assign shipping_policy_url = 'https://venustas.com/pages/shipping-policy'
+  assign return_policy_url = 'https://venustas.com/pages/return-and-exchange-policy'
+-%}
+
+{%- if mode == 'shipping' -%}
+
+  {%- liquid
+    assign shipping_services = 'US-standard,US-expedited,CA-standard,CA-expedited' | split: ','
+
+    if is_nonreturnable
+      assign shipping_services = 'US-standard' | split: ','
+    endif
+  -%}
+
+  [
+    {%- for shipping_service in shipping_services -%}
+      {%- liquid
+        assign service_parts = shipping_service | split: '-'
+        assign destination_country = service_parts[0]
+        assign service_kind = service_parts[1]
+
+        assign shipping_amount = 0
+
+        if is_accessory
+          assign shipping_amount = 5
+        endif
+
+        if service_kind == 'expedited'
+          assign shipping_amount = 10
+        endif
+
+        if destination_country == 'US'
+          if service_kind == 'standard'
+            assign transit_min = 3
+            assign transit_max = 7
+            assign service_name = 'US Contiguous - Standard Shipping'
+          else
+            assign transit_min = 2
+            assign transit_max = 6
+            assign service_name = 'US Contiguous - Expedited Shipping'
+          endif
+        else
+          if service_kind == 'standard'
+            assign transit_min = 4
+            assign transit_max = 8
+            assign service_name = 'Canada - Standard Shipping'
+          else
+            assign transit_min = 3
+            assign transit_max = 7
+            assign service_name = 'Canada - Expedited Shipping'
+          endif
+        endif
+
+        if is_nonreturnable
+          assign shipping_amount = 10
+          assign transit_min = 5
+          assign transit_max = 13
+          assign service_name = 'US Contiguous - Standard Shipping'
+        endif
+      -%}
+
+      {
+        "@type": "OfferShippingDetails",
+        "name": {{ service_name | json }},
+        "shippingSettingsLink": {{ shipping_policy_url | json }},
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": {{ destination_country | json }}
+          {%- if destination_country == 'US' -%},
+          "addressRegion": {{ us_regions | json }}
+          {%- endif %}
+        },
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": {{ shipping_amount | json }},
+          "currency": "USD"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": {{ transit_min | json }},
+            "maxValue": {{ transit_max | json }},
+            "unitCode": "DAY"
+          }
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+
+{%- elsif mode == 'returns' -%}
+
+  {%- if is_nonreturnable -%}
+    {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": ["US", "CA"],
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+      "merchantReturnLink": {{ return_policy_url | json }}
+    }
+  {%- else -%}
+    [
+      {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "US",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+        "merchantReturnLink": {{ return_policy_url | json }},
+        "description": "Prior approval is required. Items must be brand new, unworn and retain their tags. One prepaid return label is provided per order. Additional return requests for the same order are at the customer's shipping expense. See the full policy for conditions and exclusions."
+      },
+      {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "CA",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+        "merchantReturnLink": {{ return_policy_url | json }},
+        "description": "Prior approval is required. Items must be brand new, unworn and retain their tags. Customers must obtain an RMA and arrange and pay for return shipping. See the full policy for conditions and exclusions."
+      }
+    ]
+  {%- endif -%}
+
+{%- endif -%}
