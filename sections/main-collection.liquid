@@ -62,93 +62,6 @@
     }
 
     .g-col-1 { grid-column: span 1; }
-    aside{
-        display:block;
-        background-color:#FFF;
-        position:relative;
-        overflow:hidden;
-        border-radius:8px;
-    }
-    aside:hover img.bg-image,
-    aside:hover video{
-        scale:1.1;
-    }
-    aside.promotion-box .promotion-content{
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        padding: 30px 25px;
-    }
-    .promotion-box img.bg-image,
-    .promotion-box video{
-        width:100%;
-        height:100%;
-        object-fit:cover;
-        position:absolute;
-        transition: all 0.3s ease;
-    }
-    #shopify-section-{{ section.id }} .promotion-box .promotion-box__bg--mobile{
-        display:none;
-    }
-    .grid-column-1{
-        grid-column: 1;
-    }
-    .grid-column-2{
-        grid-column: 2;
-    }
-    .grid-column-3{
-        grid-column: 3;
-    }
-
-    .grid-row-1{
-        grid-row:1;
-    }
-    .grid-row-2{
-        grid-row:2;
-    }
-    .grid-row-3{
-        grid-row:3;
-    }
-    .grid-row-4{
-        grid-row:4;
-    }
-    .grid-row-5{
-        grid-row:6;
-    }
-    .grid-row-6{
-        grid-row:6;
-    }
-    .grid-row-7{
-        grid-row:7;
-    }
-    .grid-row-8{
-        grid-row:8;
-    }
-    .grid-row-9{
-        grid-row:9;
-    }
-
-    /* FOR MOBILE PHONE */
-    @media only screen and (max-width: 899px) {
-        .main-collection .products-row > .promotion-box{
-            grid-column: 1 / -1;
-            height: 298px;
-        }
-        #shopify-section-{{ section.id }} .promotion-box .promotion-box__bg--desktop{
-            display:none;
-        }
-        #shopify-section-{{ section.id }} .promotion-box .promotion-box__bg--mobile{
-            display:block;
-        }
-        .grid-column-3{
-            grid-column: 2;
-        }
-        aside.promotion-box .promotion-content{
-            padding:5px;
-            text-align:center;
-        }
-    }
 {% endstyle %}
 <section class="container main-collection section-content collection-page is-filter-open pt-0" data-collection-page data-section-id="{{ section.id }}">
 
@@ -164,28 +77,6 @@
                             <div class="grid products-row">
                                 {% render 'collection-promotion-image', collection: collection %}
                                 {% render 'collection-promotion-sale', collection: collection %}
-                                {% for block in section.blocks %}
-                                    {% if block.type == 'promotion_video' %}
-                                        <aside class="promotion-box collection-promotion--video g-col-1 grid-row-{{ block.settings.grid_range_row }} grid-column-{{ block.settings.grid_range_column }}">
-                                            {% assign large_poster = block.settings.video.preview_image | image_url: width: 2000 %}
-
-                                            {{ block.settings.video | video_tag: 
-                                                autoplay: true, 
-                                                loop: true, 
-                                                muted: true, 
-                                                playsinline: true, 
-                                                poster: large_poster 
-                                            }}
-                                            <div class="promotion-content">
-                                                <h4 class="collection-promotion-video__heading" style="color: {{ block.settings.heading_color }}">{{ block.settings.heading }}</h4>
-                                                <p class="collection-promotion-video__description" style="color: {{ block.settings.description_color }}">{{ block.settings.description }}</p>
-                                                <a href="{{ block.settings.btn_link }}" class="collection-promotion__button">
-                                                    {{ block.settings.btn_label }}
-                                                </a>
-                                            </div>
-                                        </aside>
-                                    {% endif %}
-                                {% endfor %}
                                 {% for product in collection.products %}
 
                                     <div class="g-col-1 products" style="--collection-product-order: {{ forloop.index }};">
@@ -251,70 +142,6 @@
             "label": "Show category tabs",
             "default": true,
             "info": "Built from the Product type filter values. Requires the Product type filter to be enabled in Search & Discovery."
-        }
-    ],
-    "blocks": [
-        {
-            "type": "promotion_video",
-            "name": "Promotion Box - Video",
-            "settings": [   
-                {
-                    "type": "video",
-                    "id": "background_video",
-                    "label": "Background Video"
-                },
-                {
-                    "type": "text",
-                    "id": "heading",
-                    "label": "Heading"
-                },
-                {
-                    "type": "color",
-                    "id": "heading_color",
-                    "label": "Heading Color",
-                    "default": "#FFFFFF"
-                },
-                {
-                    "type": "richtext",
-                    "id": "description",
-                    "label": "Description"
-                },
-                {
-                    "type": "color",
-                    "id": "description_color",
-                    "label": "Description Color",
-                    "default": "#FFFFFF"
-                },
-                {
-                    "type": "text",
-                    "id": "btn_label",
-                    "label": "Button Label",
-                    "default": "Explore"
-                },
-                {
-                    "type": "url",
-                    "id": "btn_link",
-                    "label": "Button Link"
-                },
-                {
-                    "type": "range",
-                    "id": "grid_range_row",
-                    "min": 1,
-                    "max": 9,
-                    "step": 1,
-                    "label": "Grid Range - Row",
-                    "default": 1
-                },
-                {
-                    "type": "range",
-                    "id": "grid_range_column",
-                    "min": 1,
-                    "max": 3,
-                    "step": 1,
-                    "label": "Grid Range - Column",
-                    "default": 1
-                }
-            ]
         }
     ]
 }
