@@ -22,12 +22,14 @@ $(document).ready(function () {
         // ✅ Open panel
         $('.nav-hover-toc').on('click', function() {
             $nav.addClass('open');
+            $(this).attr('aria-expanded', 'true');
             $('body').addClass('overflow-hidden');
         });
 
         // ✅ Close panel (slide right → left with fade)
         $('.btn-close-toc, .mobile-toc-nav .overlay').on('click', function() {
             $('body').removeClass('overflow-hidden');
+            $('.nav-hover-toc').attr('aria-expanded', 'false');
             // trigger slide + fade before removing open
             $inner.css({
                 transform: 'translateX(-100%)',

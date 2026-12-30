@@ -640,6 +640,9 @@
     }
 
 {% endstyle %}
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
 <div class="top-detail">
     <div class="container section-content pt-lg-5 pt-md-5 pt-sm-4">
         <div class="d-flex align-items-center">
@@ -718,32 +721,32 @@
                         <span class="pp-regular f-gray body ">Share This Post:</span>
                         <div class="social-container mt-2">
                             {% if settings.facebook %}
-                                <a href="https://www.facebook.com/share.php?u={{ shop.url }}{{ article.url }}"  class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/facebook-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="https://www.facebook.com/share.php?u={{ shop.url }}{{ article.url }}"  class="social-icon" aria-label="Share on Facebook">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/facebook-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
                             {% if settings.twitter %}
-                                <a href="{{ settings.twitter }}" class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/x-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="{{ settings.twitter }}" class="social-icon" aria-label="Visit X">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/x-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
                             {% if settings.pinterest %}
-                                <a href="{{ settings.pinterest }}" class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/pinterest-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="{{ settings.pinterest }}" class="social-icon" aria-label="Visit Pinterest">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/pinterest-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
                             {% if settings.tumblr %}
-                                <a href="{{ settings.tumblr }}" class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/t-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="{{ settings.tumblr }}" class="social-icon" aria-label="Visit Tumblr">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/t-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
                             {% if settings.telegram %}
-                                <a href="{{ settings.telegram }}" class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/telegram-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="{{ settings.telegram }}" class="social-icon" aria-label="Visit Telegram">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/telegram-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
-                            <a href="mailto:?subject=&amp;body={{ shop.url }}{{ article.url }}"  class="social-icon">
-                                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/mail-main-icon.png?v=1762499942" width="36px" height="36px">
+                            <a href="mailto:?subject=&amp;body={{ shop.url }}{{ article.url }}"  class="social-icon" aria-label="Share by email">
+                                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/mail-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                             </a>
                         </div>
 
@@ -764,7 +767,7 @@
             </div>
             <div class="col-lg-6 col-md-6 col-sm-12">
                 <div class="article-featured-image">
-                    <img src="{{ article.image | img_url: '1400x1400' }}" width="100%" height="100%">
+                    <img src="{{ article.image | img_url: '1400x1400' }}" alt="{{ article.image.alt | default: article.title | escape }}" width="100%" height="100%">
                 </div>
                 <div class="article-content">
                     {{ article.content }}
@@ -808,7 +811,7 @@
                             <div class="row align-items-center">
                                 <div class="col-4">
                                     <div class="nav-article-image">
-                                        <img src="{{ prevArticle.image | img_url: '600x600' }}" width="100%" height="100%">
+                                        <img src="{{ prevArticle.image | img_url: '600x600' }}" alt="{{ prevArticle.image.alt | default: prevArticle.title | escape }}" width="100%" height="100%">
                                     </div>
                                 </div>
                                 <div class="col-8">
@@ -829,7 +832,7 @@
                             <div class="row align-items-center">
                                 <div class="col-4">
                                     <div class="nav-article-image">
-                                        <img src="{{ nextArticle.image | img_url: '600x600' }}" width="100%" height="100%">
+                                        <img src="{{ nextArticle.image | img_url: '600x600' }}" alt="{{ nextArticle.image.alt | default: nextArticle.title | escape }}" width="100%" height="100%">
                                     </div>
                                 </div>
                                 <div class="col-8">
@@ -925,15 +928,15 @@
     </div>
 </div>
 <div class="main-article-nav d-lg-none d-md-none d-sm-block">
-    <div class="nav-hover-toc">
-        <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/nav-mobile-icon.png?v=1761784876" width="100%" height="100%">
-    </div>
-    <div class="mobile-toc-nav">
+    <button type="button" class="nav-hover-toc" aria-label="Open article navigation" aria-expanded="false" aria-controls="article-mobile-toc-{{ section.id }}">
+        <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/nav-mobile-icon.png?v=1761784876" alt="" width="100%" height="100%">
+    </button>
+    <div class="mobile-toc-nav" id="article-mobile-toc-{{ section.id }}">
         <div class="overlay"></div>
         <div class="inner-section">
-            <div class="btn-close-toc">
-                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/close-nav-mobile.png?v=1761785925" width="100%" height="100%">
-            </div>
+            <button type="button" class="btn-close-toc" aria-label="Close article navigation">
+                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/close-nav-mobile.png?v=1761785925" alt="" width="100%" height="100%">
+            </button>
             <div class="py-5 px-4">
                 
                 <div class="sticky-article-tag"> 
@@ -973,32 +976,32 @@
                         <span class="pp-regular f-gray body ">Share This Post:</span>
                         <div class="social-container mt-2 ">
                             {% if settings.facebook %}
-                                <a href="https://www.facebook.com/share.php?u={{ shop.url }}{{ article.url }}"  class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/facebook-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="https://www.facebook.com/share.php?u={{ shop.url }}{{ article.url }}"  class="social-icon" aria-label="Share on Facebook">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/facebook-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
                             {% if settings.twitter %}
-                                <a href="{{ settings.twitter }}" class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/x-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="{{ settings.twitter }}" class="social-icon" aria-label="Visit X">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/x-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
                             {% if settings.pinterest %}
-                                <a href="{{ settings.pinterest }}" class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/pinterest-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="{{ settings.pinterest }}" class="social-icon" aria-label="Visit Pinterest">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/pinterest-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
                             {% if settings.tumblr %}
-                                <a href="{{ settings.tumblr }}" class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/t-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="{{ settings.tumblr }}" class="social-icon" aria-label="Visit Tumblr">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/t-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
                             {% if settings.telegram %}
-                                <a href="{{ settings.telegram }}" class="social-icon">
-                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/telegram-main-icon.png?v=1762499942" width="36px" height="36px">
+                                <a href="{{ settings.telegram }}" class="social-icon" aria-label="Visit Telegram">
+                                    <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/telegram-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                                 </a>
                             {% endif %}
-                            <a href="mailto:?subject=&amp;body={{ shop.url }}{{ article.url }}"  class="social-icon">
-                                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/mail-main-icon.png?v=1762499942" width="36px" height="36px">
+                            <a href="mailto:?subject=&amp;body={{ shop.url }}{{ article.url }}"  class="social-icon" aria-label="Share by email">
+                                <img src="https://cdn.shopify.com/s/files/1/0457/1099/9709/files/mail-main-icon.png?v=1762499942" alt="" width="36px" height="36px">
                             </a>
                         </div>
 
