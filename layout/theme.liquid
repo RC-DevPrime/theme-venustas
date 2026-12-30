@@ -499,6 +499,11 @@
 {%- else -%}
 {%- assign p_price = simp_current_variant.price | money_without_currency | remove:'.' | replace: ',', '.' -%}
 {%- endif -%}  
+{%- liquid
+  assign okendo_summary = product.metafields.okendo.summaryData
+  assign okendo_review_count = okendo_summary.reviewCount | plus: 0
+  assign okendo_review_average = okendo_summary.reviewAverageValue | plus: 0.0
+-%}
 <script type="application/ld+json">
 {
   "@context":"http://schema.org",
@@ -515,19 +520,30 @@
     "url": {{ jsonld_brand_url | json }}
   },
   "gtin": "{{ product.selected_or_first_available_variant.barcode }}",
-  "offers": [{
+   "offers": [{
     "@type": "Offer",
-    "priceCurrency": "{{ cart.currency.iso_code }}",
-    "price": "{{ p_price }}",
-    "availability": "{% if product.selected_or_first_available_variant.available %}InStock{% else %}OutOfStock{% endif %}",
-    "itemCondition": "http://schema.org/NewCondition",
-    "seller": "{{ shop.name | escape }}",
-    "url": "{{ shop.secure_url }}{{ product.selected_or_first_available_variant.url }}"
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ p_price | json }},
+    "availability": "{% if simp_current_variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    },
+    "url": {{ shop.secure_url | append: simp_current_variant.url | json }}
   }]
-  
+  {% if okendo_review_count > 0 and okendo_review_average >= 1 and okendo_review_average <= 5 %},
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ okendo_review_average | json }},
+    "reviewCount": {{ okendo_review_count | json }},
+    "bestRating": 5,
+    "worstRating": 1
+  }
+  {% endif %}
 }
 </script>
- {% endif %}
+{% endif %}
 <!-- Structured data markup code added by Simprosys Infomedia - End -->
 
 
