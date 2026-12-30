@@ -1,0 +1,199 @@
+{%- liquid
+  assign schema_product_url = canonical_url | split: '?' | first
+  assign schema_site_url = schema_product_url | split: '/products/' | first
+  assign schema_group_id = product.url | append: '#product'
+  assign schema_description = product.description | strip_html | strip
+  assign schema_color_index = -1
+  assign schema_size_index = -1
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'color' or option_name contains 'colour'
+      assign schema_color_index = forloop.index0
+    elsif option_name contains 'size'
+      assign schema_size_index = forloop.index0
+    endif
+  endfor
+
+  assign schema_review_count = 0
+  assign schema_review_average = blank
+  if product.metafields.okendo.summaryData != blank
+    assign schema_review_count = product.metafields.okendo.summaryData.reviewCount
+    assign schema_review_average = product.metafields.okendo.summaryData.reviewAverageValue
+  else
+    assign schema_review_count = product.metafields.okendo.ReviewCount
+    assign schema_review_average = product.metafields.okendo.ReviewAverageValue
+  endif
+  assign schema_review_count_number = schema_review_count | plus: 0
+  assign schema_review_average_number = schema_review_average | plus: 0.0
+  assign schema_review_count_integer = schema_review_count_number | floor
+
+  assign schema_policy_kind = 'regular'
+  assign schema_title = product.title | downcase
+  assign schema_type = product.type | downcase
+  assign schema_tags = product.tags | join: '|' | downcase
+  assign schema_classification = schema_title | append: '|' | append: schema_type | append: '|' | append: schema_tags | append: '|' | append: product.handle
+  if schema_classification contains 'accessor' or schema_classification contains 'battery' or schema_classification contains 'charger' or schema_classification contains 'clearance' or schema_classification contains 'final sale' or schema_classification contains 'final-sale' or schema_classification contains 'finalsale' or schema_classification contains 'open box' or schema_classification contains 'open-box' or schema_classification contains 'openbox' or schema_classification contains 'outlet' or schema_classification contains 'gift' or schema_classification contains 'holiday' or product.price == 0
+    assign schema_policy_kind = blank
+  endif
+  assign schema_accessories_tag = false
+  assign schema_final_sale_tag = false
+  assign schema_open_box_tag = false
+  for tag in product.tags
+    assign schema_tag = tag | strip | downcase
+    case schema_tag
+      when 'accessories'
+        assign schema_accessories_tag = true
+      when 'finalsale'
+        assign schema_final_sale_tag = true
+      when 'open box'
+        assign schema_open_box_tag = true
+    endcase
+  endfor
+  if schema_final_sale_tag or schema_open_box_tag
+    assign schema_policy_kind = 'final_sale'
+  elsif schema_accessories_tag
+    assign schema_policy_kind = 'accessories'
+  endif
+  if product.price == 0 or schema_classification contains 'holiday'
+    assign schema_policy_kind = blank
+  endif
+  unless cart.currency.iso_code == 'USD'
+    assign schema_policy_kind = blank
+  endunless
+  assign schema_us_regions = 'AL,AZ,AR,CA,CO,CT,DE,DC,FL,GA,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY' | split: ','
+-%}
+
+{%- capture schema_shipping_details -%}
+  {%- if schema_policy_kind == 'regular' -%}
+    [
+      { "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-us-standard' | json }},
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US", "addressRegion": {{ schema_us_regions | json }} },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "USD" },
+        "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 7, "unitCode": "DAY" } }
+      },
+      { "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-us-expedited' | json }},
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US", "addressRegion": {{ schema_us_regions | json }} },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 10, "currency": "USD" },
+        "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 6, "unitCode": "DAY" } }
+      },
+      { "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-ca-standard' | json }},
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "CA" },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "USD" },
+        "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 4, "maxValue": 8, "unitCode": "DAY" } }
+      },
+      { "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-ca-expedited' | json }},
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "CA" },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 10, "currency": "USD" },
+        "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 7, "unitCode": "DAY" } }
+      }
+    ]
+  {%- elsif schema_policy_kind == 'accessories' -%}
+    [
+      { "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-us-accessories-standard' | json }},
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US", "addressRegion": {{ schema_us_regions | json }} },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 5, "currency": "USD" },
+        "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 7, "unitCode": "DAY" } }
+      },
+      { "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-us-accessories-expedited' | json }},
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US", "addressRegion": {{ schema_us_regions | json }} },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 10, "currency": "USD" },
+        "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 6, "unitCode": "DAY" } }
+      },
+      { "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-ca-accessories-standard' | json }},
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "CA" },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 5, "currency": "USD" },
+        "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 4, "maxValue": 8, "unitCode": "DAY" } }
+      },
+      { "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-ca-accessories-expedited' | json }},
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "CA" },
+        "shippingRate": { "@type": "MonetaryAmount", "value": 10, "currency": "USD" },
+        "deliveryTime": { "@type": "ShippingDeliveryTime", "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }, "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 7, "unitCode": "DAY" } }
+      }
+    ]
+  {%- elsif schema_policy_kind == 'final_sale' -%}
+    [{ "@type": "OfferShippingDetails", "@id": {{ schema_site_url | append: '/#shipping-us-final-sale-standard' | json }},
+      "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US", "addressRegion": {{ schema_us_regions | json }} },
+      "shippingRate": { "@type": "MonetaryAmount", "value": 10, "currency": "USD" },
+      "deliveryTime": { "@type": "ShippingDeliveryTime", "transitTime": { "@type": "QuantitativeValue", "minValue": 5, "maxValue": 13, "unitCode": "DAY" } }
+    }]
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture schema_return_policies -%}
+  {%- if schema_policy_kind == 'regular' or schema_policy_kind == 'accessories' -%}
+    [
+      { "@type": "MerchantReturnPolicy", "@id": {{ schema_site_url | append: '/#returns-us-standard' | json }},
+        "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn",
+        "url": {{ schema_site_url | append: '/pages/return-and-exchange-policy' | json }}
+      },
+      { "@type": "MerchantReturnPolicy", "@id": {{ schema_site_url | append: '/#returns-ca-standard' | json }},
+        "applicableCountry": "CA", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+        "url": {{ schema_site_url | append: '/pages/return-and-exchange-policy' | json }}
+      }
+    ]
+  {%- elsif schema_policy_kind == 'final_sale' -%}
+    [{ "@type": "MerchantReturnPolicy", "@id": {{ schema_site_url | append: '/#returns-us-final-sale' | json }},
+      "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+      "url": {{ schema_site_url | append: '/pages/return-and-exchange-policy' | json }}
+    }]
+  {%- endif -%}
+{%- endcapture -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProductGroup",
+  "@id": {{ schema_group_id | json }},
+  "name": {{ product.title | json }},
+  "description": {{ schema_description | json }},
+  "url": {{ schema_product_url | json }},
+  "productGroupID": {{ product.id | append: '' | json }}{% if schema_color_index >= 0 or schema_size_index >= 0 %},
+  "variesBy": [{% if schema_color_index >= 0 %}"https://schema.org/color"{% endif %}{% if schema_color_index >= 0 and schema_size_index >= 0 %},{% endif %}{% if schema_size_index >= 0 %}"https://schema.org/size"{% endif %}]{% endif %}{% if product.featured_image != blank %},
+  "image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}{% endif %}{% if product.vendor != blank %},
+  "brand": { "@type": "Brand", "name": {{ product.vendor | json }} }{% endif %}{% if schema_review_count_number > 0 and schema_review_count_number == schema_review_count_integer and schema_review_average != blank and schema_review_average_number >= 1 and schema_review_average_number <= 5 %},
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{ schema_review_average_number | json }}, "reviewCount": {{ schema_review_count_integer | json }}, "bestRating": 5, "worstRating": 1 }{% endif %},
+  "hasVariant": [
+    {%- for variant in product.variants -%}
+      {%- liquid
+        assign schema_variant_url = schema_product_url | append: '?variant=' | append: variant.id
+        assign schema_variant_id = schema_variant_url | append: '#variant'
+        assign schema_offer_id = schema_variant_url | append: '#offer'
+        assign schema_variant_image = variant.featured_media.preview_image | default: variant.image | default: product.featured_image
+        assign schema_variant_barcode = variant.barcode | strip
+        assign schema_variant_barcode_length = schema_variant_barcode.size
+        assign schema_variant_name = product.title
+        unless product.has_only_default_variant
+          assign schema_variant_name = product.title | append: ' - ' | append: variant.title
+        endunless
+      -%}
+      {
+        "@type": "Product",
+        "@id": {{ schema_variant_id | json }},
+        "isVariantOf": { "@id": {{ schema_group_id | json }} },
+        "inProductGroupWithID": {{ product.id | append: '' | json }},
+        "name": {{ schema_variant_name | json }},
+        "description": {{ schema_description | json }}{% if schema_variant_image != blank %},
+        "image": {{ schema_variant_image | image_url: width: 1200 | prepend: 'https:' | json }}{% endif %}{% if variant.sku != blank %},
+        "sku": {{ variant.sku | json }}{% endif %}{% if schema_variant_barcode_length == 8 or schema_variant_barcode_length == 12 or schema_variant_barcode_length == 13 or schema_variant_barcode_length == 14 %},
+        "gtin": {{ schema_variant_barcode | json }}{% endif %}{% if schema_color_index >= 0 %},
+        "color": {{ variant.options[schema_color_index] | json }}{% endif %}{% if schema_size_index >= 0 %},
+        "size": {{ variant.options[schema_size_index] | json }}{% endif %},
+        "offers": {
+          "@type": "Offer",
+          "@id": {{ schema_offer_id | json }},
+          "url": {{ schema_variant_url | json }},
+          "price": {{ variant.price | divided_by: 100.0 | json }},
+          "priceCurrency": {{ cart.currency.iso_code | json }},
+          "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          {% unless schema_open_box_tag %}"itemCondition": "https://schema.org/NewCondition",{% endunless %}
+          "seller": { "@type": "Organization", "name": {{ shop.name | json }} }{% if schema_policy_kind != blank %},
+          "shippingDetails": {{ schema_shipping_details | strip }},
+          "hasMerchantReturnPolicy": {{ schema_return_policies | strip }}{% endif %}
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
