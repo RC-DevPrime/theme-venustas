@@ -79,7 +79,7 @@
                         <!-- Always FIRST tag in initial render -->
                         <p class="pp-regular article-tag">{{ article.tags.first }}</p>
                         {% endif %} 
-                        <img src="{{ article.image | img_url: '600x600' }}" width="100%" height="100%">
+                        <img src="{{ article.image | img_url: '600x600' }}" alt="{{ article.image.alt | default: article.title | escape }}" width="100%" height="100%">
                     </a>
                     <div class="article-detail">
                         <a href="{{ article.url }}" class="pp-bold body-xl f-black pb-2">{{ article.title }}</a>
