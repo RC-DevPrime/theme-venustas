@@ -31,27 +31,14 @@ if (!customElements.get('xmas-cart-progress')) {
 
     calculate(cart) {
       const total = Math.max(0, Math.round(Number(cart.total_price) || 0));
-      // Keep in sync with the Shopify discount title that grants the extra $30.
-      const discountTitle = 'extra $30 off $300+';
-      const matches = application => String(application?.title || '').trim().toLowerCase() === discountTitle;
-      let discount = 0;
-      (cart.cart_level_discount_applications || []).forEach(application => {
-        if (matches(application)) discount += Math.max(0, Math.round(Number(application.total_allocated_amount) || 0));
-      });
-      // Line-level allocations exclude cart-level discounts, avoiding double counting.
-      (cart.items || []).forEach(item => {
-        (item.line_level_discount_allocations || []).forEach(allocation => {
-          if (matches(allocation.discount_application)) discount += Math.max(0, Math.round(Number(allocation.amount) || 0));
-        });
-      });
-      const subtotal = total + discount;
+      const subtotal = total;
       const empty = Number(cart.item_count) === 0 || (Array.isArray(cart.items) && cart.items.length === 0);
       return {
         total,
         subtotal,
-        remaining: Math.max(0, 30000 - subtotal),
-        percent: Math.min(100, (subtotal / 30000) * 100),
-        state: empty ? 'empty' : subtotal >= 30000 ? 'unlocked' : 'partial'
+        remaining: Math.max(0, 20000 - subtotal),
+        percent: Math.min(100, (subtotal / 20000) * 100),
+        state: empty ? 'empty' : subtotal >= 20000 ? 'unlocked' : 'partial'
       };
     }
 
@@ -78,7 +65,7 @@ if (!customElements.get('xmas-cart-progress')) {
       const progress = this.querySelector('[role="progressbar"]');
       if (progress) {
         progress.setAttribute('aria-valuenow', String(Math.round(result.percent)));
-        progress.setAttribute('aria-valuetext', `${money(result.subtotal)} in cart; $300 target`);
+        progress.setAttribute('aria-valuetext', `${money(result.subtotal)} in cart; $200 target`);
       }
     }
 

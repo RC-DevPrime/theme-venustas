@@ -3,23 +3,8 @@
 {%- assign button_url = button_url | strip -%}
 {%- if button_url == blank -%}{%- assign button_url = '/collections/campaign' -%}{%- endif -%}
 
-{%- assign progress_threshold = 30000 -%}
-{%- assign progress_discount_title = 'extra $30 off $300+' -%}
+{%- assign progress_threshold = 20000 -%}
 {%- assign progress_subtotal = cart.total_price -%}
-{%- for application in cart.cart_level_discount_applications -%}
-  {%- assign application_title = application.title | strip | downcase -%}
-  {%- if application_title == progress_discount_title -%}
-    {%- assign progress_subtotal = progress_subtotal | plus: application.total_allocated_amount -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- for item in cart.items -%}
-  {%- for allocation in item.line_level_discount_allocations -%}
-    {%- assign allocation_title = allocation.discount_application.title | strip | downcase -%}
-    {%- if allocation_title == progress_discount_title -%}
-      {%- assign progress_subtotal = progress_subtotal | plus: allocation.amount -%}
-    {%- endif -%}
-  {%- endfor -%}
-{%- endfor -%}
 {%- if cart.item_count == 0 -%}
   {%- assign progress_state = 'empty' -%}
 {%- elsif progress_subtotal >= progress_threshold -%}
@@ -84,16 +69,16 @@
     <div class="xmas-cart-progress__head">
       <span class="xmas-cart-progress__gift" aria-hidden="true">{% render 'heating-icons', icon: 'gift' %}</span>
       <div class="xmas-cart-progress__copy">
-        <p class="xmas-cart-progress__lead" data-state-content="empty"{% if progress_state != 'empty' %} hidden{% endif %}>Add <span class="xmas-cart-progress__accent">$300.00</span> to unlock <span class="xmas-cart-progress__accent">$30 OFF</span></p>
-        <p class="xmas-cart-progress__lead" data-state-content="partial"{% if progress_state != 'partial' %} hidden{% endif %}>You're <span class="xmas-cart-progress__accent" data-remaining>{{ progress_remaining | money }}</span> away from <span class="xmas-cart-progress__accent">$30 OFF</span></p>
-        <p class="xmas-cart-progress__lead" data-state-content="unlocked"{% if progress_state != 'unlocked' %} hidden{% endif %}>You've unlocked <span class="xmas-cart-progress__accent">$30 OFF</span></p>
+        <p class="xmas-cart-progress__lead" data-state-content="empty"{% if progress_state != 'empty' %} hidden{% endif %}>Add <span class="xmas-cart-progress__accent">$200.00</span> to unlock a <span class="xmas-cart-progress__accent">$20 Gift Card</span></p>
+        <p class="xmas-cart-progress__lead" data-state-content="partial"{% if progress_state != 'partial' %} hidden{% endif %}>You're <span class="xmas-cart-progress__accent" data-remaining>{{ progress_remaining | money }}</span> away from a <span class="xmas-cart-progress__accent">$20 Gift Card</span></p>
+        <p class="xmas-cart-progress__lead" data-state-content="unlocked"{% if progress_state != 'unlocked' %} hidden{% endif %}>You've unlocked a <span class="xmas-cart-progress__accent">$20 Gift Card</span></p>
       </div>
     </div>
     <div class="xmas-cart-progress__meter">
-      <div class="xmas-cart-progress__track" role="progressbar" aria-label="Progress toward $300" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent | round }}" aria-valuetext="{{ progress_subtotal | money | escape }} in cart; $300 target">
+      <div class="xmas-cart-progress__track" role="progressbar" aria-label="Progress toward $200 Gift Card offer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent | round }}" aria-valuetext="{{ progress_subtotal | money | escape }} in cart; $200 target">
         <span class="xmas-cart-progress__fill" data-fill style="width: {{ progress_percent | round: 2 }}%;"></span>
       </div>
-      <div class="xmas-cart-progress__labels"><span>$0</span><span>$300</span></div>
+      <div class="xmas-cart-progress__labels"><span>$0</span><span>$200</span></div>
     </div>
   </div>
   <div class="xmas-cart-progress__offers">
@@ -102,8 +87,8 @@
       <a class="xmas-cart-progress__link" href="{{ button_url | escape }}">{{ button_label | escape }}<span class="xmas-cart-progress__link-icon" aria-hidden="true">{% render 'heating-icons', icon: 'chevron-right-16' %}</span></a>
     </div>
     <div class="xmas-cart-progress__tiers">
-      <div class="xmas-cart-progress__tier">Buy 1<span class="xmas-cart-progress__dot">·</span><span class="xmas-cart-progress__tier-off">$20 OFF</span></div>
-      <div class="xmas-cart-progress__tier xmas-cart-progress__tier--best">Buy 2<span class="xmas-cart-progress__dot">·</span><span class="xmas-cart-progress__tier-off">$50 OFF</span></div>
+      <div class="xmas-cart-progress__tier">Buy 1<span class="xmas-cart-progress__dot">·</span><span class="xmas-cart-progress__tier-off">15% OFF</span></div>
+      <div class="xmas-cart-progress__tier xmas-cart-progress__tier--best">Buy 2<span class="xmas-cart-progress__dot">·</span><span class="xmas-cart-progress__tier-off">20% OFF</span></div>
     </div>
     <p class="xmas-cart-progress__note">Offer applies to select items only.</p>
   </div>
